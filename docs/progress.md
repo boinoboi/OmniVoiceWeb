@@ -19,3 +19,6 @@
 - Next: Converse tab (voice translation), history, real-GPU e2e, phone test, report.
 - Commit 06e6c9c: Listen + Translate tabs (browser test en→hi "आज आप कैसे हैं?"), i18n 20 locales + RTL.
 - In progress: Converse (face-to-face voice translation, history), i18n/mobile UX polish + Speak prefill prop.
+- Commit 4005bfc: Converse (face-to-face interpreter, history), i18n all tabs, mobile UX polish, NLLB dtype fix.
+  Speech e2e green in node: opus+nllb en→hi "आज आप कैसे हैं?", whisper-base exact transcript.
+- In progress: real-GPU OmniVoice TTS browser e2e; offline-pack onboarding + install + system-voice fallback.

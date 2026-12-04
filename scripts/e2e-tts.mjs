@@ -70,21 +70,22 @@ await page.keyboard.up('Control')
 await page.keyboard.press('Backspace')
 await page.type('.textarea', testText)
 
-console.log('clicking Generate (downloads models, then runs the pipeline)')
-await page.evaluate(() => {
-  const buttons = [...document.querySelectorAll('button.btn.primary')]
-  const generate = buttons.find((b) => b.textContent?.includes('Generate'))
-  generate?.click()
+console.log('clicking Speak (first run downloads models, then runs the pipeline)')
+const clickedAt = Date.now()
+const clicked = await page.evaluate(() => {
+  const speak = document.querySelector('.speak-actions button.btn.primary')
+  if (!speak || speak.textContent?.trim() !== 'Speak') return false
+  speak.click()
+  return true
 })
+if (!clicked) throw new Error('Speak button not found (.speak-actions button.btn.primary, text "Speak")')
 
 const poll = setInterval(async () => {
   try {
     const stage = await page.evaluate(() => {
-      const synth = [...document.querySelectorAll('.card')].find(
-        (card) => card.querySelector('h2')?.textContent === 'Synthesize',
-      )
+      const synth = document.querySelector('.speak-actions')?.closest('.card')
       const bar = synth?.querySelector('.progress span')
-      const busy = synth?.querySelector('.actions .muted')?.textContent ?? ''
+      const busy = synth?.querySelector('.speak-actions .muted')?.textContent ?? ''
       const notice = synth?.querySelector('.notice')?.textContent ?? ''
       const badge = synth?.querySelector('.badge')?.textContent ?? ''
       return `bar=${bar?.getAttribute('style') ?? '?'} badge="${badge}" busy="${busy}" notice="${notice}"`
@@ -98,6 +99,7 @@ const poll = setInterval(async () => {
 await page.waitForSelector('audio[src^="blob:"]', { timeout: timeoutMs })
 clearInterval(poll)
 console.log('audio element appeared')
+const genMs = Date.now() - clickedAt
 
 const stats = await page.evaluate(async () => {
   const audio = document.querySelector('audio')
@@ -116,6 +118,11 @@ if (outPath) {
   console.log(`saved ${outPath}`)
 }
 console.log(`audio: ${stats.bytes} bytes, ~${stats.duration.toFixed(2)} s @ 24 kHz`)
+console.log(`timing: wall ${genMs} ms (click to audio, incl. model download on first run), RTF ${(genMs / 1000 / stats.duration).toFixed(2)}`)
+if (process.env.E2E_SHOT) {
+  await page.screenshot({ path: process.env.E2E_SHOT, fullPage: true })
+  console.log(`screenshot ${process.env.E2E_SHOT}`)
+}
 
 await browser.close()
 
