@@ -22,6 +22,7 @@ const browser = await puppeteer.launch({
 
 for (const vp of viewports) {
   const page = await browser.newPage()
+  await page.evaluateOnNewDocument(() => localStorage.setItem('ov.pack', '{"state":"skipped"}'))
   await page.setViewport({ width: vp.width, height: vp.height, deviceScaleFactor: vp.dpr, isMobile: vp.width < 600, hasTouch: vp.width < 600 })
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 })
   await page.waitForSelector('.card', { timeout: 30_000 })

@@ -23,6 +23,7 @@ const browser = await puppeteer.launch({
   args,
 })
 const page = await browser.newPage()
+await page.evaluateOnNewDocument(() => localStorage.setItem('ov.pack', '{"state":"skipped"}'))
 await page.setViewport({ width: 1280, height: 900 })
 
 const errors = []

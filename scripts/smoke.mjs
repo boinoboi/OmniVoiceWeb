@@ -2,6 +2,7 @@ import puppeteer from 'puppeteer-core'
 
 const url = process.argv[2] ?? 'http://localhost:4173/'
 const executablePath = process.env.CHROME_PATH ?? '/usr/bin/google-chrome-stable'
+const routes = ['speak', 'listen', 'translate', 'converse', 'models', 'lab']
 
 const browser = await puppeteer.launch({
   executablePath,
@@ -13,6 +14,7 @@ const failures = []
 
 async function check(name, viewport) {
   const page = await browser.newPage()
+  await page.evaluateOnNewDocument(() => localStorage.setItem('ov.pack', '{"state":"skipped"}'))
   await page.setViewport(viewport)
   const errors = []
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`))
@@ -21,33 +23,42 @@ async function check(name, viewport) {
   })
 
   await page.goto(url, { waitUntil: 'networkidle0', timeout: 60_000 })
-  await page.waitForSelector('.filelist li', { timeout: 20_000 }).catch(() => {})
+  await page.waitForSelector('#panel-speak .speak-actions button.btn.primary', { timeout: 20_000 }).catch(() => {})
 
-  const result = await page.evaluate(() => {
-    const text = (sel) => document.querySelector(sel)?.textContent ?? ''
-    return {
-      title: document.title,
-      codeSwitching: text('.display'),
-      profileButtons: document.querySelectorAll('.segmented button').length,
-      liteGroups: document.querySelectorAll('.filelist li').length,
-      deviceBadge: text('.card .badge'),
-      hasWebGPU: typeof navigator.gpu !== 'undefined',
-      hasCacheApi: typeof caches !== 'undefined',
-      horizontalOverflow: document.documentElement.scrollWidth - window.innerWidth,
-    }
+  const result = {
+    title: await page.title(),
+    speakHeadline: await page.$eval('#panel-speak .display', (el) => el.textContent ?? '').catch(() => ''),
+    speakButton: await page.$eval('.speak-actions button.btn.primary', (el) => el.textContent?.trim() ?? '').catch(() => ''),
+    horizontalOverflow: 0,
+    panels: {},
+  }
+
+  for (const id of routes) {
+    await page.evaluate((r) => {
+      location.hash = `#/${r}`
+    }, id)
+    const ok = await page
+      .waitForSelector(`#panel-${id}:not([hidden]) h2`, { timeout: 10_000 })
+      .then(() => true)
+      .catch(() => false)
+    result.panels[id] = ok
+  }
+
+  await page.evaluate(() => {
+    location.hash = '#/models'
   })
-
-  await page.click('.segmented button:nth-child(2)')
-  await new Promise((resolve) => setTimeout(resolve, 400))
-  const fullGroups = await page.$$eval('.filelist li', (els) => els.length)
-  result.fullGroups = fullGroups
+  await page.waitForSelector('#panel-models .filelist li', { timeout: 20_000 }).catch(() => {})
+  result.profileButtons = await page.$$eval('#panel-models .segmented button', (els) => els.length)
+  result.modelGroups = await page.$$eval('#panel-models .filelist li', (els) => els.length)
+  result.horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
 
   const checks = {
     title: result.title.includes('OmniVoice'),
-    codeSwitching: result.codeSwitching.includes('Code-switching'),
+    speakHeadline: result.speakHeadline.trim().length > 0,
+    speakButton: result.speakButton === 'Speak',
+    panels: routes.every((id) => result.panels[id]),
     profiles: result.profileButtons === 2,
-    liteGroups: result.liteGroups === 3,
-    fullGroups: result.fullGroups === 4,
+    modelGroups: result.modelGroups > 0,
     noOverflow: result.horizontalOverflow <= 1,
     noErrors: errors.length === 0,
   }

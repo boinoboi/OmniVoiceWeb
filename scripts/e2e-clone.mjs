@@ -21,6 +21,7 @@ const browser = await puppeteer.launch({
   args: ['--no-sandbox', '--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-angle=vulkan'],
 })
 const page = await browser.newPage()
+await page.evaluateOnNewDocument(() => localStorage.setItem('ov.pack', '{"state":"skipped"}'))
 await page.setViewport({ width: 1280, height: 1000 })
 
 const errors = []
@@ -59,7 +60,7 @@ await page.keyboard.up('Control')
 await page.keyboard.press('Backspace')
 await page.type('.textarea', text)
 
-await page.click('.cloner summary')
+if (!(await page.$eval('.cloner', (d) => d.open))) await page.click('.cloner summary')
 
 if (process.env.CLONE_VOICE) {
   console.log('selecting precomputed voice:', process.env.CLONE_VOICE)
@@ -84,10 +85,8 @@ if (process.env.CLONE_VOICE) {
 const poll = setInterval(async () => {
   try {
     const status = await page.evaluate(() => {
-      const synth = [...document.querySelectorAll('.card')].find(
-        (c) => c.querySelector('h2')?.textContent === 'Synthesize',
-      )
-      const busy = synth?.querySelector('.actions .muted')?.textContent ?? ''
+      const synth = document.querySelector('.speak-actions')?.closest('.card')
+      const busy = synth?.querySelector('.speak-actions .muted')?.textContent ?? ''
       const cloner = synth?.querySelectorAll('.cloner .muted')
       const last = cloner?.[cloner.length - 1]?.textContent ?? ''
       const note = synth?.querySelector('.notice')?.textContent ?? ''
@@ -108,26 +107,21 @@ clearInterval(poll)
 console.log('reference encoded; generating')
 console.log(
   await page.evaluate(() => {
-    const synth = [...document.querySelectorAll('.card')].find(
-      (c) => c.querySelector('h2')?.textContent === 'Synthesize',
-    )
+    const synth = document.querySelector('.speak-actions')?.closest('.card')
     return synth?.querySelector('.cloner p.muted')?.textContent ?? ''
   }),
 )
 
 await page.evaluate(() => {
-  const buttons = [...document.querySelectorAll('button.btn.primary')]
-  buttons.find((b) => b.textContent?.includes('Generate'))?.click()
+  document.querySelector('.speak-actions button.btn.primary')?.click()
 })
 
 const pollGen = setInterval(async () => {
   try {
     const stage = await page.evaluate(() => {
-      const synth = [...document.querySelectorAll('.card')].find(
-        (c) => c.querySelector('h2')?.textContent === 'Synthesize',
-      )
+      const synth = document.querySelector('.speak-actions')?.closest('.card')
       const bar = synth?.querySelector('.progress span')
-      const busy = synth?.querySelector('.actions .muted')?.textContent ?? ''
+      const busy = synth?.querySelector('.speak-actions .muted')?.textContent ?? ''
       const note = synth?.querySelector('.notice')?.textContent ?? ''
       return `bar=${bar?.getAttribute('style') ?? '?'} busy="${busy}" ${note}`
     })
