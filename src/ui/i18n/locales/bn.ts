@@ -357,6 +357,8 @@ const bn: Dict = {
   'bench.copySummary': 'সারাংশ কপি করুন',
   'bench.clearHistory': 'ইতিহাস মুছুন',
   'bench.na': 'প্রযোজ্য নয়',
+
+  'a11y.progress': 'অগ্রগতি',
 }
 
 export default bn

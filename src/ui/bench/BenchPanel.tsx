@@ -152,7 +152,7 @@ export function BenchPanel({ gpu }: { gpu: GpuInfo | null }) {
         {!running && msg && <span className="muted small">{msg}</span>}
       </div>
       {running && (
-        <div className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className="progress" role="progressbar" aria-label={t('a11y.progress')} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
           <span style={{ width: `${pct}%` }} />
         </div>
       )}

@@ -357,6 +357,8 @@ const pa: Dict = {
   'bench.copySummary': 'ਸਾਰ ਕਾਪੀ ਕਰੋ',
   'bench.clearHistory': 'ਇਤਿਹਾਸ ਮਿਟਾਓ',
   'bench.na': 'ਉਪਲਬਧ ਨਹੀਂ',
+
+  'a11y.progress': 'ਪ੍ਰਗਤੀ',
 }
 
 export default pa

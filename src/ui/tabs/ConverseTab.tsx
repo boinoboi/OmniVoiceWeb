@@ -589,7 +589,12 @@ export function ConverseTab() {
           {half('a', false)}
         </div>
         {sheet && (
-          <div className="cv-sheet">
+          <div
+            className="cv-sheet"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setSheet(false)
+            }}
+          >
             <div className="actions">
               <button className="btn tiny" type="button" onClick={() => setSheet(false)}>
                 {t('converse.close')}

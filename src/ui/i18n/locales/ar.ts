@@ -357,6 +357,8 @@ const ar: Dict = {
   'bench.copySummary': 'نسخ الملخص',
   'bench.clearHistory': 'مسح السجل',
   'bench.na': 'غير متاح',
+
+  'a11y.progress': 'التقدّم',
 }
 
 export default ar

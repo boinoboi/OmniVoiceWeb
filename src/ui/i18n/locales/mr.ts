@@ -418,6 +418,8 @@ const mr: Dict = {
   'bench.copySummary': 'सारांश कॉपी करा',
   'bench.clearHistory': 'इतिहास पुसा',
   'bench.na': 'उपलब्ध नाही',
+
+  'a11y.progress': 'प्रगती',
 }
 
 export default mr

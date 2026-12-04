@@ -348,6 +348,8 @@ const zh: Dict = {
   'bench.copySummary': '复制摘要',
   'bench.clearHistory': '清除历史',
   'bench.na': '不可用',
+
+  'a11y.progress': '进度',
 }
 
 export default zh

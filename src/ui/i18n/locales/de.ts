@@ -357,6 +357,8 @@ const de: Dict = {
   'bench.copySummary': 'Zusammenfassung kopieren',
   'bench.clearHistory': 'Verlauf löschen',
   'bench.na': 'k. A.',
+
+  'a11y.progress': 'Fortschritt',
 }
 
 export default de

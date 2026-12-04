@@ -40,6 +40,12 @@ function Flow({ onClose }: { onClose: () => void }) {
   const [choice, setChoice] = useState<PackChoice>(() => offline.stored?.choice ?? defaults())
   const head = useRef<HTMLHeadingElement>(null)
   useEffect(() => head.current?.focus(), [])
+  useEffect(() => {
+    const dlg = head.current?.closest('.pk')
+    const others = [...(dlg?.parentElement?.children ?? [])].filter((e) => e !== dlg)
+    others.forEach((e) => e.setAttribute('inert', ''))
+    return () => others.forEach((e) => e.removeAttribute('inert'))
+  }, [])
 
   const freeMB = storage ? Math.max(0, (storage.quota - storage.usage) / 1_000_000) : undefined
   const plan = useMemo(
@@ -73,7 +79,15 @@ function Flow({ onClose }: { onClose: () => void }) {
   const canGo = plan && plan.items.length > 0 && !dl.running
 
   return (
-    <div className="pk" role="dialog" aria-modal="true" aria-labelledby="pk-h">
+    <div
+      className="pk"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pk-h"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && !dl.running) skip()
+      }}
+    >
       <div className="pk-inner">
         <p className="eyebrow">{t('pack.eyebrow')}</p>
         <h2 id="pk-h" className="display" tabIndex={-1} ref={head}>
@@ -157,7 +171,7 @@ function Flow({ onClose }: { onClose: () => void }) {
         )}
 
         {started && (
-          <div className="progress pk-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={overall}>
+          <div className="progress pk-bar" role="progressbar" aria-label={t('a11y.progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={overall}>
             <span style={{ width: `${overall}%` }} />
           </div>
         )}

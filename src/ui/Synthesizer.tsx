@@ -3,7 +3,8 @@ import { encodeWav } from '../engine/audio'
 import type { Precision } from '../engine/manifest'
 import { sanitizeForTts } from '../engine/sanitize'
 import { chunkText } from '../engine/streaming'
-import { SUPPORTED_SCRIPTS, transliterate } from '../engine/transliterate'
+import type { transliterate as transliterateFn } from '../engine/transliterate'
+import { SUPPORTED_SCRIPTS } from '../engine/translitLanguages'
 import { loadVoices, type PrecomputedVoice } from '../engine/voices'
 import { useSynthesizer } from './useSynthesizer'
 import { useT } from './i18n/useI18n'
@@ -68,10 +69,11 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
   const [script, setScript] = useState('devanagari')
   const [voices, setVoices] = useState<PrecomputedVoice[]>([])
   const [elapsed, setElapsed] = useState(0)
+  const [transliterate, setTransliterate] = useState<typeof transliterateFn | null>(null)
   const prepared = useMemo(() => {
     const sanitized = cleanup ? sanitizeForTts(text) : text
-    return translit ? transliterate(sanitized, { keepEnglish: true, script }) : sanitized
-  }, [text, cleanup, translit, script])
+    return translit && transliterate ? transliterate(sanitized, { keepEnglish: true, script }) : sanitized
+  }, [text, cleanup, translit, script, transliterate])
   const parts = useMemo(() => chunkText(prepared, { maxChars: 200 }).length, [prepared])
   const busy = view.phase === 'loading' || view.phase === 'generating'
   const fileRef = useRef<HTMLInputElement>(null)
@@ -85,6 +87,7 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
 
   useEffect(() => {
     void loadVoices(`${import.meta.env.BASE_URL}voices.json`).then(setVoices)
+    void import('../engine/transliterate').then((m) => setTransliterate(() => m.transliterate))
   }, [])
 
   const onPickFile = async (file: File): Promise<void> => {
@@ -106,11 +109,12 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
     <section className="card">
       <div className="card-head">
         <h2>{t('synth.heading')}</h2>
-        {view.phase === 'ready' && <span className="badge ok">{t('synth.done')}</span>}
+        {view.phase === 'ready' && <span className="badge ok" role="status">{t('synth.done')}</span>}
       </div>
 
       <textarea
         className="textarea"
+        aria-label={t('synth.heading')}
         rows={4}
         value={text}
         disabled={busy}
@@ -175,7 +179,7 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
         <p className="notice caution">{t('synth.cpu')}</p>
       )}
 
-      <div className="progress">
+      <div className="progress" role="progressbar" aria-label={t('a11y.progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(view.ratio * 100)}>
         <span style={{ width: `${Math.round(view.ratio * 100)}%` }} />
       </div>
 
@@ -194,8 +198,11 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
         )}
         {busy && (
           <span className="muted small">
-            {tr(view.stage)}
-            {view.detail ? ` · ${tr(view.detail)}` : ''} · {elapsed.toFixed(1)}s
+            <span role="status">
+              {tr(view.stage)}
+              {view.detail ? ` · ${tr(view.detail)}` : ''}
+            </span>
+            <span aria-hidden="true"> · {elapsed.toFixed(1)}s</span>
           </span>
         )}
       </div>
@@ -293,6 +300,7 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
         />
         <input
           className="textarea"
+          aria-label={t('synth.refText')}
           placeholder={t('synth.refText')}
           value={refText}
           disabled={busy}
@@ -345,8 +353,8 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
           {t('synth.never')}
         </p>
       )}
-      {view.notice && <p className="notice caution">{tr(view.notice)}</p>}
-      {view.error && <p className="notice err">{tr(view.error)}</p>}
+      {view.notice && <p className="notice caution" role="status">{tr(view.notice)}</p>}
+      {view.error && <p className="notice err" role="alert">{tr(view.error)}</p>}
     </section>
   )
 }

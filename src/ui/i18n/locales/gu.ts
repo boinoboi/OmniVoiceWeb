@@ -357,6 +357,8 @@ const gu: Dict = {
   'bench.copySummary': 'સારાંશ કૉપિ કરો',
   'bench.clearHistory': 'ઇતિહાસ સાફ કરો',
   'bench.na': 'ઉપલબ્ધ નથી',
+
+  'a11y.progress': 'પ્રગતિ',
 }
 
 export default gu

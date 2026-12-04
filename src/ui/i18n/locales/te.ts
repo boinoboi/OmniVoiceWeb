@@ -357,6 +357,8 @@ const te: Dict = {
   'bench.copySummary': 'సారాంశం కాపీ చేయి',
   'bench.clearHistory': 'చరిత్ర తొలగించు',
   'bench.na': 'లేదు',
+
+  'a11y.progress': 'పురోగతి',
 }
 
 export default te

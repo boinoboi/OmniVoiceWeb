@@ -12,3 +12,5 @@
 - 2026-12-05 — PWA via vite-plugin-pwa (generateSW). App shell precached; ORT wasm runtime-cached on first use;
   model files stay in the app's own caches (`omnivoice-models-v1`, `transformers-cache`). `navigator.storage.persist()` requested.
 - 2026-12-05 — UI becomes a tabbed shell (hash routes): Speak, Listen, Translate, Converse, Models, Lab.
+- 2026-12-05 — int8 (q8) speech models run on WASM even when WebGPU exists: measured 3.4–7x faster on RTX 3090
+  (eval/bench/desktop-rtx3090.csv). WebGPU used for fp32/fp16/q4f16 only; f16 dtypes need adapter 'shader-f16'.

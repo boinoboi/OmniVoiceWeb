@@ -357,6 +357,8 @@ const ur: Dict = {
   'bench.copySummary': 'خلاصہ کاپی کریں',
   'bench.clearHistory': 'تاریخچہ صاف کریں',
   'bench.na': 'دستیاب نہیں',
+
+  'a11y.progress': 'پیش رفت',
 }
 
 export default ur

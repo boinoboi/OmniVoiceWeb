@@ -357,6 +357,8 @@ const kn: Dict = {
   'bench.copySummary': 'ಸಾರಾಂಶ ನಕಲಿಸಿ',
   'bench.clearHistory': 'ಇತಿಹಾಸ ಅಳಿಸಿ',
   'bench.na': 'ಲಭ್ಯವಿಲ್ಲ',
+
+  'a11y.progress': 'ಪ್ರಗತಿ',
 }
 
 export default kn

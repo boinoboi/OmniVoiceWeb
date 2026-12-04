@@ -357,6 +357,8 @@ const ml: Dict = {
   'bench.copySummary': 'സംഗ്രഹം പകർത്തുക',
   'bench.clearHistory': 'ചരിത്രം മായ്ക്കുക',
   'bench.na': 'ലഭ്യമല്ല',
+
+  'a11y.progress': 'പുരോഗതി',
 }
 
 export default ml

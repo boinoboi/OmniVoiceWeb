@@ -348,6 +348,8 @@ const ja: Dict = {
   'bench.copySummary': '概要をコピー',
   'bench.clearHistory': '履歴を消去',
   'bench.na': '利用不可',
+
+  'a11y.progress': '進捗',
 }
 
 export default ja

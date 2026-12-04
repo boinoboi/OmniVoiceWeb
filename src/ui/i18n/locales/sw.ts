@@ -357,6 +357,8 @@ const sw: Dict = {
   'bench.copySummary': 'Nakili muhtasari',
   'bench.clearHistory': 'Futa historia',
   'bench.na': 'haipatikani',
+
+  'a11y.progress': 'Maendeleo',
 }
 
 export default sw

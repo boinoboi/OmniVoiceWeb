@@ -1626,7 +1626,19 @@ textarea.textarea.sp-text {
 
   .topbar-right {
     flex: 0 0 auto;
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .status {
+    letter-spacing: 0.02em;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand h1 {
+    white-space: normal;
   }
 
   .lang-switch {
@@ -1776,8 +1788,8 @@ textarea.textarea.sp-text {
 }
 
 .pk-check input {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   flex: none;
   accent-color: var(--accent);
 }
@@ -1860,11 +1872,6 @@ textarea.textarea.sp-text {
   outline: none;
 }
 
-@media (max-width: 767px) {
-  .topbar-right {
-    flex-basis: 100%;
-  }
-}
 
 /* bench */
 

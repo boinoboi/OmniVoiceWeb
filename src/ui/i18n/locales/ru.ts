@@ -361,6 +361,8 @@ const ru: Dict = {
   'bench.copySummary': 'Копировать сводку',
   'bench.clearHistory': 'Очистить историю',
   'bench.na': 'н/д',
+
+  'a11y.progress': 'Прогресс',
 }
 
 export default ru

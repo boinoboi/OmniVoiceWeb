@@ -357,6 +357,8 @@ const ta: Dict = {
   'bench.copySummary': 'சுருக்கத்தை நகலெடு',
   'bench.clearHistory': 'வரலாற்றை அழி',
   'bench.na': 'இல்லை',
+
+  'a11y.progress': 'முன்னேற்றம்',
 }
 
 export default ta

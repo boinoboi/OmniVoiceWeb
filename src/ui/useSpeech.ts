@@ -22,7 +22,8 @@ export function useSpeech() {
   const [notice, setNotice] = useState<string | null>(null)
   const [device, setDevice] = useState<SpeechDevice | null>(null)
 
-  useEffect(() => {
+  const ensureWorker = useCallback((): Worker => {
+    if (workerRef.current) return workerRef.current
     const worker = new Worker(new URL('../worker/speech.worker.ts', import.meta.url), {
       type: 'module',
     })
@@ -58,18 +59,22 @@ export function useSpeech() {
     }
     worker.onerror = (e) => fail(e.message || 'Speech worker crashed')
     worker.onmessageerror = () => fail('Speech worker message error')
-    return () => {
-      worker.terminate()
-      workerRef.current = null
-      for (const p of map.values()) p.reject(new Error('Speech worker terminated'))
-      map.clear()
-    }
+    return worker
   }, [])
+
+  useEffect(
+    () => () => {
+      workerRef.current?.terminate()
+      workerRef.current = null
+      for (const p of pending.current.values()) p.reject(new Error('Speech worker terminated'))
+      pending.current.clear()
+    },
+    [],
+  )
 
   const request = useCallback(
     (message: Distribute<SpeechRequest>, kind: SpeechStatus, transfer?: Transferable[]) => {
-      const worker = workerRef.current
-      if (!worker) return Promise.reject(new Error('Speech worker not ready'))
+      const worker = ensureWorker()
       const id = nextId.current++
       setStatus(kind)
       setError(null)
@@ -79,7 +84,7 @@ export function useSpeech() {
         worker.postMessage({ ...message, id }, transfer ?? [])
       })
     },
-    [],
+    [ensureWorker],
   )
 
   const loadWithDevice = useCallback(

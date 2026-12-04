@@ -417,6 +417,8 @@ export const en = {
   'bench.copySummary': 'Copy summary',
   'bench.clearHistory': 'Clear history',
   'bench.na': 'n/a',
+
+  'a11y.progress': 'Progress',
 } as const
 
 export type Key = keyof typeof en

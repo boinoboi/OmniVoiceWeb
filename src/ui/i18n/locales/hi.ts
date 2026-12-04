@@ -418,6 +418,8 @@ const hi: Dict = {
   'bench.copySummary': 'सारांश कॉपी करें',
   'bench.clearHistory': 'इतिहास मिटाएँ',
   'bench.na': 'उपलब्ध नहीं',
+
+  'a11y.progress': 'प्रगति',
 }
 
 export default hi

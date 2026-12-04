@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useModelManager } from './useModelManager'
 import { useBytes, useT } from './i18n/useI18n'
 import { useEngineText } from './engineText'
@@ -38,6 +38,7 @@ export function ModelManager({ gpu, device }: Props) {
   const manager = useModelManager(backend)
   const { profile, setProfile, progress, downloading, error, allReady, cacheSupported } = manager
 
+  const [asking, setAsking] = useState(false)
   const groups = useMemo(() => groupStatuses(manager.statuses), [manager.statuses])
   const pct = progress.total > 0 ? Math.min(100, (progress.loaded / progress.total) * 100) : 0
   const feasibility = useMemo(
@@ -56,12 +57,11 @@ export function ModelManager({ gpu, device }: Props) {
         </span>
       </div>
 
-      <div className="segmented" role="tablist" aria-label={t('models.profile')}>
+      <div className="segmented" role="group" aria-label={t('models.profile')}>
         {(['lite', 'full'] as Profile[]).map((p) => (
           <button
             key={p}
-            role="tab"
-            aria-selected={profile === p}
+            aria-pressed={profile === p}
             className={profile === p ? 'active' : ''}
             disabled={downloading}
             onClick={() => setProfile(p)}
@@ -78,7 +78,7 @@ export function ModelManager({ gpu, device }: Props) {
           : t('models.fullInfo')}
       </p>
 
-      <div className="progress">
+      <div className="progress" role="progressbar" aria-label={t('a11y.progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}>
         <span style={{ width: `${pct}%` }} />
       </div>
 
@@ -105,9 +105,9 @@ export function ModelManager({ gpu, device }: Props) {
         ))}
       </p>
 
-      {error && <p className="notice err">{tr(error)}</p>}
+      {error && <p className="notice err" role="alert">{tr(error)}</p>}
       {!cacheSupported && (
-        <p className="notice err">
+        <p className="notice err" role="alert">
           {t('models.noCache')}
         </p>
       )}
@@ -126,10 +126,30 @@ export function ModelManager({ gpu, device }: Props) {
         <button className="btn" onClick={() => void manager.prune()} disabled={downloading}>
           {t('models.prune')}
         </button>
-        <button className="btn" onClick={() => void manager.clear()} disabled={downloading}>
+        <button className="btn" onClick={() => setAsking(true)} disabled={downloading}>
           {t('models.clear')}
         </button>
       </div>
+      {asking && (
+        <div className="notice warn" role="alertdialog" aria-label={t('models.clear')}>
+          <p>{t('pack.removeAsk')}</p>
+          <div className="pk-actions">
+            <button
+              type="button"
+              className="btn danger"
+              onClick={() => {
+                setAsking(false)
+                void manager.clear()
+              }}
+            >
+              {t('pack.removeYes')}
+            </button>
+            <button type="button" className="btn" onClick={() => setAsking(false)}>
+              {t('pack.keep')}
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
