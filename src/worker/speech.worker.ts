@@ -1,7 +1,9 @@
 import { env } from '@huggingface/transformers'
 import { IdleReleaser } from '../engine/memory'
 import { asrLoaded, disposeAsr, loadAsr, transcribe, type AsrOptions, type AsrResult } from '../engine/speech/asr'
-import type { MtEngine, SpeechDevice } from '../engine/speech/models'
+import { pickSpeechDevice } from '../engine/speech/devicePolicy'
+import { getSpeechModel, type MtEngine, type SpeechDevice } from '../engine/speech/models'
+import { requestWebGpuAdapter } from '../engine/webgpu'
 import { configureTransformers } from '../engine/speech/transformersEnv'
 import { disposeTranslators, translate, translatorsLoaded } from '../engine/speech/translate'
 
@@ -22,8 +24,8 @@ export interface SpeechProgress {
 export type SpeechResponse =
   | ({ type: 'progress'; id: number } & SpeechProgress)
   | { type: 'ready'; id: number; device: SpeechDevice }
-  | ({ type: 'transcript'; id: number } & AsrResult)
-  | { type: 'translation'; id: number; text: string }
+  | ({ type: 'transcript'; id: number; device: SpeechDevice } & AsrResult)
+  | { type: 'translation'; id: number; text: string; device: SpeechDevice }
   | { type: 'error'; id: number; message: string }
   | { type: 'notice'; message: string }
 
@@ -37,18 +39,31 @@ configureTransformers(env as never, import.meta.env.BASE_URL)
 
 const post = (m: SpeechResponse) => scope.postMessage(m)
 const cancelled = new Set<number>()
-let devicePromise: Promise<SpeechDevice> | undefined
-let webgpuFailed = false
+const webgpuFailed = new Set<string>()
+let gpuProbe: Promise<{ hasWebGpu: boolean; hasF16: boolean }> | undefined
 
-const pickDevice = async (): Promise<SpeechDevice> =>
-  webgpuFailed ? 'wasm' : (devicePromise ??= (async () => {
+const probeGpu = () =>
+  (gpuProbe ??= (async () => {
     try {
-      const gpu = (navigator as unknown as { gpu?: { requestAdapter(): Promise<unknown> } }).gpu
-      return gpu && (await gpu.requestAdapter()) ? 'webgpu' : 'wasm'
+      const { adapter } = await requestWebGpuAdapter()
+      const onnx = env.backends.onnx as unknown as { webgpu?: { adapter?: object } }
+      if (onnx.webgpu) onnx.webgpu.adapter = adapter
+      return { hasWebGpu: true, hasF16: !!adapter.features?.has('shader-f16') }
     } catch {
-      return 'wasm'
+      return { hasWebGpu: false, hasF16: false }
     }
   })())
+
+const modelIdOf = (m: Exclude<SpeechRequest, { type: 'cancel' }>): string | null =>
+  m.type === 'dispose' ? null : m.type === 'translate' ? (m.engine === 'nllb' ? 'mt-global' : 'mt-lite') : m.modelId
+
+const pickDevice = async (modelId: string): Promise<SpeechDevice> => {
+  const gpu = await probeGpu()
+  const model = getSpeechModel(modelId)
+  const r = pickSpeechDevice(modelId, model?.dtype.webgpu, gpu.hasWebGpu && !webgpuFailed.has(modelId), gpu.hasF16)
+  if ('error' in r) throw new Error(`${model?.label ?? modelId} ${r.error}`)
+  return r.device
+}
 
 const idle = new IdleReleaser({
   timeoutMs: 5 * 60_000,
@@ -79,11 +94,11 @@ const run = async (m: Exclude<SpeechRequest, { type: 'cancel' }>, device: Speech
     await loadAsr(m.modelId, device, progressFor(id))
     const result = await transcribe(m.audio, m.options)
     if (cancelled.delete(id)) throw new Error('cancelled')
-    post({ type: 'transcript', id, ...result })
+    post({ type: 'transcript', id, device, ...result })
   } else {
     const text = await translate(m.text, m.src, m.tgt, m.engine, progressFor(id), device)
     if (cancelled.delete(id)) throw new Error('cancelled')
-    post({ type: 'translation', id, text })
+    post({ type: 'translation', id, text, device })
   }
 }
 
@@ -93,17 +108,18 @@ let queued = 0
 const handle = async (m: Exclude<SpeechRequest, { type: 'cancel' }>) => {
   idle.cancel()
   try {
-    let device = await pickDevice()
+    const modelId = modelIdOf(m)
+    let device: SpeechDevice = modelId ? await pickDevice(modelId) : 'wasm'
     try {
       await run(m, device)
     } catch (error) {
-      if (device !== 'webgpu' || (error instanceof Error && error.message === 'cancelled')) throw error
+      if (!modelId || device !== 'webgpu' || (error instanceof Error && error.message === 'cancelled')) throw error
       const detail = error instanceof Error ? error.message : String(error)
       post({ type: 'notice', message: `WebGPU failed (${detail.slice(0, 160)}) - falling back to WASM` })
       await disposeAsr()
       await disposeTranslators()
-      webgpuFailed = true
-      device = 'wasm'
+      webgpuFailed.add(modelId)
+      device = await pickDevice(modelId)
       await run(m, device)
     }
   } catch (error) {

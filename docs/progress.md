@@ -22,3 +22,5 @@
 - Commit 4005bfc: Converse (face-to-face interpreter, history), i18n all tabs, mobile UX polish, NLLB dtype fix.
   Speech e2e green in node: opus+nllb en→hi "आज आप कैसे हैं?", whisper-base exact transcript.
 - In progress: real-GPU OmniVoice TTS browser e2e; offline-pack onboarding + install + system-voice fallback.
+- Commit 339d7b6: Lab device benchmark (CSV/JSON export), final report draft (docs/final-report), tabbed smoke test.
+- First real-GPU bench (RTX 3090): TTS RTF 2.4–3.0 (slower than real time), Whisper en WER 0, Whisper small hi-en WER 0.33.

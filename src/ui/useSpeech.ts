@@ -45,7 +45,7 @@ export function useSpeech() {
         setError(m.message)
         p.reject(new Error(m.message))
       } else {
-        if (m.type === 'ready') setDevice(m.device)
+        if (m.type === 'ready' || m.type === 'transcript' || m.type === 'translation') setDevice(m.device)
         p.resolve(m)
       }
       if (map.size === 0) setStatus('idle')
@@ -82,29 +82,44 @@ export function useSpeech() {
     [],
   )
 
-  const load = useCallback(
-    async (modelId: string) => {
-      await request({ type: 'load', modelId }, 'loading')
+  const loadWithDevice = useCallback(
+    async (modelId: string): Promise<SpeechDevice> => {
+      const r = await request({ type: 'load', modelId }, 'loading')
+      if (r.type !== 'ready') throw new Error('Unexpected response')
+      return r.device
     },
     [request],
   )
 
+  const load = useCallback(
+    async (modelId: string): Promise<void> => {
+      await loadWithDevice(modelId)
+    },
+    [loadWithDevice],
+  )
+
   const transcribe = useCallback(
-    async (modelId: string, audio: Float32Array, options?: AsrOptions): Promise<AsrResult> => {
+    async (modelId: string, audio: Float32Array, options?: AsrOptions): Promise<AsrResult & { device: SpeechDevice }> => {
       const r = await request({ type: 'transcribe', modelId, audio, options }, 'busy', [audio.buffer])
       if (r.type !== 'transcript') throw new Error('Unexpected response')
-      return { text: r.text, chunks: r.chunks }
+      return { text: r.text, chunks: r.chunks, device: r.device }
+    },
+    [request],
+  )
+
+  const translateWithDevice = useCallback(
+    async (text: string, src: string, tgt: string, engine: MtEngine) => {
+      const r = await request({ type: 'translate', text, src, tgt, engine }, 'busy')
+      if (r.type !== 'translation') throw new Error('Unexpected response')
+      return { text: r.text, device: r.device }
     },
     [request],
   )
 
   const translate = useCallback(
-    async (text: string, src: string, tgt: string, engine: MtEngine): Promise<string> => {
-      const r = await request({ type: 'translate', text, src, tgt, engine }, 'busy')
-      if (r.type !== 'translation') throw new Error('Unexpected response')
-      return r.text
-    },
-    [request],
+    async (text: string, src: string, tgt: string, engine: MtEngine): Promise<string> =>
+      (await translateWithDevice(text, src, tgt, engine)).text,
+    [translateWithDevice],
   )
 
   const cancel = useCallback(() => {
@@ -113,5 +128,5 @@ export function useSpeech() {
 
   const dispose = useCallback(() => workerRef.current?.postMessage({ type: 'dispose' }), [])
 
-  return { status, progress, error, notice, device, load, transcribe, translate, cancel, dispose }
+  return { status, progress, error, notice, device, load, loadWithDevice, transcribe, translate, translateWithDevice, cancel, dispose }
 }

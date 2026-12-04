@@ -1,5 +1,6 @@
 import * as ortWebgpu from 'onnxruntime-web/webgpu'
 import { getModelBlob } from './cache'
+import { requestWebGpuAdapter } from './webgpu'
 
 export type Device = 'webgpu' | 'wasm'
 export type OrtModule = typeof ortWebgpu
@@ -16,49 +17,13 @@ export async function moduleFor(device: Device): Promise<OrtModule> {
   return wasmModule
 }
 
-interface NavigatorGpuLike {
-  requestAdapter(options?: {
-    powerPreference?: string
-    forceFallbackAdapter?: boolean
-    compatibilityMode?: boolean
-    featureLevel?: string
-  }): Promise<object | null>
-}
-
 export async function ensureWebGpuAdapter(module: OrtModule): Promise<void> {
-  const gpu = (navigator as unknown as { gpu?: NavigatorGpuLike }).gpu
-  if (!gpu) throw new Error('navigator.gpu is undefined')
   const env = module.env as unknown as { webgpu?: { adapter?: object } }
   env.webgpu = env.webgpu ?? {}
   if (env.webgpu.adapter) return
-
-  const strategies: Array<[string, Parameters<NavigatorGpuLike['requestAdapter']>[0]]> = [
-    ['default', undefined],
-    ['high-performance', { powerPreference: 'high-performance' }],
-    ['low-power', { powerPreference: 'low-power' }],
-    ['featureLevel-compat', { featureLevel: 'compatibility' }],
-    ['compatibilityMode-legacy', { compatibilityMode: true }],
-    ['fallback', { forceFallbackAdapter: true }],
-  ]
-  const errors: string[] = []
-  for (let round = 0; round < 3; round++) {
-    for (const [name, options] of strategies) {
-      try {
-        const adapter = await gpu.requestAdapter(options)
-        if (adapter) {
-          env.webgpu.adapter = adapter
-          adapterStrategy = name
-          return
-        }
-      } catch (error) {
-        errors.push(`${name}: ${error instanceof Error ? error.message : String(error)}`)
-      }
-    }
-    await new Promise((resolve) => setTimeout(resolve, 300))
-  }
-  throw new Error(
-    `No WebGPU adapter returned for any request (tried default/high-power/low-power/compatibility/fallback). ${errors.slice(-2).join('; ')}`,
-  )
+  const { adapter, strategy } = await requestWebGpuAdapter()
+  env.webgpu.adapter = adapter
+  adapterStrategy = strategy
 }
 
 export function configureOrt(module: OrtModule): void {

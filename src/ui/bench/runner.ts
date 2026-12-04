@@ -8,7 +8,7 @@ import { sampleMemoryMB, snapshotDevice } from './device'
 import { BENCH_MT, BENCH_SENTENCES, SKIP, type BenchRow, type BenchRun } from './types'
 import { wer } from './wer'
 
-type Speech = Pick<ReturnType<typeof useSpeech>, 'load' | 'transcribe' | 'translate' | 'cancel' | 'dispose'>
+type Speech = Pick<ReturnType<typeof useSpeech>, 'loadWithDevice' | 'transcribe' | 'translateWithDevice' | 'cancel' | 'dispose'>
 
 export interface Progress {
   done: number
@@ -137,6 +137,7 @@ export async function runBench(o: BenchOptions): Promise<BenchRun> {
             audio.push({ id: s.id, text: s.text, lang: s.lang, samples: resample(r.samples, r.sampleRate ?? 24000, 16000) })
             await push({
               test: 'tts', model: TTS_MODEL, sentence: s.id, status: 'ok', backend: 'webgpu',
+              note: ttfa === undefined ? 'time to first audio (whole clip, no streaming)' : undefined,
               loadMs: i === 0 ? loadMs : undefined, ttfaMs: ttfa ?? totalMs, totalMs, audioS, rtf: totalMs / 1000 / audioS,
             })
           } catch (e) {
@@ -168,15 +169,15 @@ export async function runBench(o: BenchOptions): Promise<BenchRun> {
         continue
       }
       let loadMs: number
-      const backend = device.backend
+      let backend: string | undefined
       try {
         step(`asr ${a.id} load`)
         const t0 = performance.now()
-        await speech.load(a.id)
+        backend = await speech.loadWithDevice(a.id)
         loadMs = performance.now() - t0
       } catch (e) {
         if (stopped()) break
-        await push({ test: 'asr', model: a.id, sentence: '-', status: 'error', note: err(e) })
+        await push({ test: 'asr', model: a.id, sentence: '-', status: 'error', note: err(e), backend })
         continue
       }
       for (const [i, s] of audio.entries()) {
@@ -185,6 +186,7 @@ export async function runBench(o: BenchOptions): Promise<BenchRun> {
         try {
           const t0 = performance.now()
           const r = await speech.transcribe(a.id, s.samples.slice(), { language: s.lang })
+          backend = r.device
           const totalMs = performance.now() - t0
           const audioS = s.samples.length / 16000
           await push({
@@ -208,11 +210,11 @@ export async function runBench(o: BenchOptions): Promise<BenchRun> {
         continue
       }
       let loadMs: number
-      const backend = device.backend
+      let backend: string | undefined
       try {
         step(`mt ${m.id} load`)
         const t0 = performance.now()
-        await speech.translate('Hello.', 'en', 'hi', m.engine)
+        backend = (await speech.translateWithDevice('Hello.', 'en', 'hi', m.engine)).device
         loadMs = performance.now() - t0
       } catch (e) {
         if (stopped()) break
@@ -224,7 +226,8 @@ export async function runBench(o: BenchOptions): Promise<BenchRun> {
         step(`mt ${m.id} ${i + 1}`)
         try {
           const t0 = performance.now()
-          const out = await speech.translate(text, 'en', 'hi', m.engine)
+          const { text: out, device: used } = await speech.translateWithDevice(text, 'en', 'hi', m.engine)
+          backend = used
           await push({
             test: 'mt', model: m.id, sentence: `en${i + 1}`, status: 'ok', backend,
             loadMs: i === 0 ? loadMs : undefined, totalMs: performance.now() - t0, text: out,

@@ -44,7 +44,7 @@ Whisper speech-to-text and Opus-MT / NLLB-200 translation. Text and audio never 
   first for mobile phones, then laptops and tablets.
 
 ## Evidence on Hand
-- Measured: int4 backbone 280 MB, exact Whisper ASR (WER 0.00) on the test sentence, 2.56 s generation on an
+- Measured: int4 backbone 280 MB, exact Whisper ASR (WER 0.00) on the test sentence, 2.56 s of audio produced on an
   RTX 3090 in-browser (docs/RESULTS.md, eval/results.json). No user testimonials or adoption numbers exist;
   do not invent them.
 
