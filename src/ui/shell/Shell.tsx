@@ -1,12 +1,15 @@
 import { useState, useRef, type KeyboardEvent, type ReactNode } from 'react'
-import { TAB_IDS, useHashRoute, useOnline, type TabId } from './useHashRoute'
+import { TAB_IDS, useHashRoute, type TabId } from './useHashRoute'
 import { useT } from '../i18n/useI18n'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { InstallButton } from '../install/InstallButton'
+import { Onboarding } from '../onboarding/Onboarding'
+import { useOffline } from '../onboarding/useOffline'
 
 export function Shell({ render }: { render: (id: TabId) => ReactNode }) {
   const t = useT()
   const [tab, go] = useHashRoute()
-  const online = useOnline()
+  const { status } = useOffline()
   const [seen, setSeen] = useState<TabId[]>([tab])
   if (!seen.includes(tab)) setSeen([...seen, tab])
   const refs = useRef<Record<string, HTMLButtonElement | null>>({})
@@ -29,6 +32,7 @@ export function Shell({ render }: { render: (id: TabId) => ReactNode }) {
 
   return (
     <div className="shell">
+      <Onboarding />
       <a className="skip" href="#main">
         {t('shell.skip')}
       </a>
@@ -42,9 +46,10 @@ export function Shell({ render }: { render: (id: TabId) => ReactNode }) {
             </div>
           </div>
           <div className="topbar-right">
-            <span className={`status ${online ? 'on' : 'off'}`} role="status">
+            <InstallButton className="install-top" />
+            <span className={`status ${status === 'offline' ? 'off' : 'on'} ${status}`} role="status">
               <span className="dot" aria-hidden="true" />
-              {online ? t('shell.online') : t('shell.offline')}
+              {t(`shell.${status}`)}
             </span>
             <LanguageSwitcher />
           </div>

@@ -1701,3 +1701,167 @@ textarea.textarea.sp-text {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* offline pack */
+
+.pk {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  background: var(--bg);
+  padding-block: 32px calc(32px + env(safe-area-inset-bottom));
+}
+
+.pk-inner {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.pk-h {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.pk-chips,
+.pk-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pk-seg {
+  margin-block-end: 12px;
+}
+
+.pk-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--fg);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.pk-chip[aria-pressed='true'] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.pk-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--rule);
+}
+
+.pk-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding-block: 8px;
+  border-block-end: 1px solid var(--rule);
+}
+
+.pk-check {
+  cursor: pointer;
+}
+
+.pk-check input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.pk-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.pk-state {
+  display: block;
+}
+
+.pk-total {
+  font-weight: 600;
+}
+
+.pk-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border: 1.5px solid var(--fg);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.pk-mark.ready {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.pk-bar {
+  position: sticky;
+  top: 0;
+}
+
+.pk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.status.ready .dot,
+.status.online .dot {
+  background: var(--fg);
+}
+
+.status.ready .dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.install {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.install-top {
+  display: none;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-block-end: 12px;
+}
+
+@media (min-width: 768px) {
+  .install-top {
+    display: inline-flex;
+  }
+}
+
+.pk h2:focus {
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  .topbar-right {
+    flex-basis: 100%;
+  }
+}

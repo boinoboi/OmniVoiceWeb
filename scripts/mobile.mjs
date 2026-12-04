@@ -143,6 +143,7 @@ async function runDevice(page, dev) {
   if (dev.ua) await page.setUserAgent(dev.ua)
   if (dev.viewport) await page.setViewport(dev.viewport)
   await page.evaluateOnNewDocument(instrument, dev.emu ?? {})
+  await page.evaluateOnNewDocument(() => localStorage.setItem('ov.pack', '{"state":"skipped"}'))
   const cdp = await page.createCDPSession()
   if (dev.cpu) await cdp.send('Emulation.setCPUThrottlingRate', { rate: dev.cpu })
   if (dev.net) {
