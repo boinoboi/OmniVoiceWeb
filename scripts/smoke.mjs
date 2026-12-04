@@ -27,7 +27,7 @@ async function check(name, viewport) {
     const text = (sel) => document.querySelector(sel)?.textContent ?? ''
     return {
       title: document.title,
-      codeSwitching: text('.pill'),
+      codeSwitching: text('.display'),
       profileButtons: document.querySelectorAll('.segmented button').length,
       liteGroups: document.querySelectorAll('.filelist li').length,
       deviceBadge: text('.card .badge'),

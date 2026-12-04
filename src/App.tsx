@@ -1,55 +1,45 @@
-import { SystemCheck } from './ui/SystemCheck'
-import { ModelManager } from './ui/ModelManager'
-import { EngineLab } from './ui/EngineLab'
-import { Synthesizer } from './ui/Synthesizer'
-import { Dashboard } from './ui/Dashboard'
+import { lazy, Suspense, type ReactNode } from 'react'
+import { Shell } from './ui/shell/Shell'
+import { SpeakTab } from './ui/tabs/SpeakTab'
 import { useCapabilities } from './ui/useCapabilities'
+import type { TabId } from './ui/shell/useHashRoute'
+
+const ListenTab = lazy(() => import('./ui/tabs/ListenTab').then((m) => ({ default: m.ListenTab })))
+const TranslateTab = lazy(() =>
+  import('./ui/tabs/TranslateTab').then((m) => ({ default: m.TranslateTab })),
+)
+const ConverseTab = lazy(() =>
+  import('./ui/tabs/ConverseTab').then((m) => ({ default: m.ConverseTab })),
+)
+const ModelsTab = lazy(() => import('./ui/tabs/ModelsTab').then((m) => ({ default: m.ModelsTab })))
+const LabTab = lazy(() => import('./ui/tabs/LabTab').then((m) => ({ default: m.LabTab })))
 
 export default function App() {
-  const { gpu, device, tier, storage } = useCapabilities()
+  const caps = useCapabilities()
+  const { gpu, device, tier, storage } = caps
 
+  const render = (id: TabId): ReactNode => {
+    switch (id) {
+      case 'speak':
+        return <SpeakTab device={gpu?.navigatorGpu ? 'webgpu' : 'wasm'} />
+      case 'listen':
+        return <Lazy><ListenTab /></Lazy>
+      case 'translate':
+        return <Lazy><TranslateTab /></Lazy>
+      case 'converse':
+        return <Lazy><ConverseTab /></Lazy>
+      case 'models':
+        return <Lazy><ModelsTab gpu={gpu} device={device} tier={tier} storage={storage} /></Lazy>
+      case 'lab':
+        return <Lazy><LabTab gpu={gpu} /></Lazy>
+    }
+  }
+
+  return <Shell render={render} />
+}
+
+function Lazy({ children }: { children: ReactNode }) {
   return (
-    <div className="app">
-      <header className="header">
-        <div className="brand">
-          <span className="logo">OV</span>
-          <div>
-            <h1>OmniVoice Web</h1>
-            <p className="tagline">Mix languages mid-sentence · 600+ languages · local WebGPU</p>
-          </div>
-        </div>
-        <a
-          className="ghost-link"
-          href="https://github.com/boinoboi/OmniVoiceWeb"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Source
-        </a>
-      </header>
-
-      <div className="hero-strip">
-        <span className="pill">Code-switching ready</span>
-        <span className="muted small">
-          Speak English and Spanish (or any of 600+ languages) in the same sentence — OmniVoice
-          follows without switching voices.
-        </span>
-      </div>
-
-      <main className="grid">
-        <SystemCheck gpu={gpu} device={device} tier={tier} storage={storage} />
-        <ModelManager gpu={gpu} device={device} />
-        <EngineLab gpu={gpu} />
-        <Dashboard />
-        <Synthesizer device={gpu?.navigatorGpu ? 'webgpu' : 'wasm'} />
-      </main>
-
-      <footer className="footer">
-        <p className="muted small">
-          Model weights are CC-BY-NC. Never use voice cloning without consent. All audio is generated
-          on your device and never uploaded.
-        </p>
-      </footer>
-    </div>
+    <Suspense fallback={<p className="muted small" role="status">Loading…</p>}>{children}</Suspense>
   )
 }

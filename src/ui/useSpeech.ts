@@ -1,0 +1,113 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { AsrOptions, AsrResult } from '../engine/speech/asr'
+import type { MtEngine, SpeechDevice } from '../engine/speech/models'
+import type { SpeechProgress, SpeechRequest, SpeechResponse } from '../worker/speech.worker'
+
+export type SpeechStatus = 'idle' | 'loading' | 'busy' | 'error'
+
+interface Pending {
+  resolve: (value: SpeechResponse) => void
+  reject: (error: Error) => void
+}
+
+type Distribute<T> = T extends { id: number } ? Omit<T, 'id'> : never
+
+export function useSpeech() {
+  const workerRef = useRef<Worker | null>(null)
+  const pending = useRef(new Map<number, Pending>())
+  const nextId = useRef(1)
+  const [status, setStatus] = useState<SpeechStatus>('idle')
+  const [progress, setProgress] = useState<SpeechProgress | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
+  const [device, setDevice] = useState<SpeechDevice | null>(null)
+
+  useEffect(() => {
+    const worker = new Worker(new URL('../worker/speech.worker.ts', import.meta.url), {
+      type: 'module',
+    })
+    workerRef.current = worker
+    const map = pending.current
+    worker.onmessage = (event: MessageEvent<SpeechResponse>) => {
+      const m = event.data
+      if (m.type === 'progress') {
+        setProgress({ file: m.file, loaded: m.loaded, total: m.total, status: m.status })
+        return
+      }
+      if (m.type === 'notice') {
+        setNotice(m.message)
+        return
+      }
+      const p = map.get(m.id)
+      if (!p) return
+      map.delete(m.id)
+      if (m.type === 'error') {
+        setError(m.message)
+        p.reject(new Error(m.message))
+      } else {
+        if (m.type === 'ready') setDevice(m.device)
+        p.resolve(m)
+      }
+      if (map.size === 0) setStatus('idle')
+    }
+    const fail = (message: string) => {
+      setError(message)
+      setStatus('idle')
+      for (const p of map.values()) p.reject(new Error(message))
+      map.clear()
+    }
+    worker.onerror = (e) => fail(e.message || 'Speech worker crashed')
+    worker.onmessageerror = () => fail('Speech worker message error')
+    return () => {
+      worker.terminate()
+      workerRef.current = null
+      for (const p of map.values()) p.reject(new Error('Speech worker terminated'))
+      map.clear()
+    }
+  }, [])
+
+  const request = useCallback(
+    (message: Distribute<SpeechRequest>, kind: SpeechStatus, transfer?: Transferable[]) => {
+      const worker = workerRef.current
+      if (!worker) return Promise.reject(new Error('Speech worker not ready'))
+      const id = nextId.current++
+      setStatus(kind)
+      setError(null)
+      setProgress(null)
+      return new Promise<SpeechResponse>((resolve, reject) => {
+        pending.current.set(id, { resolve, reject })
+        worker.postMessage({ ...message, id }, transfer ?? [])
+      })
+    },
+    [],
+  )
+
+  const load = useCallback(
+    async (modelId: string) => {
+      await request({ type: 'load', modelId }, 'loading')
+    },
+    [request],
+  )
+
+  const transcribe = useCallback(
+    async (modelId: string, audio: Float32Array, options?: AsrOptions): Promise<AsrResult> => {
+      const r = await request({ type: 'transcribe', modelId, audio, options }, 'busy', [audio.buffer])
+      if (r.type !== 'transcript') throw new Error('Unexpected response')
+      return { text: r.text, chunks: r.chunks }
+    },
+    [request],
+  )
+
+  const translate = useCallback(
+    async (text: string, src: string, tgt: string, engine: MtEngine): Promise<string> => {
+      const r = await request({ type: 'translate', text, src, tgt, engine }, 'busy')
+      if (r.type !== 'translation') throw new Error('Unexpected response')
+      return r.text
+    },
+    [request],
+  )
+
+  const dispose = useCallback(() => workerRef.current?.postMessage({ type: 'dispose' }), [])
+
+  return { status, progress, error, notice, device, load, transcribe, translate, dispose }
+}

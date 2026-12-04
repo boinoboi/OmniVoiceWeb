@@ -121,10 +121,10 @@ export function ModelManager({ gpu, device }: Props) {
             Cancel
           </button>
         )}
-        <button className="btn ghost" onClick={() => void manager.prune()} disabled={downloading}>
+        <button className="btn" onClick={() => void manager.prune()} disabled={downloading}>
           Remove other models
         </button>
-        <button className="btn ghost" onClick={() => void manager.clear()} disabled={downloading}>
+        <button className="btn" onClick={() => void manager.clear()} disabled={downloading}>
           Clear cache
         </button>
       </div>

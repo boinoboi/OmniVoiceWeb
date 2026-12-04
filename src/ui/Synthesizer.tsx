@@ -12,9 +12,9 @@ const TARGET_RATE = 24000
 const MAX_REFERENCE_SECONDS = 30
 
 const EXAMPLES = [
-  'Hola, how are you doing today? 你今天怎么样？',
+  'आज मौसम बहुत अच्छा है, let us go for a walk.',
   'Hello, kaise ho tum? Let us test the system.',
-  'Bonjour, je vais bien — thanks for asking.',
+  'मला भूक लागली आहे, so let us eat something.',
 ]
 
 async function decodeToMono(file: File): Promise<{ samples: Float32Array; seconds: number }> {
@@ -110,26 +110,24 @@ export function Synthesizer({ device }: { device: Device }) {
         placeholder="Type something to speak — mix languages freely…"
       />
 
-      <div className="chips">
-        {EXAMPLES.map((example, i) => (
-          <button
-            key={i}
-            type="button"
-            className="chip"
-            disabled={busy}
-            onClick={() => setText(example)}
-          >
-            {example.length > 34 ? `${example.slice(0, 34)}…` : example}
-          </button>
-        ))}
+      <div className="try">
+        <span className="label">Try:</span>
+        <div className="chips">
+          {EXAMPLES.map((example, i) => (
+            <button
+              key={i}
+              type="button"
+              className="chip"
+              disabled={busy}
+              onClick={() => setText(example)}
+            >
+              {example}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <p className="muted small">
-        Code-switching: write two languages in one sentence and the model keeps a single,
-        consistent voice across the language boundary.
-      </p>
-
-      <div className="controls-row">
+      <div className="lang-row">
         <label className="consent">
           <input type="checkbox" checked={translit} onChange={(e) => setTranslit(e.target.checked)} />
           <span>Romanized → native script</span>
@@ -147,6 +145,67 @@ export function Synthesizer({ device }: { device: Device }) {
             </option>
           ))}
         </select>
+      </div>
+      {parts > 3 && (
+        <p className="muted small">
+          Long input — split into <strong>{parts}</strong> parts and generated sequentially. This can
+          take a while; use Cancel to stop.
+        </p>
+      )}
+      {view.metrics && view.metrics.rms < 0.005 && (
+        <p className="notice warn">
+          Output looks like silence. If you're on WebGPU, this GPU may miscompute the int4 weights —
+          set <strong>Backbone</strong> to <strong>fp16</strong> or <strong>fp32</strong> and
+          regenerate.
+        </p>
+      )}
+      {prepared !== text && (
+        <div className="preview">
+          <span className="preview-label">Model input preview — this is what OmniVoice speaks</span>
+          <p>{prepared}</p>
+        </div>
+      )}
+
+      {device === 'wasm' && (
+        <p className="notice caution">No WebGPU here: running on CPU, slower and lower quality.</p>
+      )}
+
+      <div className="progress">
+        <span style={{ width: `${Math.round(view.ratio * 100)}%` }} />
+      </div>
+
+      <div className="actions speak-actions">
+        <button
+          className="btn primary"
+          disabled={busy || !text.trim()}
+          onClick={() => void generate(prepared)}
+        >
+          {busy ? 'Working…' : 'Speak'}
+        </button>
+        {busy && (
+          <button className="btn danger" type="button" onClick={cancel}>
+            Cancel
+          </button>
+        )}
+        {busy && (
+          <span className="muted small">
+            {view.stage}
+            {view.detail ? ` · ${view.detail}` : ''} · {elapsed.toFixed(1)}s
+          </span>
+        )}
+      </div>
+
+      {view.audioUrl && (
+        <div className="result">
+          <audio className="player" controls src={view.audioUrl} />
+          <a className="btn" href={view.audioUrl} download="omnivoice.wav">
+            Download WAV
+          </a>
+        </div>
+      )}
+
+      <details className="advanced">
+        <summary>Advanced</summary>
         <label className="consent">
           <input type="checkbox" checked={cleanup} onChange={(e) => setCleanup(e.target.checked)} />
           <span>Sanitize input</span>
@@ -170,74 +229,24 @@ export function Synthesizer({ device }: { device: Device }) {
           />
           <span>Audio decoder on CPU (fixes blank audio)</span>
         </label>
-      </div>
-      {parts > 3 && (
-        <p className="muted small">
-          Long input — split into <strong>{parts}</strong> parts and generated sequentially. This can
-          take a while; use Cancel to stop.
-        </p>
-      )}
-      {view.metrics && view.metrics.rms < 0.005 && (
-        <p className="notice warn">
-          Output looks like silence. If you're on WebGPU, this GPU may miscompute the int4 weights —
-          set <strong>Backbone</strong> to <strong>fp16</strong> or <strong>fp32</strong> and
-          regenerate.
-        </p>
-      )}
-      {prepared !== text && (
-        <div className="preview">
-          <span className="preview-label">Model input preview — this is what OmniVoice speaks</span>
-          <p>{prepared}</p>
-        </div>
-      )}
-
-      {device === 'wasm' && (
-        <p className="notice caution">
-          WebGPU isn't available, so generation runs on the CPU (WASM) — slow and lower quality. For
-          good audio, get WebGPU working: on Android Chrome only Qualcomm/ARM GPUs are enabled by
-          default, so AMD/Exynos devices must enable{' '}
-          <span className="mono">chrome://flags/#enable-unsafe-webgpu</span> and{' '}
-          <span className="mono">#ignore-gpu-blocklist</span>, then relaunch Chrome.
-        </p>
-      )}
-
-      <div className="progress">
-        <span style={{ width: `${Math.round(view.ratio * 100)}%` }} />
-      </div>
-
-      <div className="actions">
-        <button
-          className="btn primary"
-          disabled={busy || !text.trim()}
-          onClick={() => void generate(prepared)}
-        >
-          {busy ? 'Working…' : 'Generate'}
-        </button>
-        {view.audioUrl && (
-          <a className="btn ghost" href={view.audioUrl} download="omnivoice.wav">
-            Download WAV
-          </a>
-        )}
-        {busy && (
-          <button className="btn danger" type="button" onClick={cancel}>
-            Cancel
+        <div className="actions">
+          <button className="btn" type="button" onClick={playTone}>
+            Test sound
           </button>
+          <button className="btn" type="button" disabled={busy} onClick={() => void selfTest()}>
+            Test decoder
+          </button>
+        </div>
+        {device === 'wasm' && (
+          <p className="muted small">
+            WebGPU isn't available, so generation runs on the CPU (WASM) — slow and lower quality.
+            For good audio, get WebGPU working: on Android Chrome only Qualcomm/ARM GPUs are
+            enabled by default, so AMD/Exynos devices must enable{' '}
+            <span className="mono">chrome://flags/#enable-unsafe-webgpu</span> and{' '}
+            <span className="mono">#ignore-gpu-blocklist</span>, then relaunch Chrome.
+          </p>
         )}
-        <button className="btn ghost" type="button" onClick={playTone}>
-          Test sound
-        </button>
-        <button className="btn ghost" type="button" disabled={busy} onClick={() => void selfTest()}>
-          Test decoder
-        </button>
-        {busy && (
-          <span className="muted small">
-            {view.stage}
-            {view.detail ? ` · ${view.detail}` : ''} · {elapsed.toFixed(1)}s
-          </span>
-        )}
-      </div>
-
-      {view.audioUrl && <audio className="player" controls src={view.audioUrl} />}
+      </details>
 
       <details className="cloner">
         <summary>Clone a voice (optional)</summary>
@@ -298,7 +307,7 @@ export function Synthesizer({ device }: { device: Device }) {
         </label>
         <div className="actions">
           <button
-            className="btn ghost"
+            className="btn"
             type="button"
             disabled={busy || !consented}
             onClick={() => fileRef.current?.click()}
@@ -306,7 +315,7 @@ export function Synthesizer({ device }: { device: Device }) {
             Choose reference clip
           </button>
           {reference && (
-            <button className="btn ghost" type="button" onClick={clearReference}>
+            <button className="btn" type="button" onClick={clearReference}>
               Clear voice
             </button>
           )}

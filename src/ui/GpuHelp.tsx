@@ -19,7 +19,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
       <code className="mono" title={label}>
         {value}
       </code>
-      <button type="button" className="btn ghost tiny" onClick={() => void copy()}>
+      <button type="button" className="btn tiny" onClick={() => void copy()}>
         {copied ? 'Copied' : 'Copy'}
       </button>
     </div>
@@ -72,7 +72,7 @@ export function GpuHelp({ browser }: { browser: BrowserName }) {
   const [open, setOpen] = useState(false)
   return (
     <div className="gpu-help">
-      <button type="button" className="btn ghost tiny" onClick={() => setOpen((v) => !v)}>
+      <button type="button" className="btn tiny" onClick={() => setOpen((v) => !v)}>
         {open ? 'Hide' : 'How to enable WebGPU'}
       </button>
       {open && (

@@ -25,6 +25,7 @@ dist-ssr
 
 # onnxruntime-web runtime files copied at build time
 public/ort
+public/ort-tjs
 
 # Python golden-vector harness
 tools/__pycache__

@@ -1,0 +1,14 @@
+# Decisions
+
+- 2026-12-05 — Final scope: offline PWA + STT + text translation + voice translation on top of TTS.
+  Translation offers both NLLB-200 (global) and IndicTrans2 (Indian languages); user chooses which to download.
+- 2026-12-05 — STT: Whisper via transformers.js in a dedicated speech worker. Tiers: whisper-base q8 (~77 MB),
+  whisper-small q8 (~250 MB), whisper-large-v3-turbo q4f16 (~564 MB, WebGPU only).
+- 2026-12-05 — Translation engines: "Lite" = Opus-MT per language pair (~75 MB/pair, pivot via English);
+  "Global" = NLLB-200-distilled-600M quantized (~895 MB, 200 langs, CC-BY-NC). IndicTrans2 deferred to stretch:
+  transformers.js lacks the architecture and only unvetted community ONNX exports exist.
+- 2026-12-05 — Two ONNX Runtime copies kept, one per worker (TTS: app's 1.30; speech: transformers' 1.31-dev).
+  transformers.js wasm served locally from `public/ort-tjs/` (its default is a CDN, which would break offline).
+- 2026-12-05 — PWA via vite-plugin-pwa (generateSW). App shell precached; ORT wasm runtime-cached on first use;
+  model files stay in the app's own caches (`omnivoice-models-v1`, `transformers-cache`). `navigator.storage.persist()` requested.
+- 2026-12-05 — UI becomes a tabbed shell (hash routes): Speak, Listen, Translate, Converse, Models, Lab.

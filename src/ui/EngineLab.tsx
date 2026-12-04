@@ -71,7 +71,7 @@ export function EngineLab({ gpu }: { gpu: GpuInfo | null }) {
       {error && <p className="notice err">{error}</p>}
 
       {result && (
-        <div className="stats" style={{ marginTop: 14 }}>
+        <div className="stats">
           <div className="stat">
             <span className="stat-label">Provider</span>
             <span className="stat-value mono">{result.device}</span>

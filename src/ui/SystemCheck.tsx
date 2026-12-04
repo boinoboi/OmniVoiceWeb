@@ -47,7 +47,7 @@ export function SystemCheck({ gpu, device, tier, storage }: Props) {
         </div>
         <div className="stat">
           <span className="stat-label">Device</span>
-          <span className="stat-value" style={{ textTransform: 'capitalize' }}>
+          <span className="stat-value">
             {device.browser} · {deviceLabel}
             {device.cores ? ` · ${device.cores} cores` : ''}
             {device.memoryGB ? ` · ~${device.memoryGB} GB` : ''}
@@ -55,7 +55,7 @@ export function SystemCheck({ gpu, device, tier, storage }: Props) {
         </div>
         <div className="stat">
           <span className="stat-label">Tier</span>
-          <span className="stat-value" style={{ textTransform: 'capitalize' }}>
+          <span className="stat-value">
             {tier} · int4{gpu?.shaderF16 ? ' / f16' : ''}
           </span>
         </div>
