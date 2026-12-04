@@ -24,3 +24,7 @@
 - In progress: real-GPU OmniVoice TTS browser e2e; offline-pack onboarding + install + system-voice fallback.
 - Commit 339d7b6: Lab device benchmark (CSV/JSON export), final report draft (docs/final-report), tabbed smoke test.
 - First real-GPU bench (RTX 3090): TTS RTF 2.4–3.0 (slower than real time), Whisper en WER 0, Whisper small hi-en WER 0.33.
+- Commit 494506f: shared WebGPU adapter for speech worker, f16-aware policy, int8→wasm (3.4–7x faster on 3090).
+- Commit c519ec3: impeccable a11y audit fixes (docs/audit-2026-12-05.md), main chunk 619→287 kB.
+- Open small fixes: Speak click before transliteration chunk loads uses raw text; Converse per-turn Play/Copy names,
+  sheet focus mgmt; "Remove other models" confirm. Waiting on user: deploy approval (push final→main), real phone via adb.
