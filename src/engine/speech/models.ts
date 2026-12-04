@@ -25,7 +25,7 @@ export const SPEECH_MODELS: readonly SpeechModel[] = [
   { id: 'asr-standard', kind: 'asr', label: 'Whisper Small (balanced)', hfId: 'onnx-community/whisper-small', dtype: q8, approxMB: 250, webgpuOnly: false, license: 'MIT' },
   { id: 'asr-best', kind: 'asr', label: 'Whisper Large v3 Turbo (best)', hfId: 'onnx-community/whisper-large-v3-turbo', dtype: { webgpu: turbo }, approxMB: 564, webgpuOnly: true, license: 'MIT' },
   { id: 'mt-lite', kind: 'mt', label: 'Opus-MT (lite, per pair)', hfId: 'Xenova/opus-mt-{src}-{tgt}', dtype: q8, approxMB: 80, webgpuOnly: false, license: 'CC-BY-4.0' },
-  { id: 'mt-global', kind: 'mt', label: 'NLLB-200 600M (200 languages)', hfId: 'Xenova/nllb-200-distilled-600M', dtype: { webgpu: 'quantized', wasm: 'quantized' }, approxMB: 895, webgpuOnly: false, license: 'CC-BY-NC-4.0' },
+  { id: 'mt-global', kind: 'mt', label: 'NLLB-200 600M (200 languages)', hfId: 'Xenova/nllb-200-distilled-600M', dtype: q8, approxMB: 895, webgpuOnly: false, license: 'CC-BY-NC-4.0' },
 ]
 
 export const getSpeechModel = (id: string): SpeechModel | undefined =>

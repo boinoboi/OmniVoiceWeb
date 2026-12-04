@@ -2,11 +2,16 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { deleteModel, isModelCached } from '../../engine/speech/storage'
 import type { SpeechProgress } from '../../worker/speech.worker'
 import { useOnline } from '../shell/useHashRoute'
+import { useBytes, useT } from '../i18n/useI18n'
+import { useEngineText } from '../engineText'
 
 interface Props {
   label: string
   sizeMB: number
-  sizeNote?: string
+  approx?: boolean
+  lead?: string
+  action?: ReactNode
+  pre?: ReactNode
   license: string
   hfIds: readonly string[]
   progress: SpeechProgress | null
@@ -14,7 +19,10 @@ interface Props {
   children?: ReactNode
 }
 
-export function ModelGate({ label, sizeMB, sizeNote, license, hfIds, progress, onDownload, children }: Props) {
+export function ModelGate({ label, sizeMB, approx, lead, action, pre, license, hfIds, progress, onDownload, children }: Props) {
+  const t = useT()
+  const tr = useEngineText()
+  const bytes = useBytes()
   const online = useOnline()
   const [cached, setCached] = useState<boolean | null>(null)
   const [downloading, setDownloading] = useState(false)
@@ -61,7 +69,7 @@ export function ModelGate({ label, sizeMB, sizeNote, license, hfIds, progress, o
       await onDownload()
     } catch (e) {
       const m = e instanceof Error ? e.message : String(e)
-      if (m !== 'cancelled') setError(m)
+      if (m !== 'cancelled') setError(tr(m))
     } finally {
       setDownloading(false)
       check()
@@ -74,38 +82,49 @@ export function ModelGate({ label, sizeMB, sizeNote, license, hfIds, progress, o
   }
 
   const ready = hfIds.length === 0 || cached === true
-  const meta = `${sizeNote ?? `${sizeMB} MB`} · ${license}`
+  const size = bytes(sizeMB * 1024 * 1024)
+  const sizeText = approx ? t('speech.about', { size }) : size
+  const status = cached === null ? '' : ready ? t('speech.here') : t('speech.missing')
 
   return (
     <div className="sp-gate">
       <div className="sp-gate-head">
-        <div>
-          <strong>{label}</strong>
+        {lead ? (
           <span className="muted small sp-meta">
-            {meta}
-            {cached === null ? '' : ready ? ' · On this device' : ' · Not downloaded'}
+            {lead}
+            {status && ` · ${status}`}
           </span>
-        </div>
-        {ready && cached && (
+        ) : (
+          <div>
+            <strong>{label}</strong>
+            <span className="muted small sp-meta">
+              {sizeText} · {license}
+              {status && ` · ${status}`}
+            </span>
+          </div>
+        )}
+        {action}
+        {!lead && ready && cached && (
           <button className="btn tiny" type="button" disabled={downloading} onClick={() => void remove()}>
-            Remove
+            {t('common.remove')}
           </button>
         )}
       </div>
+      {pre}
       {!ready && cached !== null && (
         <>
           {!online && !downloading ? (
-            <p className="notice" role="status">Connect once to download this model.</p>
+            <p className="notice" role="status">{t('speech.connect')}</p>
           ) : (
             <button className="btn primary" type="button" disabled={downloading} onClick={() => void download()}>
-              {downloading ? `Downloading… ${pct}%` : `Download (${sizeNote ?? `${sizeMB} MB`})`}
+              {downloading ? t('speech.getting', { pct }) : t('speech.get', { size: sizeText })}
             </button>
           )}
           {downloading && (
             <div
               className="progress"
               role="progressbar"
-              aria-label={`Downloading ${label}`}
+              aria-label={t('speech.gettingLabel', { label })}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={pct}

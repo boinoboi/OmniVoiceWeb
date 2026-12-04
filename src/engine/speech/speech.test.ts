@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LANGUAGES, getLanguage, languagesFor } from '../languages'
-import { routeTranslation } from './models'
+import { SPEECH_MODELS, routeTranslation } from './models'
 import { splitSentences } from './translate'
 
 describe('languages', () => {
@@ -52,5 +52,14 @@ describe('splitSentences', () => {
     const parts = splitSentences('aaa bbb ccc ddd', 8)
     expect(parts.every((p) => p.length <= 8)).toBe(true)
     expect(parts.join(' ')).toBe('aaa bbb ccc ddd')
+  })
+})
+
+describe('catalog dtypes', () => {
+  const valid = new Set(['fp32', 'fp16', 'int8', 'uint8', 'q8', 'q4', 'q4f16', 'bnb4'])
+  it('uses only dtypes transformers.js v4 knows (unknown ones silently fall back to fp32)', () => {
+    for (const m of SPEECH_MODELS)
+      for (const d of Object.values(m.dtype))
+        for (const v of typeof d === 'string' ? [d] : Object.values(d ?? {})) expect(valid, `${m.id}: ${v}`).toContain(v)
   })
 })

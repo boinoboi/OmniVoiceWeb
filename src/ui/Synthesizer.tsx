@@ -7,6 +7,8 @@ import { SUPPORTED_SCRIPTS, transliterate } from '../engine/transliterate'
 import { loadVoices, type PrecomputedVoice } from '../engine/voices'
 import { useSynthesizer } from './useSynthesizer'
 import { useT } from './i18n/useI18n'
+import { Rich } from './i18n/Rich'
+import { useEngineText } from './engineText'
 import type { Device } from '../engine/ort'
 
 const TARGET_RATE = 24000
@@ -37,9 +39,15 @@ async function decodeToMono(file: File): Promise<{ samples: Float32Array; second
   }
 }
 
-export function Synthesizer({ device }: { device: Device }) {
+export function Synthesizer({ device, initialText }: { device: Device; initialText?: string }) {
   const t = useT()
-  const [text, setText] = useState(EXAMPLES[1])
+  const tr = useEngineText()
+  const [text, setText] = useState(initialText ?? EXAMPLES[1])
+  const [seenInitial, setSeenInitial] = useState(initialText)
+  if (initialText !== seenInitial) {
+    setSeenInitial(initialText)
+    if (initialText !== undefined) setText(initialText)
+  }
   const [precision, setPrecision] = useState<Precision>('int4')
   const [safeDecoder, setSafeDecoder] = useState(false)
   const { view, generate, cancel, encodeReference, setReference, reference, clearReference, selfTest } =
@@ -97,10 +105,8 @@ export function Synthesizer({ device }: { device: Device }) {
   return (
     <section className="card">
       <div className="card-head">
-        <h2>{t('synth.title')}</h2>
-        <span className={`badge ${view.phase === 'ready' ? 'ok' : 'idle'}`}>
-          {view.phase === 'ready' ? t('synth.frames', { count: view.frames }) : device === 'webgpu' ? 'WebGPU' : 'WASM'}
-        </span>
+        <h2>{t('synth.heading')}</h2>
+        {view.phase === 'ready' && <span className="badge ok">{t('synth.done')}</span>}
       </div>
 
       <textarea
@@ -188,8 +194,8 @@ export function Synthesizer({ device }: { device: Device }) {
         )}
         {busy && (
           <span className="muted small">
-            {view.stage}
-            {view.detail ? ` · ${view.detail}` : ''} · {elapsed.toFixed(1)}s
+            {tr(view.stage)}
+            {view.detail ? ` · ${tr(view.detail)}` : ''} · {elapsed.toFixed(1)}s
           </span>
         )}
       </div>
@@ -236,9 +242,12 @@ export function Synthesizer({ device }: { device: Device }) {
             {t('synth.testDecoder')}
           </button>
         </div>
+        <p className="muted small">
+          {t('synth.runningOn', { device: device === 'webgpu' ? t('synth.devGpu') : t('synth.devCpu') })}
+        </p>
         {device === 'wasm' && (
           <p className="muted small">
-            {t('synth.wasmHelp')}
+            <Rich text={t('synth.wasmHelpRich')} />
           </p>
         )}
       </details>
@@ -246,7 +255,7 @@ export function Synthesizer({ device }: { device: Device }) {
       <details className="cloner">
         <summary>{t('synth.clone')}</summary>
         <p className="muted small">
-          {t('synth.cloneInfo')}
+          <Rich text={t('synth.cloneInfoRich')} />
         </p>
         {voices.length > 0 && (
           <div className="chips">
@@ -326,7 +335,7 @@ export function Synthesizer({ device }: { device: Device }) {
           {t('synth.generated', {
             frames: t('synth.frames', { count: view.frames }),
             time: (view.milliseconds / 1000).toFixed(2),
-            device,
+            device: device === 'webgpu' ? t('synth.devGpu') : t('synth.devCpu'),
           })}
           {view.ttfa !== null && ` TTFA ${view.ttfa.toFixed(2)}s.`}
           {view.rtf !== null &&
@@ -336,8 +345,8 @@ export function Synthesizer({ device }: { device: Device }) {
           {t('synth.never')}
         </p>
       )}
-      {view.notice && <p className="notice caution">{view.notice}</p>}
-      {view.error && <p className="notice err">{view.error}</p>}
+      {view.notice && <p className="notice caution">{tr(view.notice)}</p>}
+      {view.error && <p className="notice err">{tr(view.error)}</p>}
     </section>
   )
 }

@@ -1,18 +1,21 @@
 import { SPEECH_MODELS } from '../../engine/speech/models'
 import { useSpeech } from '../useSpeech'
+import { useBytes, useT } from '../i18n/useI18n'
+import { useEngineText } from '../engineText'
 import { ModelGate } from './ModelGate'
 
 export function SpeechModels() {
   const speech = useSpeech()
+  const t = useT()
+  const tr = useEngineText()
+  const bytes = useBytes()
   return (
     <section className="card" aria-labelledby="speech-models-h">
       <div className="card-head">
-        <h2 id="speech-models-h">Speech and translation models</h2>
+        <h2 id="speech-models-h">{t('speech.modelsTitle')}</h2>
       </div>
-      <p className="muted small">
-        Downloaded once from Hugging Face, then used offline. Sizes are approximate.
-      </p>
-      {speech.error && speech.error !== 'cancelled' && <p className="notice err" role="alert">{speech.error}</p>}
+      <p className="muted small">{t('speech.modelsIntro')}</p>
+      {speech.error && speech.error !== 'cancelled' && <p className="notice err" role="alert">{tr(speech.error)}</p>}
       <div className="sp-list">
         {SPEECH_MODELS.map((m) =>
           m.id === 'mt-lite' ? (
@@ -20,10 +23,10 @@ export function SpeechModels() {
               <div className="sp-gate-head">
                 <div>
                   <strong>{m.label}</strong>
-                  <span className="muted small sp-meta">About {m.approxMB} MB per language pair · {m.license}</span>
+                  <span className="muted small sp-meta">{t('speech.perPair', { size: bytes(m.approxMB * 1024 * 1024), license: m.license })}</span>
                 </div>
               </div>
-              <p className="muted small">Pairs download on demand in the Translate tab.</p>
+              <p className="muted small">{t('speech.onDemand')}</p>
             </div>
           ) : (
             <ModelGate

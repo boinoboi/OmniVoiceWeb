@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { en, type Dict } from './en'
-import { LOCALES, formatBytes, pickLocale, translate } from './core'
+import { LOCALES, formatBytes, parseRich, pickLocale, translate } from './core'
 
 const mods = import.meta.glob<{ default: Dict }>('./locales/*.ts', { eager: true })
 const strip = (k: string) => k.replace(/\.(zero|one|two|few|many|other)$/, '')
@@ -22,6 +22,39 @@ describe('locales', () => {
       }
     })
   }
+})
+
+const OWNED = /^(speak|speech|listen|tr|msg)\.|Rich$|^(common\.(remove|change|onDevice|speakThis|translateThis)|synth\.(heading|done|runningOn|devGpu|devCpu))$/
+
+describe('polish keys', () => {
+  const owned = Object.keys(en).filter((k) => OWNED.test(k))
+  it('exist', () => expect(owned.length).toBeGreaterThan(100))
+  for (const [path, mod] of Object.entries(mods)) {
+    it(`${path} covers the polish keys with the same markup`, () => {
+      const d = mod.default as Record<string, string>
+      const markup = (s: string) => (s.match(/<\/?(b|code)>/g) ?? []).join()
+      for (const k of owned) {
+        expect(d[k], k).toBeTruthy()
+        expect(markup(d[k]), k).toBe(markup((en as Record<string, string>)[k]))
+      }
+    })
+  }
+})
+
+describe('parseRich', () => {
+  it('splits bold and code, leaves plain text', () => {
+    expect(parseRich('a <b>b</b> c <code>x.y</code>')).toEqual([
+      { tag: null, text: 'a ' },
+      { tag: 'b', text: 'b' },
+      { tag: null, text: ' c ' },
+      { tag: 'code', text: 'x.y' },
+    ])
+    expect(parseRich('plain')).toEqual([{ tag: null, text: 'plain' }])
+    expect(parseRich('')).toEqual([])
+  })
+  it('never treats other tags as markup', () => {
+    expect(parseRich('<i>x</i>')).toEqual([{ tag: null, text: '<i>x</i>' }])
+  })
 })
 
 describe('translate', () => {

@@ -1,6 +1,7 @@
 import type { DeviceInfo, DeviceTier, GpuInfo } from '../engine/capabilities'
 import type { StorageEstimate } from '../engine/cache'
 import { useBytes, useT } from './i18n/useI18n'
+import { useEngineText } from './engineText'
 import { GpuHelp } from './GpuHelp'
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
 
 export function SystemCheck({ gpu, device, tier, storage }: Props) {
   const t = useT()
+  const tr = useEngineText()
   const formatBytes = useBytes()
   const deviceLabel =
     device.platform === 'unknown'
@@ -72,7 +74,7 @@ export function SystemCheck({ gpu, device, tier, storage }: Props) {
       </div>
       {gpu && !gpu.available && (
         <p className="notice caution">
-          {gpu.error}
+          {gpu.error && tr(gpu.error)}
           {gpu.renderer ? ` ${t('sys.renderer', { renderer: gpu.renderer })}` : ''}
         </p>
       )}

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useT } from './i18n/useI18n'
+import { useEngineText } from './engineText'
 import { runHeadsProbe, type ProbeResult } from '../engine/probe'
 import type { Device } from '../engine/ort'
 import type { GpuInfo } from '../engine/capabilities'
@@ -9,6 +10,7 @@ const defaultDevice = (): Device =>
 
 export function EngineLab({ gpu }: { gpu: GpuInfo | null }) {
   const t = useT()
+  const tr = useEngineText()
   const [device, setDevice] = useState<Device>(defaultDevice)
   const [running, setRunning] = useState(false)
   const [status, setStatus] = useState('')
@@ -20,7 +22,7 @@ export function EngineLab({ gpu }: { gpu: GpuInfo | null }) {
     setError(null)
     setResult(null)
     try {
-      setResult(await runHeadsProbe(device, setStatus))
+      setResult(await runHeadsProbe(device, (s) => setStatus(tr(s))))
       setStatus(t('engine.done'))
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))

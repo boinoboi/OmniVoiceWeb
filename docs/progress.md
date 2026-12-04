@@ -17,3 +17,5 @@
   Checkpoint commit 7fa0569 on branch `final` (not pushed).
 - In progress: Listen + Translate tabs, i18n (20 UI locales incl. hi/mr, RTL).
 - Next: Converse tab (voice translation), history, real-GPU e2e, phone test, report.
+- Commit 06e6c9c: Listen + Translate tabs (browser test en→hi "आज आप कैसे हैं?"), i18n 20 locales + RTL.
+- In progress: Converse (face-to-face voice translation, history), i18n/mobile UX polish + Speak prefill prop.

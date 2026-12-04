@@ -100,3 +100,17 @@ export const loaders: Record<Exclude<Locale, 'en'>, () => Promise<{ default: Dic
   ja: () => import('./locales/ja'),
   sw: () => import('./locales/sw'),
 }
+
+export type RichPart = { tag: 'b' | 'code' | null; text: string }
+
+export function parseRich(s: string): RichPart[] {
+  const out: RichPart[] = []
+  let last = 0
+  for (const m of s.matchAll(/<(b|code)>(.*?)<\/\1>/gs)) {
+    if (m.index > last) out.push({ tag: null, text: s.slice(last, m.index) })
+    out.push({ tag: m[1] as 'b' | 'code', text: m[2] })
+    last = m.index + m[0].length
+  }
+  if (last < s.length) out.push({ tag: null, text: s.slice(last) })
+  return out
+}

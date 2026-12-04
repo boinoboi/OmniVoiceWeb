@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import type { Language } from '../../engine/languages'
+import { useT } from '../i18n/useI18n'
 import { groupLanguages, languageLabel } from './languageGroups'
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
 
 export function LanguagePicker({ label, value, onChange, languages, autoLabel, disabled }: Props) {
   const id = useId()
+  const t = useT()
   const { indian, world } = groupLanguages(languages)
   const current = languages.find((l) => l.code === value)
   const opts = (list: readonly Language[]) =>
@@ -35,8 +37,8 @@ export function LanguagePicker({ label, value, onChange, languages, autoLabel, d
         onChange={(e) => onChange(e.target.value)}
       >
         {autoLabel && <option value="">{autoLabel}</option>}
-        {indian.length > 0 && <optgroup label="Indian languages">{opts(indian)}</optgroup>}
-        {world.length > 0 && <optgroup label="World languages">{opts(world)}</optgroup>}
+        {indian.length > 0 && <optgroup label={t('speech.indian')}>{opts(indian)}</optgroup>}
+        {world.length > 0 && <optgroup label={t('speech.world')}>{opts(world)}</optgroup>}
       </select>
     </div>
   )

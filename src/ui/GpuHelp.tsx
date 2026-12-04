@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { BrowserName } from '../engine/capabilities'
 import { useT } from './i18n/useI18n'
+import { Rich } from './i18n/Rich'
 
 const CHROMIUM = new Set<BrowserName>(['chrome', 'edge', 'opera', 'samsung'])
 
@@ -31,7 +32,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
 function ChromiumSteps({ t }: { t: ReturnType<typeof useT> }) {
   return (
     <>
-      <p className="muted small">{t('gpu.chromium')}</p>
+      <p className="muted small"><Rich text={t('gpu.chromiumRich')} /></p>
       <CopyRow label="unsafe webgpu" value="chrome://flags/#enable-unsafe-webgpu" />
       <CopyRow label="ignore gpu blocklist" value="chrome://flags/#ignore-gpu-blocklist" />
       <p className="muted small">{t('gpu.samsung')}</p>
@@ -42,7 +43,7 @@ function ChromiumSteps({ t }: { t: ReturnType<typeof useT> }) {
 function FirefoxSteps({ t }: { t: ReturnType<typeof useT> }) {
   return (
     <>
-      <p className="muted small">{t('gpu.firefox')}</p>
+      <p className="muted small"><Rich text={t('gpu.firefoxRich')} /></p>
       <CopyRow label="config" value="about:config" />
       <CopyRow label="pref" value="dom.webgpu.enabled" />
     </>

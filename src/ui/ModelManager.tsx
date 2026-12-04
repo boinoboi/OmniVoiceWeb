@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useModelManager } from './useModelManager'
 import { useBytes, useT } from './i18n/useI18n'
+import { useEngineText } from './engineText'
 import { assessFeasibility, type DeviceInfo, type GpuInfo } from '../engine/capabilities'
 import {
   bytesForDevice,
@@ -31,6 +32,7 @@ function groupStatuses(
 
 export function ModelManager({ gpu, device }: Props) {
   const t = useT()
+  const tr = useEngineText()
   const formatBytes = useBytes()
   const backend: Backend = gpu?.available ? 'webgpu' : 'wasm'
   const manager = useModelManager(backend)
@@ -98,12 +100,12 @@ export function ModelManager({ gpu, device }: Props) {
       <p className={`notice ${feasibility.level}`}>
         {feasibility.messages.map((m, i) => (
           <span key={i} className="notice-line">
-            {m}
+            {tr(m)}
           </span>
         ))}
       </p>
 
-      {error && <p className="notice err">{error}</p>}
+      {error && <p className="notice err">{tr(error)}</p>}
       {!cacheSupported && (
         <p className="notice err">
           {t('models.noCache')}
