@@ -1,5 +1,7 @@
 import { Placeholder } from './Placeholder'
+import { useT } from '../i18n/useI18n'
 
 export function ConverseTab() {
-  return <Placeholder title="Voice translation" text="Speak in one language and hear the translation in another, live." />
+  const t = useT()
+  return <Placeholder title={t('converse.title')} text={t('converse.text')} />
 }

@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
 import { useModelManager } from './useModelManager'
+import { useBytes, useT } from './i18n/useI18n'
 import { assessFeasibility, type DeviceInfo, type GpuInfo } from '../engine/capabilities'
 import {
-  KIND_LABELS,
   bytesForDevice,
-  formatBytes,
   type AssetKind,
   type Backend,
   type Profile,
@@ -31,6 +30,8 @@ function groupStatuses(
 }
 
 export function ModelManager({ gpu, device }: Props) {
+  const t = useT()
+  const formatBytes = useBytes()
   const backend: Backend = gpu?.available ? 'webgpu' : 'wasm'
   const manager = useModelManager(backend)
   const { profile, setProfile, progress, downloading, error, allReady, cacheSupported } = manager
@@ -45,15 +46,15 @@ export function ModelManager({ gpu, device }: Props) {
   return (
     <section className="card">
       <div className="card-head">
-        <h2>Models</h2>
+        <h2>{t('models.title')}</h2>
         <span className={`badge ${allReady ? 'ok' : 'idle'}`}>
           {allReady
-            ? 'cached & ready'
+            ? t('models.ready')
             : `${formatBytes(progress.loaded)} / ${formatBytes(progress.total)}`}
         </span>
       </div>
 
-      <div className="segmented" role="tablist" aria-label="Model profile">
+      <div className="segmented" role="tablist" aria-label={t('models.profile')}>
         {(['lite', 'full'] as Profile[]).map((p) => (
           <button
             key={p}
@@ -63,7 +64,7 @@ export function ModelManager({ gpu, device }: Props) {
             disabled={downloading}
             onClick={() => setProfile(p)}
           >
-            <strong>{p === 'lite' ? 'Lite' : 'Full (cloning)'}</strong>
+            <strong>{p === 'lite' ? t('models.lite') : t('models.full')}</strong>
             <span className="muted">{formatBytes(bytesForDevice(backend, p))}</span>
           </button>
         ))}
@@ -71,8 +72,8 @@ export function ModelManager({ gpu, device }: Props) {
 
       <p className="muted small">
         {profile === 'lite'
-          ? 'Auto-voice only. Downloads the backbone, tokenizer and audio decoder.'
-          : 'Adds the Higgs encoders so you can clone a voice from a short reference clip.'}
+          ? t('models.liteInfo')
+          : t('models.fullInfo')}
       </p>
 
       <div className="progress">
@@ -85,9 +86,9 @@ export function ModelManager({ gpu, device }: Props) {
           return (
             <li key={g.kind} className="file">
               <span className={`dot ${done ? 'ok' : 'idle'}`} />
-              <span className="file-name">{KIND_LABELS[g.kind]}</span>
+              <span className="file-name">{t(`kind.${g.kind}`)}</span>
               <span className="muted mono">
-                {done ? 'ready' : `${formatBytes(g.cachedBytes)} / ${formatBytes(g.bytes)}`}
+                {done ? t('models.fileReady') : `${formatBytes(g.cachedBytes)} / ${formatBytes(g.bytes)}`}
               </span>
             </li>
           )
@@ -105,27 +106,26 @@ export function ModelManager({ gpu, device }: Props) {
       {error && <p className="notice err">{error}</p>}
       {!cacheSupported && (
         <p className="notice err">
-          Cache Storage is unavailable. Models will not persist between reloads. Serve over HTTPS or
-          localhost.
+          {t('models.noCache')}
         </p>
       )}
 
       <div className="actions">
         {!allReady && !downloading && (
           <button className="btn primary" onClick={() => void manager.start()}>
-            Download {formatBytes(progress.total)}
+            {t('models.download', { size: formatBytes(progress.total) })}
           </button>
         )}
         {downloading && (
           <button className="btn danger" onClick={manager.cancel}>
-            Cancel
+            {t('common.cancel')}
           </button>
         )}
         <button className="btn" onClick={() => void manager.prune()} disabled={downloading}>
-          Remove other models
+          {t('models.prune')}
         </button>
         <button className="btn" onClick={() => void manager.clear()} disabled={downloading}>
-          Clear cache
+          {t('models.clear')}
         </button>
       </div>
     </section>

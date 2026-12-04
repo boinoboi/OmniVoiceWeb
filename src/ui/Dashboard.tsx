@@ -1,4 +1,4 @@
-import { formatBytes } from '../engine/manifest'
+import { useBytes, useT } from './i18n/useI18n'
 
 interface Variant {
   name: string
@@ -18,25 +18,26 @@ const VARIANTS: Variant[] = [
 ]
 
 export function Dashboard() {
+  const t = useT()
+  const formatBytes = useBytes()
   return (
     <section className="card">
       <div className="card-head">
-        <h2>Results</h2>
-        <span className="badge ok">WER 0.00 on "{FOX.slice(0, 18)}…"</span>
+        <h2>{t('dash.title')}</h2>
+        <span className="badge ok">{t('dash.badge', { text: FOX.slice(0, 18) })}</span>
       </div>
       <p className="muted small">
-        Precision ladder measured with round-trip Whisper WER (lower is better) and speech-band
-        energy. The browser default is int4 — the smallest variant that still scores WER 0.
+        {t('dash.desc')}
       </p>
       <div className="table-scroll">
       <table className="results">
         <thead>
           <tr>
-            <th>variant</th>
-            <th>size</th>
-            <th className="col-device">device</th>
+            <th>{t('dash.variant')}</th>
+            <th>{t('dash.size')}</th>
+            <th className="col-device">{t('dash.device')}</th>
             <th>WER</th>
-            <th>speech band</th>
+            <th>{t('dash.band')}</th>
           </tr>
         </thead>
         <tbody>
@@ -53,7 +54,7 @@ export function Dashboard() {
       </table>
       </div>
       <p className="muted small">
-        Evaluation: {FOX} (2.56–2.64 s). int4 is 6.3× smaller than fp32 at equal task quality.
+        {t('dash.note', { text: FOX })}
       </p>
     </section>
   )

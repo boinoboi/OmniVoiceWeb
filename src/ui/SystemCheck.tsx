@@ -1,6 +1,6 @@
 import type { DeviceInfo, DeviceTier, GpuInfo } from '../engine/capabilities'
 import type { StorageEstimate } from '../engine/cache'
-import { formatBytes } from '../engine/manifest'
+import { useBytes, useT } from './i18n/useI18n'
 import { GpuHelp } from './GpuHelp'
 
 interface Props {
@@ -11,56 +11,60 @@ interface Props {
 }
 
 export function SystemCheck({ gpu, device, tier, storage }: Props) {
+  const t = useT()
+  const formatBytes = useBytes()
   const deviceLabel =
     device.platform === 'unknown'
       ? device.mobile
-        ? 'Mobile'
-        : 'Desktop'
+        ? t('sys.mobile')
+        : t('sys.desktop')
       : device.platform
 
   return (
     <section className="card">
       <div className="card-head">
-        <h2>This device</h2>
+        <h2>{t('sys.title')}</h2>
         <span className={`badge ${gpu?.available ? 'ok' : gpu ? 'warn' : 'idle'}`}>
           {gpu === null
-            ? 'checking…'
+            ? t('sys.checking')
             : gpu.available
-              ? 'WebGPU ready'
+              ? t('sys.webgpuReady')
               : gpu.navigatorGpu
-                ? 'No GPU adapter'
-                : 'CPU fallback'}
+                ? t('sys.noAdapter')
+                : t('sys.cpuFallback')}
         </span>
       </div>
       <div className="stats">
         <div className="stat">
-          <span className="stat-label">GPU</span>
+          <span className="stat-label">{t('sys.gpu')}</span>
           <span className="stat-value mono">
-            {gpu?.vendor || gpu?.architecture || (gpu?.available ? 'detected' : '—')}
+            {gpu?.vendor || gpu?.architecture || (gpu?.available ? t('sys.detected') : '—')}
           </span>
         </div>
         <div className="stat">
-          <span className="stat-label">Max buffer</span>
+          <span className="stat-label">{t('sys.maxBuffer')}</span>
           <span className="stat-value mono">
             {gpu?.maxBufferSize ? formatBytes(gpu.maxBufferSize) : '—'}
           </span>
         </div>
         <div className="stat">
-          <span className="stat-label">Device</span>
+          <span className="stat-label">{t('sys.device')}</span>
           <span className="stat-value">
-            {device.browser} · {deviceLabel}
-            {device.cores ? ` · ${device.cores} cores` : ''}
-            {device.memoryGB ? ` · ~${device.memoryGB} GB` : ''}
+            <bdi>
+              {device.browser} · {deviceLabel}
+            </bdi>
+            {device.cores ? <> · <bdi>{t('sys.cores', { count: device.cores })}</bdi></> : ''}
+            {device.memoryGB ? <> · <bdi>~{formatBytes(device.memoryGB * 1024 ** 3)}</bdi></> : ''}
           </span>
         </div>
         <div className="stat">
-          <span className="stat-label">Tier</span>
+          <span className="stat-label">{t('sys.tier')}</span>
           <span className="stat-value">
             {tier} · int4{gpu?.shaderF16 ? ' / f16' : ''}
           </span>
         </div>
         <div className="stat">
-          <span className="stat-label">Storage used</span>
+          <span className="stat-label">{t('sys.storage')}</span>
           <span className="stat-value mono">
             {storage ? `${formatBytes(storage.usage)} / ${formatBytes(storage.quota)}` : '—'}
           </span>
@@ -69,7 +73,7 @@ export function SystemCheck({ gpu, device, tier, storage }: Props) {
       {gpu && !gpu.available && (
         <p className="notice caution">
           {gpu.error}
-          {gpu.renderer ? ` GPU: ${gpu.renderer}.` : ''}
+          {gpu.renderer ? ` ${t('sys.renderer', { renderer: gpu.renderer })}` : ''}
         </p>
       )}
       <GpuHelp browser={device.browser} />

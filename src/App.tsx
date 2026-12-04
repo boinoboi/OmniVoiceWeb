@@ -3,6 +3,7 @@ import { Shell } from './ui/shell/Shell'
 import { SpeakTab } from './ui/tabs/SpeakTab'
 import { useCapabilities } from './ui/useCapabilities'
 import type { TabId } from './ui/shell/useHashRoute'
+import { useT } from './ui/i18n/useI18n'
 
 const ListenTab = lazy(() => import('./ui/tabs/ListenTab').then((m) => ({ default: m.ListenTab })))
 const TranslateTab = lazy(() =>
@@ -39,7 +40,8 @@ export default function App() {
 }
 
 function Lazy({ children }: { children: ReactNode }) {
+  const t = useT()
   return (
-    <Suspense fallback={<p className="muted small" role="status">Loading…</p>}>{children}</Suspense>
+    <Suspense fallback={<p className="muted small" role="status">{t('app.loading')}</p>}>{children}</Suspense>
   )
 }

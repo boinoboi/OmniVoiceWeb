@@ -6,6 +6,7 @@ import { chunkText } from '../engine/streaming'
 import { SUPPORTED_SCRIPTS, transliterate } from '../engine/transliterate'
 import { loadVoices, type PrecomputedVoice } from '../engine/voices'
 import { useSynthesizer } from './useSynthesizer'
+import { useT } from './i18n/useI18n'
 import type { Device } from '../engine/ort'
 
 const TARGET_RATE = 24000
@@ -37,6 +38,7 @@ async function decodeToMono(file: File): Promise<{ samples: Float32Array; second
 }
 
 export function Synthesizer({ device }: { device: Device }) {
+  const t = useT()
   const [text, setText] = useState(EXAMPLES[1])
   const [precision, setPrecision] = useState<Precision>('int4')
   const [safeDecoder, setSafeDecoder] = useState(false)
@@ -78,15 +80,15 @@ export function Synthesizer({ device }: { device: Device }) {
   }, [])
 
   const onPickFile = async (file: File): Promise<void> => {
-    setRefStatus(`decoding ${file.name}…`)
+    setRefStatus(t('synth.decoding', { name: file.name }))
     try {
       const { samples, seconds } = await decodeToMono(file)
-      setRefStatus(`encoding ${seconds.toFixed(1)}s reference…`)
+      setRefStatus(t('synth.encoding', { seconds: seconds.toFixed(1) }))
       await encodeReference(samples, file.name, refText)
       setRefStatus(null)
     } catch (error) {
       setRefStatus(
-        `Could not decode "${file.name}" (${file.type || 'unknown type'}). Try WAV, MP3, OGG/Opus, M4A or FLAC.`,
+        t('synth.decodeFail', { name: file.name, type: file.type || t('synth.unknownType') }),
       )
       void error
     }
@@ -95,9 +97,9 @@ export function Synthesizer({ device }: { device: Device }) {
   return (
     <section className="card">
       <div className="card-head">
-        <h2>Synthesize</h2>
+        <h2>{t('synth.title')}</h2>
         <span className={`badge ${view.phase === 'ready' ? 'ok' : 'idle'}`}>
-          {view.phase === 'ready' ? `${view.frames} frames` : device === 'webgpu' ? 'WebGPU' : 'WASM'}
+          {view.phase === 'ready' ? t('synth.frames', { count: view.frames }) : device === 'webgpu' ? 'WebGPU' : 'WASM'}
         </span>
       </div>
 
@@ -107,11 +109,11 @@ export function Synthesizer({ device }: { device: Device }) {
         value={text}
         disabled={busy}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Type something to speak — mix languages freely…"
+        placeholder={t('synth.placeholder')}
       />
 
       <div className="try">
-        <span className="label">Try:</span>
+        <span className="label">{t('synth.try')}</span>
         <div className="chips">
           {EXAMPLES.map((example, i) => (
             <button
@@ -130,14 +132,14 @@ export function Synthesizer({ device }: { device: Device }) {
       <div className="lang-row">
         <label className="consent">
           <input type="checkbox" checked={translit} onChange={(e) => setTranslit(e.target.checked)} />
-          <span>Romanized → native script</span>
+          <span>{t('synth.translit')}</span>
         </label>
         <select
           className="select"
           value={script}
           disabled={!translit}
           onChange={(e) => setScript(e.target.value)}
-          aria-label="Target script"
+          aria-label={t('synth.script')}
         >
           {SUPPORTED_SCRIPTS.map((s) => (
             <option key={s.id} value={s.id}>
@@ -148,26 +150,23 @@ export function Synthesizer({ device }: { device: Device }) {
       </div>
       {parts > 3 && (
         <p className="muted small">
-          Long input — split into <strong>{parts}</strong> parts and generated sequentially. This can
-          take a while; use Cancel to stop.
+          {t('synth.long', { count: parts })}
         </p>
       )}
       {view.metrics && view.metrics.rms < 0.005 && (
         <p className="notice warn">
-          Output looks like silence. If you're on WebGPU, this GPU may miscompute the int4 weights —
-          set <strong>Backbone</strong> to <strong>fp16</strong> or <strong>fp32</strong> and
-          regenerate.
+          {t('synth.silence')}
         </p>
       )}
       {prepared !== text && (
         <div className="preview">
-          <span className="preview-label">Model input preview — this is what OmniVoice speaks</span>
+          <span className="preview-label">{t('synth.preview')}</span>
           <p>{prepared}</p>
         </div>
       )}
 
       {device === 'wasm' && (
-        <p className="notice caution">No WebGPU here: running on CPU, slower and lower quality.</p>
+        <p className="notice caution">{t('synth.cpu')}</p>
       )}
 
       <div className="progress">
@@ -180,11 +179,11 @@ export function Synthesizer({ device }: { device: Device }) {
           disabled={busy || !text.trim()}
           onClick={() => void generate(prepared)}
         >
-          {busy ? 'Working…' : 'Speak'}
+          {busy ? t('synth.working') : t('synth.speak')}
         </button>
         {busy && (
           <button className="btn danger" type="button" onClick={cancel}>
-            Cancel
+            {t('common.cancel')}
           </button>
         )}
         {busy && (
@@ -199,27 +198,27 @@ export function Synthesizer({ device }: { device: Device }) {
         <div className="result">
           <audio className="player" controls src={view.audioUrl} />
           <a className="btn" href={view.audioUrl} download="omnivoice.wav">
-            Download WAV
+            {t('synth.download')}
           </a>
         </div>
       )}
 
       <details className="advanced">
-        <summary>Advanced</summary>
+        <summary>{t('synth.advanced')}</summary>
         <label className="consent">
           <input type="checkbox" checked={cleanup} onChange={(e) => setCleanup(e.target.checked)} />
-          <span>Sanitize input</span>
+          <span>{t('synth.sanitize')}</span>
         </label>
         <select
           className="select"
           value={precision}
           disabled={busy}
           onChange={(e) => setPrecision(e.target.value as Precision)}
-          aria-label="Backbone precision"
+          aria-label={t('synth.precision')}
         >
-          <option value="int4">Backbone: int4 (fast)</option>
-          <option value="fp16">Backbone: fp16</option>
-          <option value="fp32">Backbone: fp32 (accurate)</option>
+          <option value="int4">{t('synth.int4')}</option>
+          <option value="fp16">{t('synth.fp16')}</option>
+          <option value="fp32">{t('synth.fp32')}</option>
         </select>
         <label className="consent">
           <input
@@ -227,34 +226,27 @@ export function Synthesizer({ device }: { device: Device }) {
             checked={safeDecoder}
             onChange={(e) => setSafeDecoder(e.target.checked)}
           />
-          <span>Audio decoder on CPU (fixes blank audio)</span>
+          <span>{t('synth.safeDecoder')}</span>
         </label>
         <div className="actions">
           <button className="btn" type="button" onClick={playTone}>
-            Test sound
+            {t('synth.testSound')}
           </button>
           <button className="btn" type="button" disabled={busy} onClick={() => void selfTest()}>
-            Test decoder
+            {t('synth.testDecoder')}
           </button>
         </div>
         {device === 'wasm' && (
           <p className="muted small">
-            WebGPU isn't available, so generation runs on the CPU (WASM) — slow and lower quality.
-            For good audio, get WebGPU working: on Android Chrome only Qualcomm/ARM GPUs are
-            enabled by default, so AMD/Exynos devices must enable{' '}
-            <span className="mono">chrome://flags/#enable-unsafe-webgpu</span> and{' '}
-            <span className="mono">#ignore-gpu-blocklist</span>, then relaunch Chrome.
+            {t('synth.wasmHelp')}
           </p>
         )}
       </details>
 
       <details className="cloner">
-        <summary>Clone a voice (optional)</summary>
+        <summary>{t('synth.clone')}</summary>
         <p className="muted small">
-          Pick a precomputed voice (instant) or upload a 3–10s clip in any format — decoding happens
-          locally in your browser, nothing is uploaded. Uploading a new clip needs the Full profile
-          (Higgs encoders, ~654 MB, downloaded on first use). Only clone voices you have consent to
-          use.
+          {t('synth.cloneInfo')}
         </p>
         {voices.length > 0 && (
           <div className="chips">
@@ -274,7 +266,7 @@ export function Synthesizer({ device }: { device: Device }) {
                   })
                 }
               >
-                Use {voice.name}
+                {t('synth.use', { name: voice.name })}
               </button>
             ))}
           </div>
@@ -292,7 +284,7 @@ export function Synthesizer({ device }: { device: Device }) {
         />
         <input
           className="textarea"
-          placeholder="Transcript of the clip (optional, improves fidelity)"
+          placeholder={t('synth.refText')}
           value={refText}
           disabled={busy}
           onChange={(e) => setRefText(e.target.value)}
@@ -303,7 +295,7 @@ export function Synthesizer({ device }: { device: Device }) {
             checked={consented}
             onChange={(e) => setConsented(e.target.checked)}
           />
-          <span>I have the speaker's consent to clone this voice.</span>
+          <span>{t('synth.consent')}</span>
         </label>
         <div className="actions">
           <button
@@ -312,17 +304,18 @@ export function Synthesizer({ device }: { device: Device }) {
             disabled={busy || !consented}
             onClick={() => fileRef.current?.click()}
           >
-            Choose reference clip
+            {t('synth.chooseClip')}
           </button>
           {reference && (
             <button className="btn" type="button" onClick={clearReference}>
-              Clear voice
+              {t('synth.clearVoice')}
             </button>
           )}
         </div>
         {reference && (
           <p className="muted small">
-            Active voice: {reference.name ?? 'reference'} · {reference.frames} frames
+            {t('synth.active', { name: reference.name ?? t('synth.refDefault') })} ·{' '}
+            {t('synth.frames', { count: reference.frames })}
           </p>
         )}
         {refStatus && <p className="muted small">{refStatus}</p>}
@@ -330,13 +323,17 @@ export function Synthesizer({ device }: { device: Device }) {
 
       {view.phase === 'ready' && (
         <p className="muted small">
-          Generated {view.frames} frames in {(view.milliseconds / 1000).toFixed(2)}s on {device}.
+          {t('synth.generated', {
+            frames: t('synth.frames', { count: view.frames }),
+            time: (view.milliseconds / 1000).toFixed(2),
+            device,
+          })}
           {view.ttfa !== null && ` TTFA ${view.ttfa.toFixed(2)}s.`}
           {view.rtf !== null &&
-            ` RTF ${view.rtf.toFixed(2)}× (${view.rtf < 1 ? 'faster' : 'slower'} than real-time).`}
+            ` RTF ${view.rtf.toFixed(2)}× (${view.rtf < 1 ? t('synth.faster') : t('synth.slower')}).`}
           {view.metrics &&
             ` RMS ${view.metrics.rms.toFixed(3)} · peak ${view.metrics.peak.toFixed(3)} · speech band ${(view.metrics.speechBand * 100).toFixed(0)}%.`}{' '}
-          Audio never left your device.
+          {t('synth.never')}
         </p>
       )}
       {view.notice && <p className="notice caution">{view.notice}</p>}

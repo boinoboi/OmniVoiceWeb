@@ -107,7 +107,11 @@ export function useSpeech() {
     [request],
   )
 
+  const cancel = useCallback(() => {
+    for (const id of pending.current.keys()) workerRef.current?.postMessage({ type: 'cancel', id })
+  }, [])
+
   const dispose = useCallback(() => workerRef.current?.postMessage({ type: 'dispose' }), [])
 
-  return { status, progress, error, notice, device, load, transcribe, translate, dispose }
+  return { status, progress, error, notice, device, load, transcribe, translate, cancel, dispose }
 }

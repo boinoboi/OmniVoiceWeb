@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useT } from './i18n/useI18n'
 import { runHeadsProbe, type ProbeResult } from '../engine/probe'
 import type { Device } from '../engine/ort'
 import type { GpuInfo } from '../engine/capabilities'
@@ -7,6 +8,7 @@ const defaultDevice = (): Device =>
   typeof navigator !== 'undefined' && 'gpu' in navigator ? 'webgpu' : 'wasm'
 
 export function EngineLab({ gpu }: { gpu: GpuInfo | null }) {
+  const t = useT()
   const [device, setDevice] = useState<Device>(defaultDevice)
   const [running, setRunning] = useState(false)
   const [status, setStatus] = useState('')
@@ -19,7 +21,7 @@ export function EngineLab({ gpu }: { gpu: GpuInfo | null }) {
     setResult(null)
     try {
       setResult(await runHeadsProbe(device, setStatus))
-      setStatus('done')
+      setStatus(t('engine.done'))
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
       setStatus('')
@@ -31,15 +33,14 @@ export function EngineLab({ gpu }: { gpu: GpuInfo | null }) {
   return (
     <section className="card">
       <div className="card-head">
-        <h2>Engine lab</h2>
+        <h2>{t('engine.title')}</h2>
         <span className="badge idle">audio_heads_decoder · 4.5 MB</span>
       </div>
       <p className="muted small">
-        Creates a real ONNX Runtime session from the browser cache and runs one forward pass. This
-        validates the runtime path before the full pipeline is wired up.
+        {t('engine.desc')}
       </p>
 
-      <div className="segmented" role="tablist" aria-label="Execution provider">
+      <div className="segmented" role="tablist" aria-label={t('engine.provider')}>
         {(['webgpu', 'wasm'] as Device[]).map((d) => (
           <button
             key={d}
@@ -49,13 +50,13 @@ export function EngineLab({ gpu }: { gpu: GpuInfo | null }) {
             disabled={running}
             onClick={() => setDevice(d)}
           >
-            <strong>{d === 'webgpu' ? 'WebGPU' : 'WASM (CPU)'}</strong>
+            <strong>{d === 'webgpu' ? 'WebGPU' : t('engine.wasm')}</strong>
             <span className="muted">
               {d === 'webgpu'
                 ? gpu?.available
-                  ? 'hardware accelerated'
-                  : 'unavailable on this device'
-                : 'fallback backend'}
+                  ? t('engine.accel')
+                  : t('engine.unavailable')
+                : t('engine.fallback')}
             </span>
           </button>
         ))}
@@ -63,7 +64,7 @@ export function EngineLab({ gpu }: { gpu: GpuInfo | null }) {
 
       <div className="actions">
         <button className="btn primary" onClick={() => void run()} disabled={running}>
-          {running ? 'Running…' : 'Load & run probe'}
+          {running ? t('engine.running') : t('engine.run')}
         </button>
         {status && <span className="muted small">{status}</span>}
       </div>
@@ -73,19 +74,19 @@ export function EngineLab({ gpu }: { gpu: GpuInfo | null }) {
       {result && (
         <div className="stats">
           <div className="stat">
-            <span className="stat-label">Provider</span>
+            <span className="stat-label">{t('engine.statProvider')}</span>
             <span className="stat-value mono">{result.device}</span>
           </div>
           <div className="stat">
-            <span className="stat-label">Forward latency</span>
+            <span className="stat-label">{t('engine.statLatency')}</span>
             <span className="stat-value mono">{result.latencyMs.toFixed(1)} ms</span>
           </div>
           <div className="stat">
-            <span className="stat-label">Output shape</span>
+            <span className="stat-label">{t('engine.statShape')}</span>
             <span className="stat-value mono">[{result.outputDims.join(' × ')}]</span>
           </div>
           <div className="stat">
-            <span className="stat-label">Inputs → Outputs</span>
+            <span className="stat-label">{t('engine.statIo')}</span>
             <span className="stat-value mono">
               {result.inputNames.join(', ')} → {result.outputNames.join(', ')}
             </span>

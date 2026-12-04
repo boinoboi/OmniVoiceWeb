@@ -10,3 +10,10 @@
 2. (12-06..08) Feature UIs: Listen, Translate, Converse (speak → STT → MT → OmniVoice TTS), history (IndexedDB), model packs.
 3. (12-08..10) Verification: real-GPU browser e2e, offline test, mobile emulation, metrics. IndicTrans2 stretch.
 4. (12-10..14) Final report (docx/pdf), slides, demo script, README. 12-15 submit.
+
+## 2026-12-05 (cont.)
+- Done + verified: offline PWA (`npm run offline` → OFFLINE OK), speech engine (ASR + MT worker, reviewed, 7 race bugs fixed),
+  Swiss mobile-first redesign (IBM Plex, DESIGN.md), device-matrix harness (`npm run mobile`, `--adb` for real phone).
+  Checkpoint commit 7fa0569 on branch `final` (not pushed).
+- In progress: Listen + Translate tabs, i18n (20 UI locales incl. hi/mr, RTL).
+- Next: Converse tab (voice translation), history, real-GPU e2e, phone test, report.

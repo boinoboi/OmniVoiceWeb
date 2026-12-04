@@ -4,3 +4,6 @@
   pulls `onnxruntime-web@1.31.0-dev`. Bundle bloat + possible WebGPU device conflicts.
 - git `user.name`/`user.email` not set on this PC.
 - Main JS chunk 714 kB (>500 kB warning); needs code-splitting.
+- `pkill -f`/`pgrep -f` with a pattern that appears in the same shell command kills the calling shell (exit 144). Kill by PID or `lsof -t -i:<port>`.
+- Node transformers.js fetch downloads from HF very slowly here; prefetch with `hf download ... --local-dir node_modules/@huggingface/transformers/.cache/<id>` before `scripts/e2e-speech.mjs`.
+- Speech e2e (`scripts/e2e-speech.mjs`) not yet confirmed end to end.

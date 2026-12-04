@@ -1,16 +1,10 @@
 import { useState, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { TAB_IDS, useHashRoute, useOnline, type TabId } from './useHashRoute'
-
-const TABS: { id: TabId; label: string }[] = [
-  { id: 'speak', label: 'Speak' },
-  { id: 'listen', label: 'Listen' },
-  { id: 'translate', label: 'Translate' },
-  { id: 'converse', label: 'Converse' },
-  { id: 'models', label: 'Models' },
-  { id: 'lab', label: 'Lab' },
-]
+import { useT } from '../i18n/useI18n'
+import { LanguageSwitcher } from './LanguageSwitcher'
 
 export function Shell({ render }: { render: (id: TabId) => ReactNode }) {
+  const t = useT()
   const [tab, go] = useHashRoute()
   const online = useOnline()
   const [seen, setSeen] = useState<TabId[]>([tab])
@@ -20,8 +14,11 @@ export function Shell({ render }: { render: (id: TabId) => ReactNode }) {
   const onKey = (e: KeyboardEvent) => {
     const i = TAB_IDS.indexOf(tab)
     let n = -1
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % TAB_IDS.length
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + TAB_IDS.length) % TAB_IDS.length
+    const rtl = document.dir === 'rtl'
+    const next = rtl ? 'ArrowLeft' : 'ArrowRight'
+    const prev = rtl ? 'ArrowRight' : 'ArrowLeft'
+    if (e.key === next || e.key === 'ArrowDown') n = (i + 1) % TAB_IDS.length
+    else if (e.key === prev || e.key === 'ArrowUp') n = (i - 1 + TAB_IDS.length) % TAB_IDS.length
     else if (e.key === 'Home') n = 0
     else if (e.key === 'End') n = TAB_IDS.length - 1
     if (n < 0) return
@@ -33,7 +30,7 @@ export function Shell({ render }: { render: (id: TabId) => ReactNode }) {
   return (
     <div className="shell">
       <a className="skip" href="#main">
-        Skip to content
+        {t('shell.skip')}
       </a>
       <div className="side">
         <header className="topbar">
@@ -41,37 +38,38 @@ export function Shell({ render }: { render: (id: TabId) => ReactNode }) {
             <span className="logo" aria-hidden="true" />
             <div>
               <h1>OmniVoice Web</h1>
-              <p className="tagline">Offline speech toolkit</p>
+              <p className="tagline">{t('shell.tagline')}</p>
             </div>
           </div>
           <div className="topbar-right">
             <span className={`status ${online ? 'on' : 'off'}`} role="status">
               <span className="dot" aria-hidden="true" />
-              {online ? 'Online' : 'Offline'}
+              {online ? t('shell.online') : t('shell.offline')}
             </span>
+            <LanguageSwitcher />
           </div>
         </header>
 
-        <div className="tablist" role="tablist" aria-label="Tools" onKeyDown={onKey}>
-          {TABS.map((t, i) => (
+        <div className="tablist" role="tablist" aria-label={t('shell.tools')} onKeyDown={onKey}>
+          {TAB_IDS.map((id, i) => (
             <button
-              key={t.id}
+              key={id}
               ref={(el) => {
-                refs.current[t.id] = el
+                refs.current[id] = el
               }}
               role="tab"
-              id={`tab-${t.id}`}
+              id={`tab-${id}`}
               type="button"
-              aria-selected={tab === t.id}
-              aria-controls={`panel-${t.id}`}
-              tabIndex={tab === t.id ? 0 : -1}
+              aria-selected={tab === id}
+              aria-controls={`panel-${id}`}
+              tabIndex={tab === id ? 0 : -1}
               className="tab"
-              onClick={() => go(t.id)}
+              onClick={() => go(id)}
             >
               <span className="tab-num" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <span className="tab-label">{t.label}</span>
+              <span className="tab-label">{t(`tab.${id}`)}</span>
             </button>
           ))}
         </div>
@@ -92,8 +90,7 @@ export function Shell({ render }: { render: (id: TabId) => ReactNode }) {
         ))}
         <footer className="footer">
           <p className="muted small">
-            Model weights are CC-BY-NC. Never use voice cloning without consent. All audio is
-            generated on your device and never uploaded.
+            {t('shell.footer')}
           </p>
           <a
             className="footer-link link"
@@ -101,7 +98,7 @@ export function Shell({ render }: { render: (id: TabId) => ReactNode }) {
             target="_blank"
             rel="noreferrer"
           >
-            Source
+            {t('shell.source')}
           </a>
         </footer>
       </main>
