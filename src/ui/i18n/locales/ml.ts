@@ -359,6 +359,11 @@ const ml: Dict = {
   'bench.na': 'ലഭ്യമല്ല',
 
   'a11y.progress': 'പുരോഗതി',
+  'synth.preparing': 'തയ്യാറാക്കുന്നു…',
+  'converse.turn.playN': 'ടേൺ {n} പ്ലേ ചെയ്യുക ({lang})',
+  'converse.turn.copyN': 'ടേൺ {n} പകർത്തുക ({lang})',
+  'models.pruneAsk': 'ഈ ഉപകരണം ഉപയോഗിക്കാത്ത മോഡലുകൾ നീക്കണോ? ആവശ്യമെങ്കിൽ വീണ്ടും ഡൗൺലോഡ് ചെയ്യും.',
+  'bench.region': 'ബെഞ്ച്മാർക്ക് ഫല പട്ടിക',
 }
 
 export default ml

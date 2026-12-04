@@ -419,6 +419,11 @@ export const en = {
   'bench.na': 'n/a',
 
   'a11y.progress': 'Progress',
+  'synth.preparing': 'Preparing…',
+  'converse.turn.playN': 'Play turn {n} ({lang})',
+  'converse.turn.copyN': 'Copy turn {n} ({lang})',
+  'models.pruneAsk': 'Remove models this device does not use? They download again when needed.',
+  'bench.region': 'Benchmark results table',
 } as const
 
 export type Key = keyof typeof en

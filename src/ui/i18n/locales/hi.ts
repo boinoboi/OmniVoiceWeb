@@ -420,6 +420,11 @@ const hi: Dict = {
   'bench.na': 'उपलब्ध नहीं',
 
   'a11y.progress': 'प्रगति',
+  'synth.preparing': 'तैयार हो रहा है…',
+  'converse.turn.playN': 'टर्न {n} सुनें ({lang})',
+  'converse.turn.copyN': 'टर्न {n} कॉपी करें ({lang})',
+  'models.pruneAsk': 'जो मॉडल यह डिवाइस उपयोग नहीं करता, उन्हें हटाएँ? ज़रूरत पड़ने पर वे दोबारा डाउनलोड होंगे।',
+  'bench.region': 'बेंचमार्क परिणाम तालिका',
 }
 
 export default hi

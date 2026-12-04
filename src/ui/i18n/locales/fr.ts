@@ -359,6 +359,11 @@ const fr: Dict = {
   'bench.na': 'n/d',
 
   'a11y.progress': 'Progression',
+  'synth.preparing': 'Préparation…',
+  'converse.turn.playN': 'Lire le tour {n} ({lang})',
+  'converse.turn.copyN': 'Copier le tour {n} ({lang})',
+  'models.pruneAsk': 'Supprimer les modèles que cet appareil n’utilise pas ? Ils seront retéléchargés au besoin.',
+  'bench.region': 'Tableau des résultats du benchmark',
 }
 
 export default fr

@@ -350,6 +350,11 @@ const ja: Dict = {
   'bench.na': '利用不可',
 
   'a11y.progress': '進捗',
+  'synth.preparing': '準備中…',
+  'converse.turn.playN': 'ターン{n}を再生 ({lang})',
+  'converse.turn.copyN': 'ターン{n}をコピー ({lang})',
+  'models.pruneAsk': 'この端末が使わないモデルを削除しますか？必要になれば再ダウンロードされます。',
+  'bench.region': 'ベンチマーク結果の表',
 }
 
 export default ja

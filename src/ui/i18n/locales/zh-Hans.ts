@@ -350,6 +350,11 @@ const zh: Dict = {
   'bench.na': '不可用',
 
   'a11y.progress': '进度',
+  'synth.preparing': '正在准备…',
+  'converse.turn.playN': '播放第 {n} 轮 ({lang})',
+  'converse.turn.copyN': '复制第 {n} 轮 ({lang})',
+  'models.pruneAsk': '移除此设备不使用的模型？需要时会重新下载。',
+  'bench.region': '基准测试结果表',
 }
 
 export default zh

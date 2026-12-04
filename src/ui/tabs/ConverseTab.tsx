@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useReducer, useState } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { inspectCache } from '../../engine/cache'
 import { getLanguage, languagesFor } from '../../engine/languages'
 import { getSpeechModel } from '../../engine/speech/models'
@@ -102,6 +102,22 @@ export function ConverseTab() {
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
   }, [])
+
+  const sheetRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = sheetRef.current
+    if (!sheet || !el) return
+    const opener = document.activeElement as HTMLElement | null
+    const others: Element[] = []
+    for (let n: Element = el; n.parentElement; n = n.parentElement)
+      others.push(...[...n.parentElement.children].filter((e) => e !== n))
+    others.forEach((e) => e.setAttribute('inert', ''))
+    el.focus()
+    return () => {
+      others.forEach((e) => e.removeAttribute('inert'))
+      opener?.focus()
+    }
+  }, [sheet])
 
   const engine = pickEngine(pref.a, pref.b, pref.global)
   const supported = pref.a !== pref.b && pairSupported(pref.a, pref.b, engine)
@@ -467,13 +483,15 @@ export function ConverseTab() {
     </div>
   )
 
+  const live = <span className="sr-only" role="status">{copied ? t('converse.turn.copied') : ''}</span>
+
   const errBlock = err && (
     <p className="notice err" role="alert" data-testid="converse-error">
       {err}
     </p>
   )
 
-  const turnRow = (turn: Turn) => (
+  const turnRow = (turn: Turn, i: number) => (
     <li key={turn.id} className={`cv-turn ${turn.side}`} data-testid="turn">
       <span className="label">
         {getLanguage(turn.src)?.name} → {getLanguage(turn.tgt)?.name}
@@ -481,10 +499,21 @@ export function ConverseTab() {
       <p className="muted small" lang={turn.src}>{turn.text}</p>
       <p className="cv-text" lang={turn.tgt} data-testid="translation">{turn.translation}</p>
       <div className="actions">
-        <button className="btn tiny" type="button" disabled={busy} onClick={() => replay(turn)}>
+        <button
+          className="btn tiny"
+          type="button"
+          disabled={busy}
+          aria-label={t('converse.turn.playN', { n: i + 1, lang: getLanguage(turn.tgt)?.name ?? turn.tgt })}
+          onClick={() => replay(turn)}
+        >
           {t('converse.turn.play')}
         </button>
-        <button className="btn tiny" type="button" onClick={() => void copy(turn.id, turn.translation)}>
+        <button
+          className="btn tiny"
+          type="button"
+          aria-label={t('converse.turn.copyN', { n: i + 1, lang: getLanguage(turn.tgt)?.name ?? turn.tgt })}
+          onClick={() => void copy(turn.id, turn.translation)}
+        >
           {copied === turn.id ? t('converse.turn.copied') : t('converse.turn.copy')}
         </button>
       </div>
@@ -572,6 +601,7 @@ export function ConverseTab() {
   if (showHalves && narrow) {
     return (
       <div className="cv-immersive" style={{ top: edge.top, bottom: edge.bottom }}>
+        {live}
         <div className="cv-f2f">
           {half('b', true)}
           <div className="cv-mid">
@@ -590,7 +620,12 @@ export function ConverseTab() {
         </div>
         {sheet && (
           <div
+            ref={sheetRef}
             className="cv-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('converse.hist.title')}
+            tabIndex={-1}
             onKeyDown={(e) => {
               if (e.key === 'Escape') setSheet(false)
             }}
@@ -612,6 +647,7 @@ export function ConverseTab() {
   return (
     <div className="grid">
       <section className="card" aria-labelledby="cv-h">
+        {live}
         <div className="card-head">
           <h2 id="cv-h">{t('converse.title')}</h2>
         </div>

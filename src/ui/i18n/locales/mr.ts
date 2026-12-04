@@ -420,6 +420,11 @@ const mr: Dict = {
   'bench.na': 'उपलब्ध नाही',
 
   'a11y.progress': 'प्रगती',
+  'synth.preparing': 'तयार होत आहे…',
+  'converse.turn.playN': 'टर्न {n} ऐका ({lang})',
+  'converse.turn.copyN': 'टर्न {n} कॉपी करा ({lang})',
+  'models.pruneAsk': 'हे डिव्हाइस वापरत नसलेले मॉडेल काढायचे? गरज पडल्यास ते पुन्हा डाउनलोड होतील.',
+  'bench.region': 'बेंचमार्क निकाल तक्ता',
 }
 
 export default mr

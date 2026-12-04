@@ -359,6 +359,11 @@ const bn: Dict = {
   'bench.na': 'প্রযোজ্য নয়',
 
   'a11y.progress': 'অগ্রগতি',
+  'synth.preparing': 'প্রস্তুত হচ্ছে…',
+  'converse.turn.playN': 'পর্ব {n} চালান ({lang})',
+  'converse.turn.copyN': 'পর্ব {n} কপি করুন ({lang})',
+  'models.pruneAsk': 'এই ডিভাইস যে মডেল ব্যবহার করে না সেগুলি সরাবেন? দরকার হলে আবার ডাউনলোড হবে।',
+  'bench.region': 'বেঞ্চমার্ক ফলাফল সারণি',
 }
 
 export default bn

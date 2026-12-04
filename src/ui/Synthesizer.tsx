@@ -76,6 +76,7 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
   }, [text, cleanup, translit, script, transliterate])
   const parts = useMemo(() => chunkText(prepared, { maxChars: 200 }).length, [prepared])
   const busy = view.phase === 'loading' || view.phase === 'generating'
+  const preparing = translit && !transliterate
   const fileRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -186,11 +187,12 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
       <div className="actions speak-actions">
         <button
           className="btn primary"
-          disabled={busy || !text.trim()}
+          disabled={busy || preparing || !text.trim()}
           onClick={() => void generate(prepared)}
         >
           {busy ? t('synth.working') : t('synth.speak')}
         </button>
+        {preparing && <span className="muted small" role="status">{t('synth.preparing')}</span>}
         {busy && (
           <button className="btn danger" type="button" onClick={cancel}>
             {t('common.cancel')}

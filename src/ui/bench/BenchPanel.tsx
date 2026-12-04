@@ -176,7 +176,7 @@ export function BenchPanel({ gpu }: { gpu: GpuInfo | null }) {
       {!running && d && <p className="muted small">{t('bench.memNote')}</p>}
 
       {rows.length > 0 && (
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label={t('bench.region')}>
           <table className="results bench-table">
             <thead>
               <tr>

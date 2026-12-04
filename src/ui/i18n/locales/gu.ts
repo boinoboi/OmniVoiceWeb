@@ -359,6 +359,11 @@ const gu: Dict = {
   'bench.na': 'ઉપલબ્ધ નથી',
 
   'a11y.progress': 'પ્રગતિ',
+  'synth.preparing': 'તૈયાર થઈ રહ્યું છે…',
+  'converse.turn.playN': 'વારો {n} સાંભળો ({lang})',
+  'converse.turn.copyN': 'વારો {n} કૉપિ કરો ({lang})',
+  'models.pruneAsk': 'આ ઉપકરણ જે મૉડલ વાપરતું નથી તે દૂર કરવા? જરૂર પડે ત્યારે ફરી ડાઉનલોડ થશે.',
+  'bench.region': 'બેન્ચમાર્ક પરિણામ કોષ્ટક',
 }
 
 export default gu

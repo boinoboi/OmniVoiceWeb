@@ -359,6 +359,11 @@ const sw: Dict = {
   'bench.na': 'haipatikani',
 
   'a11y.progress': 'Maendeleo',
+  'synth.preparing': 'Inaandaa…',
+  'converse.turn.playN': 'Cheza zamu {n} ({lang})',
+  'converse.turn.copyN': 'Nakili zamu {n} ({lang})',
+  'models.pruneAsk': 'Ondoa miundo ambayo kifaa hiki hakitumii? Itapakuliwa tena inapohitajika.',
+  'bench.region': 'Jedwali la matokeo ya kipimo',
 }
 
 export default sw

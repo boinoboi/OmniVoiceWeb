@@ -359,6 +359,11 @@ const te: Dict = {
   'bench.na': 'లేదు',
 
   'a11y.progress': 'పురోగతి',
+  'synth.preparing': 'సిద్ధం చేస్తోంది…',
+  'converse.turn.playN': 'టర్న్ {n} ప్లే చేయండి ({lang})',
+  'converse.turn.copyN': 'టర్న్ {n} కాపీ చేయండి ({lang})',
+  'models.pruneAsk': 'ఈ పరికరం వాడని మోడళ్లను తొలగించాలా? అవసరమైనప్పుడు మళ్లీ డౌన్‌లోడ్ అవుతాయి.',
+  'bench.region': 'బెంచ్‌మార్క్ ఫలితాల పట్టిక',
 }
 
 export default te

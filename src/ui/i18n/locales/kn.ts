@@ -359,6 +359,11 @@ const kn: Dict = {
   'bench.na': 'ಲಭ್ಯವಿಲ್ಲ',
 
   'a11y.progress': 'ಪ್ರಗತಿ',
+  'synth.preparing': 'ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…',
+  'converse.turn.playN': 'ಸರದಿ {n} ಪ್ಲೇ ಮಾಡಿ ({lang})',
+  'converse.turn.copyN': 'ಸರದಿ {n} ನಕಲಿಸಿ ({lang})',
+  'models.pruneAsk': 'ಈ ಸಾಧನ ಬಳಸದ ಮಾದರಿಗಳನ್ನು ತೆಗೆಯಬೇಕೆ? ಬೇಕಾದಾಗ ಮತ್ತೆ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತವೆ.',
+  'bench.region': 'ಬೆಂಚ್‌ಮಾರ್ಕ್ ಫಲಿತಾಂಶ ಕೋಷ್ಟಕ',
 }
 
 export default kn

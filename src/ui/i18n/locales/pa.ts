@@ -359,6 +359,11 @@ const pa: Dict = {
   'bench.na': 'ਉਪਲਬਧ ਨਹੀਂ',
 
   'a11y.progress': 'ਪ੍ਰਗਤੀ',
+  'synth.preparing': 'ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ…',
+  'converse.turn.playN': 'ਵਾਰੀ {n} ਚਲਾਓ ({lang})',
+  'converse.turn.copyN': 'ਵਾਰੀ {n} ਕਾਪੀ ਕਰੋ ({lang})',
+  'models.pruneAsk': 'ਇਹ ਡੀਵਾਈਸ ਜੋ ਮਾਡਲ ਨਹੀਂ ਵਰਤਦਾ ਉਹ ਹਟਾਉਣੇ ਹਨ? ਲੋੜ ਪੈਣ ’ਤੇ ਦੁਬਾਰਾ ਡਾਊਨਲੋਡ ਹੋਣਗੇ।',
+  'bench.region': 'ਬੈਂਚਮਾਰਕ ਨਤੀਜਾ ਸਾਰਣੀ',
 }
 
 export default pa

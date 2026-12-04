@@ -359,6 +359,11 @@ const ur: Dict = {
   'bench.na': 'دستیاب نہیں',
 
   'a11y.progress': 'پیش رفت',
+  'synth.preparing': 'تیار ہو رہا ہے…',
+  'converse.turn.playN': 'باری {n} چلائیں ({lang})',
+  'converse.turn.copyN': 'باری {n} کاپی کریں ({lang})',
+  'models.pruneAsk': 'وہ ماڈل ہٹائیں جو یہ آلہ استعمال نہیں کرتا؟ ضرورت پڑنے پر دوبارہ ڈاؤن لوڈ ہوں گے۔',
+  'bench.region': 'بینچ مارک نتائج کا جدول',
 }
 
 export default ur

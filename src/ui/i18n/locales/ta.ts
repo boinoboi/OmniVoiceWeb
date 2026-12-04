@@ -359,6 +359,11 @@ const ta: Dict = {
   'bench.na': 'இல்லை',
 
   'a11y.progress': 'முன்னேற்றம்',
+  'synth.preparing': 'தயாராகிறது…',
+  'converse.turn.playN': 'சுற்று {n} ஐ இயக்கு ({lang})',
+  'converse.turn.copyN': 'சுற்று {n} ஐ நகலெடு ({lang})',
+  'models.pruneAsk': 'இந்தச் சாதனம் பயன்படுத்தாத மாடல்களை நீக்கவா? தேவைப்படும்போது மீண்டும் பதிவிறக்கப்படும்.',
+  'bench.region': 'பெஞ்ச்மார்க் முடிவு அட்டவணை',
 }
 
 export default ta

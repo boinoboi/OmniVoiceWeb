@@ -359,6 +359,11 @@ const ar: Dict = {
   'bench.na': 'غير متاح',
 
   'a11y.progress': 'التقدّم',
+  'synth.preparing': 'جارٍ التحضير…',
+  'converse.turn.playN': 'تشغيل الدور {n} ({lang})',
+  'converse.turn.copyN': 'نسخ الدور {n} ({lang})',
+  'models.pruneAsk': 'إزالة النماذج التي لا يستخدمها هذا الجهاز؟ سيتم تنزيلها مجددًا عند الحاجة.',
+  'bench.region': 'جدول نتائج القياس',
 }
 
 export default ar

@@ -363,6 +363,11 @@ const ru: Dict = {
   'bench.na': 'н/д',
 
   'a11y.progress': 'Прогресс',
+  'synth.preparing': 'Подготовка…',
+  'converse.turn.playN': 'Воспроизвести реплику {n} ({lang})',
+  'converse.turn.copyN': 'Копировать реплику {n} ({lang})',
+  'models.pruneAsk': 'Удалить модели, которые это устройство не использует? При необходимости они скачаются снова.',
+  'bench.region': 'Таблица результатов теста',
 }
 
 export default ru

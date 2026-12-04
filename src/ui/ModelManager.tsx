@@ -39,6 +39,7 @@ export function ModelManager({ gpu, device }: Props) {
   const { profile, setProfile, progress, downloading, error, allReady, cacheSupported } = manager
 
   const [asking, setAsking] = useState(false)
+  const [askingPrune, setAskingPrune] = useState(false)
   const groups = useMemo(() => groupStatuses(manager.statuses), [manager.statuses])
   const pct = progress.total > 0 ? Math.min(100, (progress.loaded / progress.total) * 100) : 0
   const feasibility = useMemo(
@@ -123,13 +124,33 @@ export function ModelManager({ gpu, device }: Props) {
             {t('common.cancel')}
           </button>
         )}
-        <button className="btn" onClick={() => void manager.prune()} disabled={downloading}>
+        <button className="btn" onClick={() => setAskingPrune(true)} disabled={downloading}>
           {t('models.prune')}
         </button>
         <button className="btn" onClick={() => setAsking(true)} disabled={downloading}>
           {t('models.clear')}
         </button>
       </div>
+      {askingPrune && (
+        <div className="notice warn" role="alertdialog" aria-label={t('models.prune')}>
+          <p>{t('models.pruneAsk')}</p>
+          <div className="pk-actions">
+            <button
+              type="button"
+              className="btn danger"
+              onClick={() => {
+                setAskingPrune(false)
+                void manager.prune()
+              }}
+            >
+              {t('pack.removeYes')}
+            </button>
+            <button type="button" className="btn" onClick={() => setAskingPrune(false)}>
+              {t('pack.keep')}
+            </button>
+          </div>
+        </div>
+      )}
       {asking && (
         <div className="notice warn" role="alertdialog" aria-label={t('models.clear')}>
           <p>{t('pack.removeAsk')}</p>
