@@ -10,6 +10,22 @@ fully in the browser on ONNX Runtime Web (WebGPU, WASM fallback). Static site on
 Not a `transformers.js` pipeline — OmniVoice has no transformers.js architecture; we run the ONNX
 sub-models and implement the inference algorithm ourselves.
 
+## FINAL VERSION — read this first (branch `final`, 2026-12)
+
+Handover for any agent (Claude Code, opencode): read `HANDOVER.md`. The sections further down
+("Status", "Next steps") describe the pre-final TTS-only milestone and are history.
+
+- Final app = offline PWA speech toolkit: Speak (OmniVoice TTS), Listen (Whisper STT), Translate
+  (Opus-MT per pair or NLLB-200), Converse (face-to-face voice translation), Models, Lab (benchmark).
+- Speech models run in `src/worker/speech.worker.ts` via `@huggingface/transformers@4.3.0`
+  (its own nested ORT 1.31-dev; wasm served from `public/ort-tjs/`, copied by `npm run ort:copy`).
+- transformers.js dtype must be fp32/fp16/int8/uint8/q8/q4/q4f16/bnb4; anything else silently loads fp32.
+- int8 (q8) models run on wasm (3.4-7x faster than webgpu on the 3090). f16 dtypes need `shader-f16`.
+- Design system: `DESIGN.md` (Swiss, IBM Plex, red #E3000F, mobile-first). Product truth: `PRODUCT.md`.
+- Extra checks: `npm run offline` (OFFLINE OK), `npm run mobile` (7-device matrix, `--adb` for a phone),
+  `node --experimental-strip-types scripts/e2e-speech.mjs`, `scripts/bench-run.mjs` (real GPU, headful).
+- Test scripts must set localStorage `ov.pack={"state":"skipped"}` before load or onboarding covers the UI.
+
 ## Repo / deployment
 
 - Repo: https://github.com/boinoboi/OmniVoiceWeb (public)

@@ -28,3 +28,10 @@
 - Commit c519ec3: impeccable a11y audit fixes (docs/audit-2026-12-05.md), main chunk 619→287 kB.
 - Open small fixes: Speak click before transliteration chunk loads uses raw text; Converse per-turn Play/Copy names,
   sheet focus mgmt; "Remove other models" confirm. Waiting on user: deploy approval (push final→main), real phone via adb.
+- Commit 5efcacb: Speak gated until transliteration loads ("Preparing…"), Converse a11y, prune confirm.
+  Verified: build, 160 tests, lint, mobile matrix 0 FAIL, SMOKE PASSED, OFFLINE OK.
+
+## 2026-12-14 (handover)
+- No code changes 12-05..12-14. Branch `final` exists only locally (not on origin). Live site still old `main` (cd5e314).
+- HANDOVER.md written for opencode. Remaining before 12-15: push/deploy (user approval), real phone run,
+  fill report markers, .docx export, slides/demo script.
