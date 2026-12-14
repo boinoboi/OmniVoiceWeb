@@ -4,7 +4,6 @@
 
 Pranav Jagtap, Vinay Bankar, Atharva Deshmukh. Diploma in Computer Engineering, AISSMS's Polytechnic, Pune, India.
 
-Corresponding author: {EMAIL}
 
 ## Abstract
 
