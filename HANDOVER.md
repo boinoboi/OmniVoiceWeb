@@ -61,3 +61,17 @@ Real-GPU TTS / benchmark need a headful Chrome: `scripts/e2e-tts.mjs`, `scripts/
 - Node HF downloads are slow: prefetch with `hf download` into `node_modules/@huggingface/transformers/.cache/<id>`.
 - Never bundle weights (OmniVoice, NLLB are CC-BY-NC). Keep the voice-cloning consent notice.
 - Don't put the user's email or name in requests to outside services.
+
+## Plan 2026-12-14 → 12-15
+
+Phone on hand: Xiaomi Redmi Note 13 Pro+ (23090RA98I, 12 GB, Android 16, Chrome 159), adb over
+Tailscale `100.114.235.13:5555`. Screen must be unlocked with Chrome in front, otherwise Chrome
+exposes no `chrome_devtools_remote` socket and `mobile.mjs --adb` fails with `fetch failed`.
+
+1. Deploy `final` → `main` (Pages). Smoke + offline against the live URL.
+2. Phone run: `node scripts/mobile.mjs --adb` + Lab benchmark on the phone (live URL), export CSV to `eval/bench/`.
+   Also test offline on the phone: install app, airplane mode, Translate + Listen.
+3. Fill report `[FILL]` from bench CSVs; fix `[VERIFY]` refs; list `[CONFIRM WITH TEAM]` for the team.
+4. Report → .docx (college format, initiation-report front matter).
+5. Slides (~12) + 3-minute demo script (projector + phone, airplane-mode moment).
+6. Final pass: rerun all checks, tag `v1.0-final`, update docs.
