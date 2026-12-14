@@ -1,0 +1,530 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{cite,booktabs,amsmath,amssymb,url,graphicx,algorithm,algpseudocode,pgfplots,tikz,flushend}
+\usepackage{array}\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\pgfplotsset{compat=1.16}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\begin{document}
+\title{On-Device Multilingual Code-Switched Text-to-Speech Using Quantized OmniVoice\\\large Offline Voice Translation in the Browser with ONNX Runtime Web and WebGPU}
+\author{\IEEEauthorblockN{Pranav Jagtap, Vinay Bankar, Atharva Deshmukh}
+\IEEEauthorblockA{Diploma in Computer Engineering, AISSMS's Polytechnic, Pune, India\\Corresponding author: \texttt{\{EMAIL\}}}}
+\maketitle
+\begin{abstract}
+Speakers in India often mix two or three languages in one sentence, yet most text-to-speech (TTS) systems handle one language at a time and run on servers that need a network. We describe OmniVoice Web, a static website that runs a quantized OmniVoice model~\cite{omnivoice}, a masked-diffusion TTS system on a Qwen3-0.6B backbone~\cite{qwen3}, entirely in the browser with ONNX Runtime Web~\cite{ort} and WebGPU~\cite{webgpu}. We found that the public ONNX export of OmniVoice uses a causal attention mask and therefore ignores the input text. Re-exporting the backbone with a full bidirectional mask restored the PyTorch reference behaviour, with a Whisper round-trip word error rate (WER) of 0.00 on the test sentence. Weight-only INT4 quantization shrank the backbone from 1.77 GB to 280 MB, a 6.3 times reduction, with the same transcription. Around the model we built an offline-first progressive web app that adds Whisper~\cite{whisper} recognition and Opus-MT~\cite{opusmt} or NLLB-200~\cite{nllb} translation, and a device-aware policy that picks WebGPU or WebAssembly per model. On one RTX 3090 desktop run, INT4 synthesis reached a real-time factor (RTF) of 0.91 to 1.16. Phone measurements are pending, quality evidence rests on one test sentence, and INT8 synthesis quality was not studied.
+\end{abstract}
+\begin{IEEEkeywords}
+on-device text-to-speech, code-switching, quantization, ONNX Runtime Web, WebGPU, offline-first
+\end{IEEEkeywords}
+\section{Introduction}
+
+\subsection{Background}
+
+Many users in India switch languages inside one sentence. A message may begin in Hindi, continue in Marathi and finish with English nouns. Speech tools rarely handle this well. They usually assume one language per utterance, and the capable ones run on servers. A server needs a network, sends the user's text and voice to a third party, and costs money per request. These costs matter most for people on low-end phones with poor connectivity, the group this project targets.
+
+OmniVoice~\cite{omnivoice} is a recent multilingual TTS model that accepts code-switched input. It generates discrete audio codes by masked diffusion. All target positions start masked, and a backbone network fills them in over 32 steps, in the manner of MaskGIT~\cite{maskgit} with classifier-free guidance~\cite{cfg}. In FP32 the backbone alone is 1.77 GB, so running it locally needs strong compression and a runtime that fits in a browser tab.
+
+\subsection{Problem statement}
+
+Given text that mixes languages, produce natural speech in one consistent voice, and extend the tool to speech recognition and translation, using only the user's own device after a one-time download. No server, account or network may be required afterwards.
+
+\subsection{Research gap}
+
+Public ports already run OmniVoice in a browser or natively (Section~\ref{sec:lit}). We found no source that reported a check of the exported attention mask, none that combined recognition, translation and synthesis in one offline app, and none that gave a measured rule for choosing between WebGPU and WebAssembly per model. This is a statement about the sources we checked, not a survey claim.
+
+\subsection{Objectives}
+
+\begin{enumerate}
+\item Run OmniVoice end to end in a browser, with output that matches the PyTorch reference on a round-trip transcription check.
+\item Reduce the backbone to a size a phone can plausibly hold, without losing task-level quality on the test sentence.
+\item Add Whisper recognition and Opus-MT or NLLB-200 translation, and join them with TTS into a voice-translation mode that works offline.
+\item Choose the execution backend (WebGPU or WebAssembly) per model and data type from measurement and adapter features.
+\item Report load time, latency, RTF, WER and heap use, and list what remains unmeasured.
+\end{enumerate}
+
+\section{Literature Review}\label{sec:lit}
+
+\textbf{Neural TTS.} Recent systems generate discrete audio codes with a language-model-style backbone and decode them with a neural codec. OmniVoice follows this line with a Qwen3 backbone~\cite{qwen3}, an 8-codebook codec at 25 frames per second and a masked-diffusion loop at 24 kHz. The loop follows the iterative parallel decoding of MaskGIT~\cite{maskgit} and mixes conditional and unconditional predictions with classifier-free guidance~\cite{cfg}. The Transformer~\cite{vaswani} underlies the backbone and every other model we use.
+
+\textbf{Recognition and translation.} Whisper~\cite{whisper} is a multilingual recognizer trained on large-scale weakly supervised data. Opus-MT~\cite{opusmt} offers small bilingual models trained with the Marian toolkit~\cite{marian}. NLLB-200~\cite{nllb} is one model covering 200 languages. We use all three in the quantized ONNX builds distributed for Transformers.js~\cite{tjs}.
+
+\textbf{Browser inference.} ONNX Runtime Web~\cite{ort} runs ONNX graphs through a WebAssembly backend and a WebGPU backend. WebGPU~\cite{webgpu} exposes optional features such as \texttt{shader-f16}, which gates 16-bit float kernels. Not every adapter reports it, which shaped our design.
+
+\textbf{Other OmniVoice ports.} Our project notes record public repositories that run OmniVoice in a browser or natively: a browser app with a main model near 2.3 GB, a research demo that documents the precision sensitivity of the diffusion loop and left INT8 listening tests pending, and a native GGML port. Table~\ref{tab:prior} summarizes how these and the component models compare with this work. A cell reads ``not reported'' when our notes do not state it.
+
+\begin{table}[!t]
+\caption{Prior work and this project. Entries for browser ports come from project notes (\texttt{docs/\allowbreak{}PRIOR\_\allowbreak{}ART.\allowbreak{}md}).}
+\label{tab:prior}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{2.9cm}P{1.45cm}P{1.6cm}P{2.0cm}@{}}
+\toprule
+\textbf{System} & \textbf{Role} & \textbf{In browser} & \textbf{Covers} \\
+\midrule
+Whisper~\cite{whisper} & Recognition & via ONNX & STT only \\
+Opus-MT~\cite{opusmt} & Translation & via ONNX & MT only \\
+NLLB-200~\cite{nllb} & Translation & via ONNX & MT only, 200 languages \\
+Browser OmniVoice app (\textasciitilde{}2.3 GB main model) & TTS & yes & TTS, cloning \\
+Research demo, ORT Web & TTS & yes & TTS, parity tools \\
+Native GGML port & TTS & no & TTS \\
+This work & TTS, STT, MT & yes, offline & All three, Converse \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+What is missing in the prior work, as far as our notes show: a check of the exported attention mask, a measured per-model backend policy, an offline toolkit joining recognition, translation and synthesis, and a stated quality check on code-switched input. This paper addresses the first three and starts the fourth with small test sets.
+
+\section{Methodology and System Design}
+
+\subsection{System architecture}
+
+Fig.~\ref{fig:arch} shows the system. All inference runs in the user's browser, in two Web Workers. The inference worker holds the OmniVoice sessions. The speech worker holds Whisper and the translation models through Transformers.js~\cite{tjs}. The main thread renders the interface and posts commands. A service worker precaches the application shell and the runtime files, while model files sit in Cache Storage.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,box/.style={draw=blue!50!black,fill=blue!6,rounded corners=1.5pt,align=center,inner sep=2.5pt,text width=3.4cm},wide/.style={draw=gray,fill=gray!10,rounded corners=1.5pt,align=center,inner sep=2.5pt,text width=7.6cm},arr/.style={-{Latex[length=1.6mm]},thick}]
+\node[wide] (ui) at (0,0) {\textbf{Main thread}: UI and PWA shell\\Speak, Listen, Translate, Converse, Models, Lab};
+\node[box] (iw) at (-2.05,-1.6) {\textbf{Inference worker}\\OmniVoice sessions\\(ONNX Runtime Web)};
+\node[box] (sw) at (2.05,-1.6) {\textbf{Speech worker}\\Whisper, Opus-MT, NLLB\\(Transformers.js)};
+\node[box] (tts) at (-2.05,-3.2) {Embeddings, LLM (INT4),\\audio heads, codec decoder};
+\node[box] (pol) at (2.05,-3.2) {\textbf{Device policy}\\WebGPU or WASM per\\model and data type};
+\node[wide] (cache) at (0,-4.8) {\textbf{Service worker and Cache Storage}\\offline models, ONNX Runtime and WASM files};
+\draw[arr] (iw.north|-ui.south) -- (iw.north); \draw[arr] (sw.north|-ui.south) -- (sw.north);
+\draw[arr] (iw)--(tts); \draw[arr] (sw)--(pol);
+\draw[arr] (tts.south)--(tts.south|-cache.north); \draw[arr] (pol.south)--(pol.south|-cache.north);
+\end{tikzpicture}
+\caption{System architecture. All inference runs on the device in two Web Workers. Model files come from the browser cache after the first download.}
+\label{fig:arch}
+\end{figure}
+
+The application has six areas. Speak runs TTS, including code-switched text, romanized-to-native transliteration (for example Hinglish to Devanagari) and consent-gated voice cloning. Listen runs speech-to-text. Translate runs text translation. Converse chains the three: speech is transcribed, translated and spoken in the target language. Models manages downloads and storage, and Lab shows diagnostics and results. Fig.~\ref{fig:converse} shows the Converse path: the recognizer, the translator and the synthesizer run in sequence on the same device, and each stage can use a different backend.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,node distance=3.2mm,st/.style={draw=blue!50!black,fill=blue!6,rounded corners=1.5pt,align=center,inner sep=2pt,minimum height=9mm,text width=1.35cm},io/.style={draw=gray,fill=gray!10,rounded corners=1.5pt,align=center,inner sep=2pt,minimum height=9mm,text width=0.95cm},arr/.style={-{Latex[length=1.5mm]},thick}]
+\node[io] (mic) {Speech in};
+\node[st,right=of mic] (asr) {Whisper\\(STT)};
+\node[st,right=of asr] (mt) {Opus-MT or NLLB-200};
+\node[st,right=of mt] (tts) {OmniVoice\\(TTS)};
+\node[io,right=of tts] (out) {Speech out};
+\draw[arr] (mic)--(asr); \draw[arr] (asr)--(mt); \draw[arr] (mt)--(tts); \draw[arr] (tts)--(out);
+\end{tikzpicture}
+\caption{Converse voice-translation pipeline. Each stage runs locally and is placed on WebGPU or WASM by the device policy.}
+\label{fig:converse}
+\end{figure}
+
+OmniVoice is exported as sub-models: an audio embedding encoder (token ids to 1024-dimensional embeddings), the LLM decoder (embeddings to hidden states), an audio heads decoder (hidden states to logits over 8 codebooks of 1025 entries, where id 1024 is the mask token) and a codec decoder (codes to a 24 kHz waveform). Cloning adds codec encoders. Opus-MT is per language pair, so the router uses a direct pair when one exists and otherwise pivots through English in two legs. NLLB-200 always translates directly.
+
+\subsection{Experimental setup}
+
+Table~\ref{tab:hw} gives the hardware and software of the benchmark and development stack, and Table~\ref{tab:models} lists the speech models.
+
+\begin{table}[!t]
+\caption{Hardware and software specification.}
+\label{tab:hw}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{2.3cm}P{5.6cm}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Machine & Linux desktop, i9-14900K, RTX 3090 (24 GB) \\
+Browser reports & 32 cores, 32 GB memory \\
+Browser & Chrome 155, cross-origin isolation off \\
+TTS runtime & ONNX Runtime Web, WebGPU \\
+Speech runtime & Transformers.js 4.3, WASM (q8) \\
+WASM threads & 1 (as on GitHub Pages) \\
+INT4 tooling & ORT 1.20.1, ONNX 1.16.2 \\
+Reference & PyTorch (CUDA) with \texttt{omnivoice} \\
+WER scorer & faster-whisper base, CPU, INT8 \\
+Run date & 2026-12-04 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Speech models in the application (sizes from \texttt{models.\allowbreak{}ts}).}
+\label{tab:models}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{1.6cm}P{2.4cm}P{0.65cm}P{1.35cm}P{1.1cm}@{}}
+\toprule
+\textbf{Id} & \textbf{Model} & \textbf{Type} & \textbf{Size} & \textbf{GPU only} \\
+\midrule
+asr-tiny & Whisper Base & q8 & 77 MB & no \\
+asr-standard & Whisper Small & q8 & 250 MB & no \\
+asr-best & Whisper Large v3 Turbo & q4f16 & 564 MB & yes \\
+mt-lite & Opus-MT, per pair & q8 & about 80 MB & no \\
+mt-global & NLLB-200 distilled 600M & q8 & 895 MB & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The benchmark used three sentences: an English pangram (``The quick brown fox jumps over the lazy dog.''), a Hindi-English sentence and a Marathi-English sentence. Translation used three English sentences. The precision-ladder evaluation used the pangram only.
+
+\subsection{Bidirectional re-export}
+
+Our first complete browser port produced audio that did not follow the input. Transcribing the output of the public export gave ``Please, please, please, please, please.'' for the pangram, while the PyTorch reference transcribed exactly. The public \texttt{llm\_\allowbreak{}decoder} uses the \texttt{GroupQueryAttention} operator with a two-dimensional causal mask. OmniVoice is a masked-diffusion model that attends over the whole sequence, so under a causal mask the target positions lose the context they were trained with. Table~\ref{tab:attn} contrasts the two exports. Our script \texttt{tools/\allowbreak{}export\_\allowbreak{}llm.\allowbreak{}py} re-exports the Qwen3 core with a four-dimensional all-zero additive mask. The graph has no \texttt{GroupQueryAttention} nodes, and with the full prompt and guidance it matched the reference transcription exactly.
+
+\begin{table}[!t]
+\caption{Effect of the attention mask on the pangram transcription (browser, with guidance).}
+\label{tab:attn}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{1.6cm}P{3.0cm}P{2.5cm}@{}}
+\toprule
+\textbf{Export} & \textbf{Attention operator, mask} & \textbf{Transcription} \\
+\midrule
+Public (causal) & GroupQueryAttention, 2-D causal & ``Please, please, please, please, please.'' \\
+Ours (bidirectional) & Plain attention, 4-D all-zero additive & Exact match \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Quantization}
+
+We quantize the backbone with weight-only block quantization into \texttt{MatMulNBits}, using ONNX Runtime 1.20, because the newer quantizer in version 1.30 failed with the error ``must be 8-bit before packing''. The INT4 graph keeps FP32 activations, so it needs no \texttt{shader-f16}. This is why INT4 is the browser default: on our test adapter FP16 could not run. Sizes are 1.77 GB (FP32), 885 MB (FP16) and 280 MB (INT4).
+
+\subsection{Inference algorithm}
+
+Each step runs the backbone twice, once on the full conditional prompt and once on the unconditional input, which holds only the target region. Let $c$ and $u$ be the log-softmax of the conditional and unconditional logits and $w$ the guidance scale (2.0). The guided log-probability, with the mask id excluded before the arg-max, is
+
+\begin{equation}
+\ell = \operatorname{log\,softmax}\bigl(c + w\,(c-u)\bigr)
+\end{equation}
+
+Time steps follow a shifted schedule. With $N=32$ steps, shift $t=0.1$ and $s=0,\dots,N$,
+
+\begin{equation}
+\tau_s = \frac{t\,(s/N)}{1+(t-1)(s/N)}
+\end{equation}
+
+and the number of positions filled at step $s$ is $k_s=\lceil M(\tau_{s+1}-\tau_s)\rceil$, where $M=8T$ for $T$ target frames and 8 codebooks. The last step fills the remainder. Positions are chosen by a penalized, noised confidence score, where $p$ is the arg-max log-probability, $c$ the codebook index, $\lambda=5.0$ the layer penalty, $\theta=5.0$ the position temperature and $g$ Gumbel noise:
+
+\begin{equation}
+\mathrm{score}_{c,j} = \frac{p_{c,j}-\lambda c}{\theta} + g_{c,j}
+\end{equation}
+
+Table~\ref{tab:gen} lists the generation parameters, and Algorithm~\ref{alg:unmask} gives the loop. The clip length $T$ comes from a port of the reference rule-based duration estimator, which includes a boost for short text. For the pangram it estimates 64 to 65 frames against the reference's 66.
+
+\begin{table}[!t]
+\caption{Generation configuration (reference defaults, ported unchanged).}
+\label{tab:gen}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{2.6cm}P{0.8cm}P{4.2cm}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Role} \\
+\midrule
+steps $N$ & 32 & unmasking steps \\
+guidance $w$ & 2.0 & classifier-free guidance \\
+shift $t$ & 0.1 & schedule shaping \\
+layer penalty $\lambda$ & 5.0 & lower codebooks first \\
+position temp. $\theta$ & 5.0 & Gumbel noise scale \\
+class temp. & 0.0 & greedy token choice \\
+mask id & 1024 & mask token \\
+codebooks & 8 & 25 frames/s, 24 kHz \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{algorithm}[!t]
+\caption{Guided masked-diffusion unmasking}
+\label{alg:unmask}
+\footnotesize
+\begin{algorithmic}[1]
+\Require prompt $X$ (style, text, reference codes), target frames $T$
+\State set the target region of $X$ to \textsc{mask}; $M\gets 8T$
+\For{$s=0$ \textbf{to} $N-1$}
+\State $k_s\gets\lceil M(\tau_{s+1}-\tau_s)\rceil$ (remainder at the last step)
+\State $c\gets\log\mathrm{softmax}(f_{\mathrm{cond}}(X))$; $u\gets\log\mathrm{softmax}(f_{\mathrm{unc}}(X))$
+\State $\ell\gets\log\mathrm{softmax}(c+w(c-u))$; $\ell[\textsc{mask}]\gets-\infty$
+\State $\hat{x}\gets\arg\max\ell$; $p\gets\max\ell$
+\State $\mathrm{score}\gets(p-\lambda c)/\theta+g$; filled positions $\gets-\infty$
+\State write $\hat{x}$ at the top-$k_s$ scores of $X$ (conditional and unconditional)
+\EndFor
+\State \Return codec\_decode(target region of $X$) (24~kHz waveform)
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Device-aware policy}
+
+The speech worker applies four rules from \texttt{devicePolicy.\allowbreak{}ts}, in order. (1) If every component uses an 8-bit integer type and the model is not WebGPU-only, run on WASM, even when WebGPU exists. (2) Otherwise, if WebGPU is present and either no component needs 16-bit floats or the adapter reports \texttt{shader-f16}, run on WebGPU. (3) If the model is WebGPU-only and neither case holds, refuse with an explicit error. (4) Otherwise use WASM. Rule 1 comes from a measurement in our decision log: INT8 speech models ran 3.4 to 7 times faster on WASM than on WebGPU on the RTX 3090. A code comment in the policy file quotes 1.4 to 5 times and appears out of date. The benchmark file in this paper holds only the WASM side of that comparison, so we cannot re-derive the ratio here (Section~\ref{sec:disc}). Algorithm~\ref{alg:policy} gives the rules as pseudocode. If WebGPU fails at load or run time, the worker retries on WASM. OmniVoice TTS needs WebGPU in practice (Section~\ref{sec:disc}), and the app falls back to the system voice without it.
+
+\begin{algorithm}[!t]
+\caption{Backend choice per speech model}
+\label{alg:policy}
+\footnotesize
+\begin{algorithmic}[1]
+\Require speech model $m$, data type $d$, \texttt{hasWebGPU}, \texttt{hasF16}
+\If{$d$ is 8-bit integer \textbf{and not} $m$.webgpuOnly} \Return WASM \EndIf
+\If{\texttt{hasWebGPU} \textbf{and} ($d$ needs no f16 \textbf{or} \texttt{hasF16})} \Return WebGPU \EndIf
+\If{$m$.webgpuOnly} \Return error \EndIf
+\State \Return WASM
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Offline caching}
+
+A service worker (Workbox, auto-update) precaches the shell and applies a cache-first strategy to the runtime WASM files, which are served locally because Transformers.js defaults to a CDN. Model files live in Cache Storage and the app requests persistent storage. Downloads retry up to 24 times and resume with HTTP Range requests, because multi-gigabyte fetches from the model host were sometimes aborted by network changes. An onboarding planner computes the files and total size for the chosen languages and features, flags low-end devices (no WebGPU, or 4 GB of memory or less) and checks the storage quota. An idle releaser disposes sessions after 5 minutes without activity. Eviction is explicit (prune, per-model delete). Automatic LRU eviction is not implemented.
+
+\subsection{Reproducibility}
+
+The code is public (\texttt{github.\allowbreak{}com/\allowbreak{}boinoboi/\allowbreak{}OmniVoiceWeb}, branch \texttt{final}). The re-export is \texttt{tools/\allowbreak{}export\_\allowbreak{}llm.\allowbreak{}py}, the INT4 build is \texttt{tools/\allowbreak{}quantize\_\allowbreak{}llm\_\allowbreak{}legacy.\allowbreak{}py}, and the benchmark rows are in \texttt{eval/\allowbreak{}bench/\allowbreak{}desktop-rtx3090.\allowbreak{}csv} with the evaluation summary in \texttt{eval/\allowbreak{}results.\allowbreak{}json}. Parity runs through \texttt{npm run parity} and \texttt{npm run parity:gen}, and the end-to-end TTS check through \texttt{scripts/\allowbreak{}e2e-tts.\allowbreak{}mjs}. The hosted model files are on Hugging Face under \texttt{PranavBoi/\allowbreak{}omnivoice-web}. Model weights are fetched at run time and never bundled.
+
+\subsection{Verification layers}
+
+Testing is layered. Table~\ref{tab:verif} lists the layers, from unit tests to browser end-to-end runs. The layout and offline scripts emulate seven device profiles (Table~\ref{tab:prof}). The emulation sets viewport, CPU throttle, reported memory and WebGPU availability, so it checks layout and offline behaviour only. It does not measure inference speed or memory on a phone.
+
+\begin{table}[!t]
+\caption{Verification layers.}
+\label{tab:verif}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{1.2cm}P{2.9cm}P{3.7cm}@{}}
+\toprule
+\textbf{Layer} & \textbf{Tool} & \textbf{Checks} \\
+\midrule
+Unit & Vitest & engine and UI logic \\
+Parity & \texttt{npm run parity}, \texttt{parity:gen} & ORT Web against the Python reference on golden vectors \\
+Offline & \texttt{npm run offline} & offline reload renders the app shell \\
+Layout & \texttt{npm run mobile} & emulated profiles, all routes, overflow, tap targets \\
+TTS & \texttt{scripts/\allowbreak{}e2e-tts.\allowbreak{}mjs} & full OmniVoice run in Chrome \\
+Speech & \texttt{scripts/\allowbreak{}e2e-speech.\allowbreak{}mjs} & Opus-MT, NLLB-200, Whisper in Node \\
+Cloning & \texttt{scripts/\allowbreak{}e2e-clone.\allowbreak{}mjs} & in-browser cloning flow \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Emulated device profiles used for layout and offline checks.}
+\label{tab:prof}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{2.2cm}P{1.9cm}P{0.7cm}P{1.9cm}P{1.2cm}@{}}
+\toprule
+\textbf{Profile} & \textbf{Viewport} & \textbf{CPU} & \textbf{Memory, cores} & \textbf{WebGPU} \\
+\midrule
+lowend-android & 360 x 640 & 6x & 2 GB, 4 & removed \\
+budget-android & 393 x 873 & 4x & 4 GB, 8 & removed \\
+iphone-se & 375 x 667 & 2x & unset & unchanged \\
+pixel-8 & 412 x 915 & 1x & unchanged & unchanged \\
+ipad & 820 x 1180 & 1x & unchanged & unchanged \\
+laptop & 1366 x 768 & 1x & unchanged & unchanged \\
+desktop & 1920 x 1080 & none & unchanged & unchanged \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metrics}
+
+Load time is model initialization. Time to first audio (TTFA) is the time until the clip is available. Streaming was off in this run, so TTFA equals the total generation time $T_{\mathrm{gen}}$. With $A$ the audio duration,
+
+\begin{equation}
+\mathrm{RTF} = T_{\mathrm{gen}} / A
+\end{equation}
+
+so RTF below 1 means faster than real time. Word error rate over a reference of $N$ words, with $S$ substitutions, $D$ deletions and $I$ insertions, is
+
+\begin{equation}
+\mathrm{WER} = \frac{S+D+I}{N}
+\end{equation}
+
+and can exceed 1. For TTS, WER is computed on a faster-whisper transcript of the generated audio. For in-browser recognition it is computed against the reference text. Heap is \texttt{performance.\allowbreak{}memory.\allowbreak{}usedJSHeapSize}, which covers only the main-thread JavaScript heap and excludes workers, WASM and GPU memory, so it does not measure model memory. Each benchmark cell is one run with cache state uncontrolled, and there are no confidence intervals.
+
+\section{Results}
+
+\subsection{Precision ladder}
+
+Table~\ref{tab:ladder} gives size and round-trip quality on the pangram. Every FP32, FP16 and INT4 variant, in Python and in the browser, reproduces the sentence with WER 0.00. At the task level the TypeScript port and the INT4 quantization are lossless for this input. Speech-band energy varies between variants without affecting intelligibility, so it is a diagnostic only. Fig.~\ref{fig:size} shows the size reduction. The last two rows are failure cases: a very short input (``Hello world.'', 35 frames) decodes to non-speech without a reference voice, and cloning from a synthetic reference leaks reference words.
+
+\begin{table}[!t]
+\caption{Size and quality on the pangram. Clip is the length of the generated audio. Source: \texttt{eval/\allowbreak{}results.\allowbreak{}json}.}
+\label{tab:ladder}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{3.3cm}P{1.25cm}P{1.2cm}P{0.9cm}P{0.7cm}@{}}
+\toprule
+\textbf{Variant} & \textbf{Backbone} & \textbf{Runtime} & \textbf{Clip (s)} & \textbf{WER} \\
+\midrule
+PyTorch reference & n/a & CUDA & 2.64 & 0.00 \\
+Python FP32 & 1.77 GB & CUDA & 2.64 & 0.00 \\
+Python FP16 & 885 MB & CUDA & 2.64 & 0.00 \\
+Python INT4 & 280 MB & tool & 2.64 & 0.00 \\
+Browser FP32 & 1.77 GB & WebGPU & 2.56 & 0.00 \\
+Browser INT4 & 280 MB & WebGPU & 2.56 & 0.00 \\
+Browser INT4, ``Hello world.'' & 280 MB & WebGPU & 1.44 & 2.00 \\
+Python INT4, synthetic clone & 280 MB & tool & 2.40 & 0.57 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}\begin{axis}[xbar,width=\columnwidth,height=3.4cm,xmin=0,xmax=2300,xlabel={Backbone size (MB)},symbolic y coords={FP32,FP16,INT4},ytick=data,y dir=reverse,bar width=11pt,enlarge y limits=0.3,nodes near coords,every node near coord/.append style={font=\tiny},tick label style={font=\footnotesize},label style={font=\footnotesize},xmajorgrids,grid style={gray!25}]
+\addplot[fill=blue!55!black] coordinates {(1770,FP32) (885,FP16) (280,INT4)};
+\end{axis}\end{tikzpicture}
+\caption{Backbone size by precision. INT4 is 6.3 times smaller than FP32.}
+\label{fig:size}
+\end{figure}
+
+\subsection{Numerical parity}
+
+Table~\ref{tab:parity} compares ONNX Runtime Web (WASM) with the Python CPU provider on the INT4 export. The LLM output has a large maximum absolute difference (1.04) but a relative difference of 6.4e-3 and cosine 0.99999. The codec stages agree closely: quantizer codes match exactly, and the acoustic encoder, semantic encoder and decoder differ by 4.0e-4, 1.4e-3 and 9.0e-4 relative.
+
+\begin{table}[!t]
+\caption{Operator parity, ORT Web (WASM) vs Python CPU, INT4 export.}
+\label{tab:parity}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{3.6cm}rrr@{}}
+\toprule
+\textbf{Sub-model} & \textbf{Max abs} & \textbf{Rel.} & \textbf{Cosine} \\
+\midrule
+audio embeddings encoder & 0.0 & 0.0 & 1.00000 \\
+audio heads decoder & 7.25e-3 & 5.8e-3 & 0.99998 \\
+LLM decoder (28 INT4 layers) & 1.04 & 6.4e-3 & 0.99999 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A caution comes from the diffusion loop. For the greedy loop without guidance, logits matched at step 0 (cosine 0.999996), yet 83.59\% of arg-max tokens agreed at that step and 40.5\% after 32 steps. High logit similarity does not predict sequence agreement, so we use round-trip WER as the arbiter.
+
+\subsection{TTS speed}
+
+Table~\ref{tab:tts} and Fig.~\ref{fig:rtf} give INT4 on WebGPU. RTF was 1.16, 0.91 and 1.01 for the three sentences, so generation took about as long as the audio. The load time of 1307.5 ms was recorded for the first row only. The phone row is a placeholder.
+
+\begin{table}[!t]
+\caption{TTS on desktop, INT4 on WebGPU. Source: \texttt{eval/\allowbreak{}bench/\allowbreak{}desktop-rtx3090.\allowbreak{}csv}.}
+\label{tab:tts}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{2.2cm}rrrrr@{}}
+\toprule
+\textbf{Sentence} & \textbf{Load (ms)} & \textbf{TTFA (ms)} & \textbf{Clip (s)} & \textbf{RTF} & \textbf{Heap (MB)} \\
+\midrule
+English & 1307.5 & 2960.8 & 2.56 & 1.157 & 8 \\
+Hindi-English & n/a & 3096.4 & 3.40 & 0.911 & 8 \\
+Marathi-English & n/a & 2996.3 & 2.96 & 1.012 & 9 \\
+Phone, WebGPU & \multicolumn{5}{l}{[PHONE RESULTS PENDING]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}\begin{axis}[ybar,width=\columnwidth,height=4.3cm,tick label style={font=\footnotesize},label style={font=\footnotesize},legend style={font=\scriptsize},ymajorgrids,grid style={gray!25},symbolic x coords={en,hien,mren},xtick=data,xticklabels={English,Hindi-English,Marathi-English},enlarge x limits=0.22,ymin=0,ymax=1.5,bar width=16pt,ylabel={RTF (T\textsubscript{gen}/audio)},nodes near coords,every node near coord/.append style={font=\tiny}]
+\addplot[fill=blue!55!black] coordinates {(en,1.157) (hien,0.911) (mren,1.012)};
+\draw[red!70!black,dashed] (rel axis cs:0,{1/1.5}) -- (rel axis cs:1,{1/1.5}) node[above left,font=\tiny,red!70!black]{real time};
+\end{axis}\end{tikzpicture}
+\caption{TTS real-time factor, INT4 on WebGPU, RTX 3090. The dashed line marks RTF = 1. Single run per sentence.}
+\label{fig:rtf}
+\end{figure}
+
+\subsection{Recognition}
+
+Table~\ref{tab:asr} gives Whisper on WASM with q8 weights, on three clips whose durations match the TTS clips. Base ran faster than real time (RTF 0.58 to 0.70) and Small ran at about twice real time (RTF 2.14 to 2.40). Small was more accurate on the code-switched clips (WER 0.33 and 0.75 against 1.11 and 0.88) and exact on English (Fig.~\ref{fig:asr}). The Large v3 Turbo tier returned an error on this machine (``needs a GPU with 16-bit float support''), which matches the policy: the adapter lacked \texttt{shader-f16}. The Base transcript of the Hindi-English clip was in Urdu script, which explains a WER above 1.
+
+\begin{table}[!t]
+\caption{Whisper on WASM (q8), desktop. Source: \texttt{eval/\allowbreak{}bench/\allowbreak{}desktop-rtx3090.\allowbreak{}csv}.}
+\label{tab:asr}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{2.0cm}P{2.2cm}rrr@{}}
+\toprule
+\textbf{Model} & \textbf{Sentence} & \textbf{Time (ms)} & \textbf{RTF} & \textbf{WER} \\
+\midrule
+Base & English & 1792.0 & 0.700 & 0.00 \\
+Base & Hindi-English & 1982.4 & 0.583 & 1.11 \\
+Base & Marathi-English & 1792.8 & 0.606 & 0.88 \\
+Small & English & 5483.5 & 2.142 & 0.00 \\
+Small & Hindi-English & 7372.1 & 2.168 & 0.33 \\
+Small & Marathi-English & 7094.9 & 2.397 & 0.75 \\
+Large v3 Turbo & n/a & error & n/a & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}\begin{axis}[ybar,width=\columnwidth,height=4.3cm,tick label style={font=\footnotesize},label style={font=\footnotesize},legend style={font=\scriptsize},ymajorgrids,grid style={gray!25},symbolic x coords={en,hien,mren},xtick=data,xticklabels={English,Hindi-English,Marathi-English},enlarge x limits=0.22,ymin=0,ymax=4.6,bar width=11pt,ylabel={RTF},legend pos=north west,legend columns=2,point meta=explicit symbolic,nodes near coords={\pgfplotspointmeta},every node near coord/.append style={font=\tiny,rotate=90,anchor=west}]
+\addplot[fill=gray!55] coordinates {(en,0.700) [0.70, WER 0.00] (hien,0.583) [0.58, WER 1.11] (mren,0.606) [0.61, WER 0.88]};
+\addplot[fill=blue!55!black] coordinates {(en,2.142) [2.14, WER 0.00] (hien,2.168) [2.17, WER 0.33] (mren,2.397) [2.40, WER 0.75]};
+\legend{Whisper Base,Whisper Small}
+\draw[red!70!black,dashed] (rel axis cs:0,{1/4.6}) -- (rel axis cs:1,{1/4.6});
+\end{axis}\end{tikzpicture}
+\caption{Whisper on WASM: RTF (left axis, bars) and WER (labels) per sentence. Single run each.}
+\label{fig:asr}
+\end{figure}
+
+\subsection{Translation}
+
+Table~\ref{tab:mt} gives English-to-Hindi translation on WASM. Opus-MT took 154 to 349 ms per sentence after a 421.5 ms load. NLLB-200 took 1270 to 2511 ms after a 2712 ms load (Fig.~\ref{fig:mt}). We did not score translation with a reference metric. One output shows a failure of the small model: for the pangram, Opus-MT rendered the word ``quick'' as the opening words of a well-known patriotic song, a hallucinated insertion. NLLB-200 gave a fluent sentence with one mistranslated word.
+
+\begin{table}[!t]
+\caption{English to Hindi translation on WASM (q8), desktop. Times exclude load.}
+\label{tab:mt}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Engine} & \textbf{Load (ms)} & \textbf{S1 (ms)} & \textbf{S2 (ms)} & \textbf{S3 (ms)} \\
+\midrule
+Opus-MT (lite) & 421.5 & 348.5 & 154.4 & 167.3 \\
+NLLB-200 (global) & 2712.0 & 2510.7 & 1270.3 & 1537.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}\begin{axis}[ybar,width=\columnwidth,height=4.3cm,tick label style={font=\footnotesize},label style={font=\footnotesize},legend style={font=\scriptsize},ymajorgrids,grid style={gray!25},symbolic x coords={en,hien,mren},xtick=data,xticklabels={Sentence 1,Sentence 2,Sentence 3},enlarge x limits=0.22,ymin=0,ymax=3200,bar width=11pt,ylabel={Latency (ms)},legend pos=north east,legend columns=2,nodes near coords,every node near coord/.append style={font=\tiny},every node near coord/.append style={font=\tiny,/pgf/number format/.cd,fixed,precision=0}]
+\addplot[fill=gray!55] coordinates {(en,348.500) (hien,154.400) (mren,167.300)};
+\addplot[fill=blue!55!black] coordinates {(en,2510.700) (hien,1270.300) (mren,1537.400)};
+\legend{Opus-MT,NLLB-200}
+\end{axis}\end{tikzpicture}
+\caption{Translation latency per sentence (ms), Opus-MT and NLLB-200 on WASM.}
+\label{fig:mt}
+\end{figure}
+
+\subsection{Other checks}
+
+In-browser voice cloning from a precomputed voice and from an uploaded 8.4 s clip both gave an exact transcription (WER 0.00). Encoding the uploaded clip took about 1.3 s on the RTX 3090. The project's unit tests, offline check, mobile-layout emulation and end-to-end scripts passed in the project log. These show that the code runs. They are not speed or quality evidence on phones.
+
+\section{Discussion}\label{sec:disc}
+
+\textbf{What the results mean.} The causal-mask finding is the most useful result for others, because it explains how a faithful-looking export can silently produce text-independent audio. The check is cheap: transcribe the output and compare it with the input. The INT4 result shows that a 280 MB backbone reproduces a reference sentence in the browser. The policy results show that the fastest backend depends on data type, not only on the presence of a GPU.
+
+\textbf{Comparison with existing work.} The browser app in our notes ships a main model near 2.3 GB, while our backbone is 280 MB. The two sizes cover different file sets and are not a like-for-like comparison. We do not claim better speech quality than that app, because we did not compare them. What we add is the mask check, the offline recognition and translation, and the measured backend policy.
+
+\textbf{RTF near or above 1.} On this single run, TTS on a high-end GPU generated audio at roughly real-time speed. The loop runs the backbone twice per step for guidance, and streaming was off, so the user waits for the whole clip. Sentence streaming and progressive loading should lower perceived latency, but we did not measure that. Lower-end devices are likely slower, and we state no numbers for them.
+
+\textbf{Duration versus latency.} An earlier report called 2.56 s ``generation time''. That value is the length of the generated clip. Generation took 2960.8 ms (Table~\ref{tab:tts}).
+
+\textbf{Edge cases.} Short input without a reference voice fails. Cloning from a synthetic reference leaks words (WER 0.57), and a long cloned paragraph reached WER 0.53 in the project log with rare proper nouns garbled. Opus-MT can insert text that was not in the source, and in a mode that speaks its output such an insertion is spoken aloud. We built no detector for it.
+
+\textbf{Limitations.}
+
+\begin{enumerate}
+\item No phone results. Layout was emulated (viewport, CPU throttle, WebGPU removed), but emulation does not measure inference speed or memory. The phone row in Table~\ref{tab:tts} is a placeholder, and the main use case, a low-end phone offline, is untested for speed.
+\item Narrow quality evidence. The INT4 and FP16 claim rests on one pangram scored with a base-size recognizer. We ran no UTMOS score, listening test or large code-switched set, and we did not study INT8 TTS quality.
+\item Policy evidence. The 3.4 to 7 times speed-up for INT8 on WASM comes from the decision log, covers one GPU and one browser, and is not reproducible from the benchmark file here. Treat it as an observation on one machine.
+\item Platform limits. OmniVoice TTS needs WebGPU: on devices without it the CPU loop made no progress in over five minutes, and the app stops it after 120 s. FP16 and Whisper Large v3 Turbo need \texttt{shader-f16}, which the test adapter lacked.
+\item Licensing and ethics. OmniVoice and NLLB-200 weights are non-commercial, so the site never bundles them. Voice cloning needs a consent checkbox. The interface translations were not reviewed by native speakers.
+\end{enumerate}
+
+\textbf{Threats to validity.} The round-trip WER uses a neural recognizer as the judge, so audio that the recognizer accepts may still sound unnatural, and a recognizer error can be counted against the synthesizer. Every benchmark cell is one run on one machine, with uncontrolled cache state, so differences of a few percent (for example RTF 1.01 against 0.91) are within what we would expect from run-to-run noise, and we draw no ranking from them. The code-switched test sentences are three short items, which is enough to show the pipeline runs but not to estimate error rates. The Whisper WER values on the code-switched clips also mix recognition error with script mismatch, so they indicate direction only.
+
+\textbf{Latency of the full chain.} The three stages of Converse were timed separately and on different sentences. For utterances of 2.6 to 3.4 s, Whisper Base took about 1.8 s, Opus-MT about 0.35 s and INT4 TTS about 3.0 s, which sums to roughly 5 s. This is an estimate from independent runs and not an end-to-end measurement. It suggests that TTS dominates the chain on this machine.
+
+\section{Conclusion and Future Scope}
+
+We ran a code-switching, masked-diffusion TTS model fully in a browser. The public ONNX export of its backbone is causal and ignores the text. A bidirectional re-export fixed this and matched the PyTorch reference on a transcription check. A 280 MB INT4 backbone gave the same transcription on WebGPU. Around it we built an offline-first app that adds Whisper recognition and Opus-MT or NLLB-200 translation, and a policy that places each model on WebGPU or WebAssembly. On one RTX 3090 desktop run, TTS reached an RTF of 0.91 to 1.16.
+
+Future work follows from the limits. First, measure TTFA, RTF and memory on real phones and laptops, with repeated runs. Second, run a controlled A/B of INT8 on WASM and WebGPU, and study INT8 and mixed-precision TTS quality with UTMOS and a larger Hinglish and Marathi-English set. Third, build a WASM-safe backbone so TTS works without WebGPU. Fourth, add progressive shard loading, measured streaming latency, automatic cache eviction and a check for hallucinated translations.
+
+\section*{Acknowledgment}
+The authors thank their guide, Mrs. V. R. Sonar, Department of Computer Engineering, AISSMS's Polytechnic, Pune, for guidance during the project.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
