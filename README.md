@@ -8,6 +8,10 @@ inference runtime on top of `onnxruntime-web`. The shipped `llm_decoder` is **re
 bidirectional attention** — the public ONNX export is causal, which makes the model ignore the text
 prompt (see [Results](#results)).
 
+## Research paper
+
+[On-Device Multilingual Code-Switched Text-to-Speech Using Quantized OmniVoice (PDF)](docs/paper/OmniVoice_Research_Paper.pdf) · LaTeX source: [`docs/paper/paper.tex`](docs/paper/paper.tex)
+
 ## Features
 
 - **Code-switching**: mix two (or more) languages inside one sentence and keep a single,
