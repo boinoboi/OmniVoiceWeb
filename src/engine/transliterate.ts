@@ -145,7 +145,9 @@ function isEnglishSentence(sentence: string, maps: ScriptMaps): boolean {
   const words = sentence.toLowerCase().match(/[a-z]+/g) ?? []
   const english = (w: string) => ENGLISH_PRIORITY.has(w) || ENGLISH_WORDS[w] === true
   if (hasIndicScript(sentence) || words.some((w) => !english(w) && maps.dictionary[w] !== undefined)) return false
-  return words.length > 0 && words.filter(english).length >= words.length * 0.7
+  const plain = sentence.match(/\b[a-z]+/g) ?? [] // capitalised words may be names, so they do not vote
+  const voters = plain.length > 0 ? plain : words
+  return voters.length > 0 && voters.filter(english).length >= voters.length * 0.65
 }
 
 export function transliterate(
