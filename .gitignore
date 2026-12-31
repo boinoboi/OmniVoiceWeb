@@ -56,3 +56,5 @@ eval/listening/responses.txt
 eval/speech-study/.venv/
 
 eval/guide/wav
+
+__pycache__/
