@@ -1,0 +1,60 @@
+# Draft audit: docs/paper/paper.md
+
+Line numbers refer to `docs/paper/paper.md`. Rules cite `writing_guide.md` numbers (W#). Items are ranked by impact on acceptance and on the reviewer's trust in the claims.
+
+## Ranked weaknesses
+
+1. **Quality claims rest on one sentence (L10, L262-264, L337, L357-359, L366).** The "WER 0.00" result for INT4 and FP16 is one pangram scored by a base-size recognizer. The draft admits this, but the abstract and conclusion still present it as the result. Fix: build a code-switched test set of at least 50 sentences per condition (Hindi-English, Marathi-English, English). Score FP32, FP16 and INT4 pairwise on the same sentences. Report WER or CER with a confidence interval (W12).
+2. **No listening test (L357, whole paper).** Speech venues expect a listener evaluation, and the draft's only reason is that it was not done (W13). Native Hindi and Marathi speakers are reachable for a team based in Pune, so "no listeners" is not a valid justification. Fix: run a MOS or CMOS test with about 15 to 20 native listeners per language on 3 systems (INT4 TTS, FP32 reference, the app's system-voice fallback from L182). Report listener count, ratings per sample, scale, question, and a Wilcoxon or Mann-Whitney test.
+3. **No baselines anywhere (L114, L322, L336, L343).** TTS has no comparator except the PyTorch reference. Translation has no quality score at all. Fix: add the system-voice fallback as a TTS baseline. Add a second open multilingual TTS if time allows. Score translation with chrF or COMET on a published reference set, for example FLORES-200 (which NLLB uses). Add IndicTrans2 as an Indian-language MT baseline (not checked in this audit; verify before citing).
+4. **Unexplained token agreement of 40.5% (L282).** The greedy, unguided loop agreed on only 40.5% of arg-max tokens after 32 steps, yet the parity section (L270-282) reads as if parity is settled. The paper uses round-trip WER to settle this, but never explains the gap. Fix: add a paragraph and a table of token agreement for the guided loop, the metric used for the claims. State what the gap means for users.
+5. **Four contributions, one title (L1, L10, L32, L66, L341).** Mensh and Kording say one central contribution, stated in the title (W1). The draft's contributions are the mask fix, INT4 size, offline app and backend policy. "Multilingual" in the title overstates three short Indic-English test items. Fix: pick the mask-fix plus INT4-parity result as the spine. Retitle along the lines of "Restoring text conditioning in an INT4 masked-diffusion TTS for offline browser use". Move the app and backend policy to a short "system" section.
+6. **Licence contradiction (L202, L357).** L357 says "the site never bundles" the non-commercial OmniVoice and NLLB weights. L202 says a quantized derivative is hosted on Hugging Face under the project account. Derived weights can carry the same licence. Fix: state the licence of the INT4 derivative and whether redistribution is allowed, or remove the hosted copy. ACL items B2 and B3 require this (W16).
+7. **Backend policy claim cannot be checked (L41, L182, L355).** Rule 1 (INT8 runs 3.4 to 7 times faster on WASM) comes from a decision-log note. The code comment quotes a different range, and the draft says the comment "appears out of date". Objective 4 and the contribution list still call this a measured policy. Fix: write a 20-line benchmark that times INT8 on WASM and WebGPU on the same machine, with repeated runs, and report both numbers. If you cannot, present the rule as an observation and drop "measured" from the contributions.
+8. **Statistics and metrics (L244, L287-298, L301-317).** Every benchmark cell is a single run with no intervals (L244). The Phone row is a placeholder inside a table (L296). Load time is recorded for one row only (L293). The heap column measures only the main-thread JS heap, which the draft admits is not model memory (L244), yet Table X reports it (L293-295). Fix: five runs per cell, mean and spread, drop the heap column, remove the phone row until data exists, and fill or footnote the load time.
+9. **Translation has no reference metric (L322).** The draft says "we did not score translation with a reference metric". One anecdote of hallucination (L322) and one Converse estimate (L361) stand in for quality. Fix: score on at least 100 sentences with chrF or COMET, and report hallucination rate as output length ratio outliers. Replace the anecdote with the rate.
+10. **Whisper scoring is weak and mixed (L101, L244, L303, L313).** faster-whisper base judges all TTS WER (L101), so TTS WER reflects the judge's weakness as much as the synthesizer. The Hindi-English WER of 1.11 comes from Urdu-script output (L303), which is script mismatch, not recognition error. The draft's threats paragraph says so (L359). Fix: use a stronger judge (Whisper Small or Large on a GPU) and report character error rate or script-normalized WER. Report the judge in Table II.
+11. **Voice cloning has no similarity metric or risk discussion (L336, L349-350, L357).** Cloning is scored by WER on one clip, which says nothing about whether the voice sounds like the speaker. Consent is a checkbox only. Fix: add a speaker-embedding similarity score on a few speakers. Add a risks paragraph covering impersonation and consent, and say which mitigations are not built (ACL A2, W16).
+12. **Related work is thin and cites private notes (L44-66).** The table cites "project notes (`docs/PRIOR_ART.md`)", which reviewers cannot check. The "~2.3 GB" size has no citation. The draft cites no code-switched TTS or TTS-evaluation papers, so the research gap (L32) is unsupported. Fix: run a dated search (arXiv, ACL Anthology, ICASSP and Interspeech 2023 to 2026). Cite each port by URL with an access date. Replace "not reported" cells with citations.
+13. **Motivation is uncited (L20, L10, L27).** "Many users in India switch languages", "low-end phones", "cost money per request" have no source. Fix: cite a source for code-switching prevalence and a source for smartphone or connectivity data, or soften the claims to what the project has measured.
+14. **No contributions list (L30-41).** Widom asks for a bulleted "Summary of Contributions" that points to sections (W4). The objectives list is close, but it does not say where each is shown. Fix: replace the last paragraph of the introduction with 3 to 4 bullets that cite section numbers.
+15. **Figures are placeholders (L76, L80, L267, L298, L317, L331).** Only captions exist in the markdown. Fig. 3 is a three-bar chart of three numbers that Table VIII already gives. Fix: four figures at most: architecture (Fig. 1), Converse pipeline (Fig. 2), one results plot with confidence intervals, and one listening-test plot. Move size numbers into a table. Put figures at page tops (W5).
+16. **Notation clash (L136-173).** The symbol `c` means the conditional log-softmax (L136, L170) and the codebook index (L146, L173). `T` (frames) and `M` (positions) are close in meaning and should be defined in one line. "Speech-band energy" (L252) is undefined and unplotted. Fix: rename the codebook index to `k` and define the energy metric or delete it.
+17. **Engineering detail takes space (L134-148, L195-219, Tables VI-VII).** Algorithm 2 repeats the policy text (L182). Caching (L195-197) and the verification-layer and emulated-device tables (Tables VI, VII) are engineering notes. Fix: move them to the repo docs and keep one algorithm. Free the space for the listening test.
+18. **Project-history and unsupported claims (L336, L347, L349).** "An earlier report called 2.56 s generation time" (L347) is internal history. "Unit tests passed in the project log" (L336) is not evidence. A cloned paragraph at WER 0.53 "in the project log" (L349) is not in any table. Fix: delete the history. Either add the cloned paragraph test as a row or delete the sentence.
+19. **Overclaim in key findings (L10, L341, L366).** "Ignores the input text" is stronger than the evidence (one output that repeats "please"). "Text-independent audio" (L341) is also strong. Fix: write "substantially degrades text conditioning" and cite the sentence-level test from item 1 once it exists.
+20. **Converse latency is an estimate (L361).** Stages were timed separately on different sentences. Fix: time the full chain on the same three sentences, five runs each, or drop the 5 s figure from the paper.
+21. **Abstract is too long and carries too many numbers (L10, about 230 words).** The abstract lists five results, two benchmarks and one caveat, so no single finding stands out. Peyton Jones's slides, as seen in a search excerpt, suggest a four-sentence abstract written last (see W11). Fix: rewrite to about 150 words: problem, approach, main result, limits.
+22. **No reproducibility versions and no AI-use statement (L200-203, Table II).** The paper lists hardware but not the OmniVoice checkpoint hash, the ONNX Runtime commit, the seeds, or the exact command. There is no AI-use statement, which IEEE requires for AI-generated content (W17). Fix: add the versions to Table II and a reproduce-this-table command per table. Add an AI-use line in the acknowledgments that names any tool used and the sections it touched. Disclosure is the honest route. Edits made to hide AI text would not satisfy the rule.
+23. **No ethics or broader-impact section (absent).** The draft has a limitations list (L351-357) but no discussion of misuse, language bias, or who gains from offline tools. ACL item A2 and NeurIPS item 10 ask for this (W16). Fix: add a short paragraph in Discussion.
+24. **Naming inconsistencies (Tables III, VIII, XII).** Internal IDs (`asr-tiny`, `mt-lite`, `mt-global`) and labels ("tool", "Opus-MT (lite)") differ across tables. Fix: use one name per model and define it once in Table III.
+
+## Section by section, short form
+
+- **Abstract (L8-12):** too long, five numbers, no single claim. See item 21.
+- **Introduction (L15-41):** motivation uncited (13), no contributions list (14), title overclaims (5).
+- **Related work (L44-66):** private-note citations and unsourced table cells (12).
+- **Method (L69-214):** notation clash (16), engineering detail (17), unmeasured policy claim (7), licence issue (6).
+- **Results (L247-337):** single-sentence quality (1), no listening test (2), no baselines (3), statistics (8), translation (9), ASR judge (10), cloning (11).
+- **Discussion (L339-362):** overclaims (19), latency estimate (20), history (18), missing ethics (23).
+- **Conclusion (L364-368):** repeats overclaims. Rewrite after results change.
+- **References (L375-400):** [1] points to a model card, not a paper. Add the OmniVoice paper if one exists. Add UTMOS, speaker-embedding, FLORES-200 and IndicTrans2 references once used.
+
+## Proposed outline for 11 A4 IEEE two-column pages
+
+The college limit is 12 pages, including the cover. So the body, references and figures must fit on 11 A4 pages. Budget below is in column-pages, with 0.6 page of slack.
+
+| Section | Budget (pages) | Content |
+|---|---|---|
+| Title, authors, abstract, index terms | 0.6 | One contribution, about 150-word abstract |
+| I. Introduction | 0.9 | Problem, why hard, why unsolved, contributions bullets |
+| II. Related work and Table I | 0.8 | Cited ports, code-switched TTS, MOS evaluation |
+| III. Method | 2.4 | Architecture (Fig. 1), bidirectional re-export, INT4, sampler (Alg. 1), backend rule (short) |
+| IV. Experimental setup | 0.6 | Hardware and versions, datasets, metrics with CI, listening-test protocol, baselines |
+| V. Results | 3.0 | Mask fix (table), INT4 parity and quality (table plus CI plot), listening test (plot), speed (table), ASR and MT (table) |
+| VI. Discussion, limitations, ethics, AI use | 0.9 | Threats, cloning risks, licence, language bias |
+| VII. Conclusion | 0.2 | Three sentences plus future work |
+| References | 1.0 | About 20-25 entries |
+| Total | 10.4 | Leaves 0.6 page for figures and spacing |
+
+Check the real page count in the LaTeX build (A4 IEEE template, two columns). Do not add pages after it reaches 11.

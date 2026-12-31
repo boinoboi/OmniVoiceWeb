@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice listening test</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:34rem;padding:1.25rem 1rem 4rem;font:1rem/1.5 system-ui,sans-serif;color:#111;background:#fff}
+h1{font-size:1.75rem;line-height:1.15;margin:.5rem 0 1rem}
+fieldset{border:0;border-top:1px solid #111;padding:.75rem 0;margin:0 0 .75rem}
+legend{font-weight:600;padding:0 .5rem 0 0}
+label.row{display:flex;align-items:center;gap:.75rem;min-height:44px}
+input[type=radio],input[type=checkbox]{width:1.25rem;height:1.25rem;accent-color:#e3000f}
+button{font:inherit;font-weight:600;min-height:48px;padding:0 1.25rem;border:1px solid #111;background:#fff;color:#111;width:100%;margin-top:.75rem}
+button.p{background:#111;color:#fff}
+button:disabled{opacity:.4}
+audio{width:100%;margin:.5rem 0 1rem}
+.t{font-size:1.25rem;border-left:3px solid #e3000f;padding-left:.75rem;margin:1rem 0}
+.m{color:#555;font-size:.875rem}
+textarea{width:100%;height:9rem;font:.75rem/1.4 ui-monospace,monospace}
+progress{width:100%;height:6px;accent-color:#e3000f}
+</style>
+<main id="app"></main>
+<script>
+const CLIPS=/*CLIPS*/[]
+const app=document.getElementById('app')
+const el=(h)=>{app.innerHTML=h;scrollTo(0,0);const f=app.querySelector('h1,h2');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}
+const shuffle=(a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const NAT=['Bad: clearly robotic','Poor','Fair','Good','Excellent: like a real person']
+const INT=['Could not follow it','Understood a few words','Understood about half','Understood most of it','Understood every word']
+const radios=(n,o)=>o.map((t,i)=>`<label class="row"><input type="radio" name="${n}" value="${i+1}" required>${i+1}. ${t}</label>`).join('')
+let who={},list=[],res=[]
+function intro(){
+  el(`<h1>Voice listening test</h1>
+  <p>You will hear short clips and rate each one. It takes about 5 minutes. Please use earphones in a quiet place.</p>
+  <p>Some clips may be computer voices and some may be real people. There are no right answers.</p>
+  <p class="m">No name is collected. Nothing is sent anywhere: at the end you share your ratings yourself. You can stop at any time by closing the page.</p>
+  <form id="f"><fieldset><legend>Which languages do you speak well?</legend>
+  <label class="row"><input type="checkbox" name="hi">Hindi</label>
+  <label class="row"><input type="checkbox" name="mr">Marathi</label></fieldset>
+  <fieldset><legend>Are you listening on earphones?</legend>
+  <label class="row"><input type="radio" name="ear" value="earphones" required>Yes</label>
+  <label class="row"><input type="radio" name="ear" value="speaker">No, speaker</label></fieldset>
+  <label class="row"><input type="checkbox" required>I am taking part by choice, and my anonymous ratings may be used in a student research paper.</label>
+  <p id="e" role="alert"></p><button class="p">Start</button></form>`)
+  document.getElementById('f').onsubmit=(e)=>{e.preventDefault();const d=new FormData(e.target)
+    const langs=['hi','mr'].filter((l)=>d.get(l))
+    if(!langs.length){document.getElementById('e').textContent='Please pick at least one language.';return}
+    who={id:[...crypto.getRandomValues(new Uint8Array(4))].map((b)=>b.toString(16).padStart(2,'0')).join(''),langs:langs.join('+'),ear:d.get('ear')}
+    list=pick(langs);next()}
+}
+// Each listener hears every sentence once, with the system rotated at random.
+function pick(langs){
+  const bySid={}
+  for(const c of CLIPS) if(langs.includes(c.lang)) (bySid[c.sid]??=[]).push(c)
+  const out=[],groups={}
+  for(const [sid,cs] of Object.entries(bySid)) (groups[cs[0].group]??=[]).push(sid)
+  for(const sids of Object.values(groups)){const off=crypto.getRandomValues(new Uint32Array(1))[0]
+    shuffle(sids).forEach((sid,i)=>{const cs=[...bySid[sid]].sort((a,b)=>a.sys<b.sys?-1:1);out.push(cs[(off+i)%cs.length])})}
+  return shuffle(out)
+}
+function next(){
+  if(res.length===list.length) return done()
+  const c=list[res.length]
+  el(`<h2>Clip ${res.length+1} of ${list.length}</h2><progress max="${list.length}" value="${res.length}" aria-label="Progress"></progress>
+  <audio controls src="${c.src}"></audio>
+  <form id="f"><fieldset><legend>1. How much did you understand?</legend>${radios('i',INT)}</fieldset>
+  <div id="b" hidden><p class="t" lang="${c.lang}">${c.text}</p>
+  <fieldset><legend>2. How natural does it sound?</legend>${radios('n',NAT)}</fieldset></div>
+  <button class="p" id="go" disabled>Next</button></form>`)
+  const a=app.querySelector('audio'),f=document.getElementById('f');let plays=0
+  a.onplay=()=>plays++
+  f.onchange=()=>{const d=new FormData(f);if(d.get('i')){document.getElementById('b').hidden=false
+    f.querySelectorAll('[name=i]').forEach((x)=>{if(!x.checked)x.disabled=true})}
+    document.getElementById('go').disabled=!(d.get('i')&&d.get('n')&&plays)}
+  f.onsubmit=(e)=>{e.preventDefault();const d=new FormData(f);res.push([c.id,d.get('i'),d.get('n'),plays]);next()}
+}
+function done(){
+  const out=`OVLT1|${who.id}|${who.langs}|${who.ear}|`+res.map((r)=>r.join(',')).join(';')
+  el(`<h1>Thank you!</h1><p>Send the text below to the person who gave you this test.</p>
+  <textarea readonly aria-label="Your ratings">${out}</textarea><button class="p" id="s">Share</button><button id="c">Copy</button><p id="m" role="status"></p>`)
+  const copy=()=>navigator.clipboard?.writeText(out).then(()=>'Copied. Now paste it in WhatsApp.').catch(()=>null)
+  const msg=(t)=>document.getElementById('m').textContent=t
+  const fb=()=>{const t=app.querySelector('textarea');t.focus();t.select();msg(document.execCommand('copy')?'Copied. Now paste it in WhatsApp.':'Select the text above and copy it.')}
+  document.getElementById('c').onclick=async()=>{const r=await copy();r?msg(r):fb()}
+  document.getElementById('s').onclick=()=>navigator.share?navigator.share({text:out}).catch(()=>{}):document.getElementById('c').click()
+}
+intro()
+</script>

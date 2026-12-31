@@ -35,3 +35,13 @@
 - No code changes 12-05..12-14. Branch `final` exists only locally (not on origin). Live site still old `main` (cd5e314).
 - HANDOVER.md written for opencode. Remaining before 12-15: push/deploy (user approval), real phone run,
   fill report markers, .docx export, slides/demo script.
+
+## 2026-12-31 (paper v2 push)
+- Teacher flagged paper v1 ("89%"); AI checker says 100% AI, plagiarism sites found no copying. v2 = new data + new text. Team must rewrite in own words / disclose per guide.
+- Done, live: multi-threaded WASM through service worker (`public/coi.js`, `npm run isolation`), English-sentence transliteration fix, RTL input fix, 20 complete locales.
+- Data: `eval/study` (50 sentences x FP32/FP16/INT8/INT4, causal vs bidirectional, 8/16/24/32 steps, human ceiling), `eval/speech-study` (Whisper/Opus/NLLB on FLEURS), `eval/backend` (WASM threads vs WebGPU: first run was on a BUSY machine, re-run `node eval/backend/run.mjs` when idle before quoting).
+- Listening test: `eval/listening` (`build.py` -> listening-test.html after the study ends; `analyse.py` scores pasted codes).
+- Report builder: `docs/final-report/build/build.py`.
+- Remaining: Fast mode (16 steps), paper v2 (max 11 pages + cover, `docs/paper/notes/` has audit, guide, verified refs), INT8 + study results into report ch. 7/8, three study-guide PDFs, push.
+- Roles (initiation report): Atharva = model pipeline/ONNX/quantization (Student 1), Vinay = browser runtime (Student 2), Pranav = systems/evaluation/deployment (Student 3). Plain-English source: /home/boi/Applications/Omni/PPTs/Finalizer/{ProjectOverview,S1Info,S2Info,S3Info}.md
+- Open for team: course name/code, principal name, Runpod use, spend.

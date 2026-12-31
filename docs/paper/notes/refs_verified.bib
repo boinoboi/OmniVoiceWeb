@@ -1,0 +1,448 @@
+% Verified bibliography. Every entry's URL was opened on 2026-12-31 (arXiv abs pages, ACL Anthology, PMLR, NeurIPS proceedings, W3C, ONNX Runtime and MDN docs, Hugging Face cards).
+% Keys match docs/paper/refs.bib where the entry already existed. Notes in the note field say what was NOT confirmed.
+% 51 entries. Each has a verified URL. Table in related_work.md lists the same keys.
+
+% ---------- project / existing entries ----------
+
+@misc{omnivoice,
+  author={Zhu, Han and Ye, Lingxuan and Kang, Wei and Yao, Zengwei and Guo, Liyong and Kuang, Fangjun and Han, Zhifeng and Zhuang, Weiji and Lin, Long and Povey, Daniel},
+  title={{OmniVoice}: Towards Omnilingual Zero-Shot Text-to-Speech with Diffusion Language Models},
+  howpublished={arXiv:2604.00688},
+  year={2026},
+  url={https://arxiv.org/abs/2604.00688},
+  note={Submitted 1 Apr 2026. Body: 8-codebook acoustic tokens from the Higgs-audio tokenizer, Qwen3-0.6B backbone.}
+}
+
+@misc{omnivoice_hf,
+  author={{k2-fsa}},
+  title={{OmniVoice}: model card and code},
+  howpublished={Hugging Face model card},
+  url={https://huggingface.co/k2-fsa/OmniVoice},
+  note={Accessed 2026-12-31. Model card lists arXiv:2604.00688.}
+}
+
+@misc{qwen3,
+  author={Yang, An and others},
+  title={Qwen3 Technical Report},
+  howpublished={arXiv:2505.09388},
+  year={2025},
+  url={https://arxiv.org/abs/2505.09388},
+  note={60 authors; IEEE style uses first author et al. Submitted 14 May 2025.}
+}
+
+@inproceedings{whisper,
+  author={Radford, Alec and Kim, Jong Wook and Xu, Tao and Brockman, Greg and McLeavey, Christine and Sutskever, Ilya},
+  title={Robust Speech Recognition via Large-Scale Weak Supervision},
+  booktitle={Proc. 40th Int. Conf. Mach. Learn. (ICML)},
+  series={Proc. Mach. Learn. Res.},
+  volume={202},
+  pages={28492--28518},
+  year={2023},
+  url={https://proceedings.mlr.press/v202/radford23a.html}
+}
+
+@inproceedings{opusmt,
+  author={Tiedemann, J{\"o}rg and Thottingal, Santhosh},
+  title={{OPUS-MT} -- Building open translation services for the World},
+  booktitle={Proc. 22nd Annu. Conf. Eur. Assoc. Mach. Transl. (EAMT)},
+  address={Lisboa, Portugal},
+  pages={479--480},
+  year={2020},
+  url={https://aclanthology.org/2020.eamt-1.61/}
+}
+
+@inproceedings{marian,
+  author={Junczys-Dowmunt, Marcin and Grundkiewicz, Roman and Dwojak, Tomasz and Hoang, Hieu and Heafield, Kenneth and Neckermann, Tom and Seide, Frank and Germann, Ulrich and Aji, Alham Fikri and Bogoychev, Nikolay and Martins, Andr{\'e} F. T. and Birch, Alexandra},
+  title={Marian: Fast Neural Machine Translation in {C++}},
+  booktitle={Proc. ACL 2018, System Demonstrations},
+  pages={116--121},
+  year={2018},
+  doi={10.18653/v1/P18-4020},
+  url={https://aclanthology.org/P18-4020/}
+}
+
+@misc{nllb,
+  author={{NLLB Team} and Costa-juss{\`a}, Marta R. and others},
+  title={No Language Left Behind: Scaling Human-Centered Machine Translation},
+  howpublished={arXiv:2207.04672},
+  year={2022},
+  url={https://arxiv.org/abs/2207.04672},
+  note={39 authors; first author is the NLLB Team collective.}
+}
+
+@misc{ort,
+  author={{ONNX Runtime developers}},
+  title={Quantize {ONNX} models},
+  howpublished={ONNX Runtime documentation},
+  url={https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html},
+  note={Accessed 2026-12-31. Replaces the generic https://onnxruntime.ai/docs/ URL in refs.bib.}
+}
+
+@misc{ort_web,
+  author={{ONNX Runtime developers}},
+  title={{ONNX Runtime Web}: Working with large models},
+  howpublished={ONNX Runtime documentation},
+  url={https://onnxruntime.ai/docs/tutorials/web/large-models.html},
+  note={Accessed 2026-12-31. Page covers external data and the 2 GB protobuf limit. Web tutorials index: https://onnxruntime.ai/docs/tutorials/web/}
+}
+
+@misc{webgpu,
+  author={{World Wide Web Consortium}},
+  title={{WebGPU}},
+  howpublished={W3C Candidate Recommendation Draft},
+  year={2026},
+  month={nov},
+  url={https://www.w3.org/TR/webgpu/},
+  note={Candidate Recommendation Draft dated 16 November 2026 per the page. Latest published version URL.}
+}
+
+@misc{maskgit,
+  author={Chang, Huiwen and Zhang, Han and Jiang, Lu and Liu, Ce and Freeman, William T.},
+  title={{MaskGIT}: Masked Generative Image Transformer},
+  howpublished={arXiv:2202.04200},
+  year={2022},
+  url={https://arxiv.org/abs/2202.04200},
+  note={CVPR 2022 venue NOT confirmed: CVF open-access page returned 403 and no arXiv comment states it.}
+}
+
+@misc{cfg,
+  author={Ho, Jonathan and Salimans, Tim},
+  title={Classifier-Free Diffusion Guidance},
+  howpublished={arXiv:2207.12598},
+  year={2022},
+  url={https://arxiv.org/abs/2207.12598},
+  note={arXiv comment: a short version appeared at the NeurIPS 2021 Workshop on Deep Generative Models and Downstream Applications.}
+}
+
+@inproceedings{vaswani,
+  author={Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
+  title={Attention Is All You Need},
+  booktitle={Adv. Neural Inf. Process. Syst. 30 (NeurIPS 2017)},
+  year={2017},
+  url={https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html}
+}
+
+@misc{tjs,
+  author={{Hugging Face}},
+  title={Transformers.js documentation},
+  howpublished={Hugging Face documentation},
+  url={https://huggingface.co/docs/transformers.js},
+  note={Accessed 2026-12-31.}
+}
+
+% ---------- report reference list (items [2]-[25]) ----------
+
+@inproceedings{fastspeech2,
+  author={Ren, Yi and Hu, Chenxu and Tan, Xu and Qin, Tao and Zhao, Sheng and Zhao, Zhou and Liu, Tie-Yan},
+  title={{FastSpeech} 2: Fast and High-Quality End-to-End Text to Speech},
+  booktitle={Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year={2021},
+  url={https://arxiv.org/abs/2006.04558},
+  note={Venue from arXiv comment "Accepted by ICLR 2021". OpenReview page was bot-blocked.}
+}
+
+@inproceedings{hifigan,
+  author={Kong, Jungil and Kim, Jaehyeon and Bae, Jaekyoung},
+  title={{HiFi-GAN}: Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis},
+  booktitle={Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  year={2020},
+  url={https://arxiv.org/abs/2010.05646},
+  note={Venue from arXiv comment "NeurIPS 2020".}
+}
+
+@misc{encodec,
+  author={D{\'e}fossez, Alexandre and Copet, Jade and Synnaeve, Gabriel and Adi, Yossi},
+  title={High Fidelity Neural Audio Compression},
+  howpublished={arXiv:2210.13438},
+  year={2022},
+  url={https://arxiv.org/abs/2210.13438},
+  note={arXiv comment says "Preprint". Report's "Trans. Mach. Learn. Res., 2023" NOT confirmed (OpenReview bot-blocked).}
+}
+
+@inproceedings{llmint8,
+  author={Dettmers, Tim and Lewis, Mike and Belkada, Younes and Zettlemoyer, Luke},
+  title={{LLM.int8()}: 8-bit Matrix Multiplication for Transformers at Scale},
+  booktitle={Adv. Neural Inf. Process. Syst. 35 (NeurIPS 2022)},
+  year={2022},
+  url={https://proceedings.neurips.cc/paper_files/paper/2022/hash/c3ba4962c05c49636d4c6206a97e9c8a-Abstract-Conference.html},
+  note={NeurIPS proceedings page title reads "GPT3.int8()"; arXiv 2208.07339 reads "LLM.int8()". Pick the title the venue requires. Authors confirmed.}
+}
+
+@inproceedings{gptq,
+  author={Frantar, Elias and Ashkboos, Saleh and Hoefler, Torsten and Alistarh, Dan},
+  title={{GPTQ}: Accurate Post-Training Quantization for Generative Pre-trained Transformers},
+  booktitle={Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year={2023},
+  url={https://arxiv.org/abs/2210.17323},
+  note={Venue from arXiv comment "ICLR 2023". OpenReview bot-blocked.}
+}
+
+@article{indictrans2,
+  author={Gala, Jay and Chitale, Pranjal A. and AK, Raghavan and Gumma, Varun and Doddapaneni, Sumanth and Kumar, Aswanth and Nawale, Janki and Sujatha, Anupama and Puduppully, Ratish and Raghavan, Vivek and Kumar, Pratyush and Khapra, Mitesh M. and Dabre, Raj and Kunchukuttan, Anoop},
+  title={{IndicTrans2}: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled {Indian} Languages},
+  journal={Trans. Mach. Learn. Res.},
+  year={2023},
+  url={https://arxiv.org/abs/2305.16307},
+  note={arXiv comment "Accepted at TMLR". Year taken from the 2023 arXiv submission; TMLR page itself not opened.}
+}
+
+@misc{sw,
+  author={{World Wide Web Consortium}},
+  title={Service Workers},
+  howpublished={W3C Candidate Recommendation Draft},
+  year={2026},
+  month={dec},
+  url={https://www.w3.org/TR/service-workers/},
+  note={Candidate Recommendation Draft dated 11 December 2026 per the page.}
+}
+
+@misc{appmanifest,
+  author={{World Wide Web Consortium}},
+  title={Web Application Manifest},
+  howpublished={W3C Working Draft},
+  year={2026},
+  month={dec},
+  url={https://www.w3.org/TR/appmanifest/},
+  note={Working Draft dated 04 December 2026 per the page.}
+}
+
+@misc{mdn_cache,
+  author={{Mozilla Developer Network}},
+  title={Cache},
+  howpublished={MDN Web Docs},
+  url={https://developer.mozilla.org/en-US/docs/Web/API/Cache},
+  note={Accessed 2026-12-31.}
+}
+
+@misc{mdn_indexeddb,
+  author={{Mozilla Developer Network}},
+  title={{IndexedDB} API},
+  howpublished={MDN Web Docs},
+  url={https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API},
+  note={Accessed 2026-12-31.}
+}
+
+@misc{mdn_pwa,
+  author={{Mozilla Developer Network}},
+  title={Progressive web apps},
+  howpublished={MDN Web Docs},
+  url={https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps},
+  note={Accessed 2026-12-31.}
+}
+
+@misc{higgs,
+  author={{Boson AI}},
+  title={Higgs Audio Tokenizer (higgs-audio-v2-tokenizer)},
+  howpublished={Hugging Face model card},
+  url={https://huggingface.co/bosonai/higgs-audio-v2-tokenizer},
+  note={Accessed 2026-12-31. No paper found; card only. OmniVoice body cites "Boson AI. Higgs Audio V2: Redefining Expressiveness in Audio Generation" (GitHub), not opened.}
+}
+
+% ---------- new papers found in this pass ----------
+
+@misc{vall_e,
+  author={Wang, Chengyi and Chen, Sanyuan and Wu, Yu and Zhang, Ziqiang and Zhou, Long and Liu, Shujie and Chen, Zhuo and Liu, Yanqing and Wang, Huaming and Li, Jinyu and He, Lei and Zhao, Sheng and Wei, Furu},
+  title={Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers},
+  howpublished={arXiv:2301.02111},
+  year={2023},
+  url={https://arxiv.org/abs/2301.02111}
+}
+
+@misc{soundstorm,
+  author={Borsos, Zal{\'a}n and Sharifi, Matt and Vincent, Damien and Kharitonov, Eugene and Zeghidour, Neil and Tagliasacchi, Marco},
+  title={{SoundStorm}: Efficient Parallel Audio Generation},
+  howpublished={arXiv:2305.09636},
+  year={2023},
+  url={https://arxiv.org/abs/2305.09636}
+}
+
+@misc{maskgct,
+  author={Wang, Yuancheng and Zhan, Haoyue and Liu, Liwei and Zeng, Ruihong and Guo, Haotian and Zheng, Jiachen and Zhang, Qiang and Zhang, Xueyao and Zhang, Shunsi and Wu, Zhizheng},
+  title={{MaskGCT}: Zero-Shot Text-to-Speech with Masked Generative Codec Transformer},
+  howpublished={arXiv:2409.00750},
+  year={2024},
+  url={https://arxiv.org/abs/2409.00750}
+}
+
+@misc{f5tts,
+  author={Chen, Yushen and Niu, Zhikang and Ma, Ziyang and Deng, Keqi and Wang, Chunhui and Zhao, Jian and Yu, Kai and Chen, Xie},
+  title={{F5-TTS}: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching},
+  howpublished={arXiv:2410.06885},
+  year={2024},
+  url={https://arxiv.org/abs/2410.06885}
+}
+
+@misc{e2tts,
+  author={Eskimez, Sefik Emre and Wang, Xiaofei and Thakker, Manthan and Li, Canrun and Tsai, Chung-Hsien and Xiao, Zhen and Yang, Hemin and Zhu, Zirun and Tang, Min and Tan, Xu and Liu, Yanqing and Zhao, Sheng and Kanda, Naoyuki},
+  title={{E2 TTS}: Embarrassingly Easy Fully Non-Autoregressive Zero-Shot {TTS}},
+  howpublished={arXiv:2406.18009},
+  year={2024},
+  url={https://arxiv.org/abs/2406.18009},
+  note={arXiv comment: accepted to SLT 2024.}
+}
+
+@misc{soundstream,
+  author={Zeghidour, Neil and Luebs, Alejandro and Omran, Ahmed and Skoglund, Jan and Tagliasacchi, Marco},
+  title={{SoundStream}: An End-to-End Neural Audio Codec},
+  howpublished={arXiv:2107.03312},
+  year={2021},
+  url={https://arxiv.org/abs/2107.03312}
+}
+
+@misc{dac,
+  author={Kumar, Rithesh and Seetharaman, Prem and Luebs, Alejandro and Kumar, Ishaan and Kumar, Kundan},
+  title={High-Fidelity Audio Compression with Improved {RVQGAN}},
+  howpublished={arXiv:2306.06546},
+  year={2023},
+  url={https://arxiv.org/abs/2306.06546}
+}
+
+@misc{awq,
+  author={Lin, Ji and Tang, Jiaming and Tang, Haotian and Yang, Shang and Chen, Wei-Ming and Wang, Wei-Chen and Xiao, Guangxuan and Dang, Xingyu and Gan, Chuang and Han, Song},
+  title={{AWQ}: Activation-aware Weight Quantization for {LLM} Compression and Acceleration},
+  howpublished={arXiv:2306.00978},
+  year={2023},
+  url={https://arxiv.org/abs/2306.00978}
+}
+
+@misc{smoothquant,
+  author={Xiao, Guangxuan and Lin, Ji and Seznec, Mickael and Wu, Hao and Demouth, Julien and Han, Song},
+  title={{SmoothQuant}: Accurate and Efficient Post-Training Quantization for Large Language Models},
+  howpublished={arXiv:2211.10438},
+  year={2022},
+  url={https://arxiv.org/abs/2211.10438},
+  note={Venue not stated on the arXiv page; not claimed here.}
+}
+
+@misc{fleurs,
+  author={Conneau, Alexis and Ma, Min and Khanuja, Simran and Zhang, Yu and Axelrod, Vera and Dalmia, Siddharth and Riesa, Jason and Rivera, Clara and Bapna, Ankur},
+  title={{FLEURS}: Few-shot Learning Evaluation of Universal Representations of Speech},
+  howpublished={arXiv:2205.12446},
+  year={2022},
+  url={https://arxiv.org/abs/2205.12446}
+}
+
+@misc{indicsuperb,
+  author={Javed, Tahir and Bhogale, Kaushal Santosh and Raman, Abhigyan and Kunchukuttan, Anoop and Kumar, Pratyush and Khapra, Mitesh M.},
+  title={{IndicSUPERB}: A Speech Processing Universal Performance Benchmark for {Indian} languages},
+  howpublished={arXiv:2208.11761},
+  year={2022},
+  url={https://arxiv.org/abs/2208.11761}
+}
+
+@misc{utmos,
+  author={Saeki, Takaaki and Xin, Detai and Nakata, Wataru and Koriyama, Tomoki and Takamichi, Shinnosuke and Saruwatari, Hiroshi},
+  title={{UTMOS}: {UTokyo-SaruLab} System for {VoiceMOS} Challenge 2022},
+  howpublished={arXiv:2204.02152},
+  year={2022},
+  url={https://arxiv.org/abs/2204.02152}
+}
+
+@misc{seamless,
+  author={{Seamless Communication} and Barrault, Lo{\"i}c and Chung, Yu-An and Meglioli, Mariano Coria and Dale, David and others},
+  title={Seamless: Multilingual Expressive and Streaming Speech Translation},
+  howpublished={arXiv:2312.05187},
+  year={2023},
+  url={https://arxiv.org/abs/2312.05187},
+  note={65 authors; first 5 shown, rest elided with "others".}
+}
+
+@misc{translatotron,
+  author={Jia, Ye and Weiss, Ron J. and Biadsy, Fadi and Macherey, Wolfgang and Johnson, Melvin and Chen, Zhifeng and Wu, Yonghui},
+  title={Direct speech-to-speech translation with a sequence-to-sequence model},
+  howpublished={arXiv:1904.06037},
+  year={2019},
+  url={https://arxiv.org/abs/1904.06037}
+}
+
+@misc{translatotron2,
+  author={Jia, Ye and Ramanovich, Michelle Tadmor and Remez, Tal and Pomerantz, Roi},
+  title={{Translatotron 2}: High-quality direct speech-to-speech translation with voice preservation},
+  howpublished={arXiv:2107.08661},
+  year={2021},
+  url={https://arxiv.org/abs/2107.08661}
+}
+
+@misc{qdiffusion,
+  author={Li, Xiuyu and Liu, Yijiang and Lian, Long and Yang, Huanrui and Dong, Zhen and Kang, Daniel and Zhang, Shanghang and Keutzer, Kurt},
+  title={{Q-Diffusion}: Quantizing Diffusion Models},
+  howpublished={arXiv:2302.04304},
+  year={2023},
+  url={https://arxiv.org/abs/2302.04304}
+}
+
+@misc{ptq_diffusion,
+  author={Shang, Yuzhang and Yuan, Zhihang and Xie, Bin and Wu, Bingzhe and Yan, Yan},
+  title={Post-training Quantization on Diffusion Models},
+  howpublished={arXiv:2211.15736},
+  year={2022},
+  url={https://arxiv.org/abs/2211.15736}
+}
+
+@misc{d3pm,
+  author={Austin, Jacob and Johnson, Daniel D. and Ho, Jonathan and Tarlow, Daniel and van den Berg, Rianne},
+  title={Structured Denoising Diffusion Models in Discrete State-Spaces},
+  howpublished={arXiv:2107.03006},
+  year={2021},
+  url={https://arxiv.org/abs/2107.03006}
+}
+
+@misc{mdlm,
+  author={Sahoo, Subham Sekhar and Arriola, Marianne and Schiff, Yair and Gokaslan, Aaron and Marroquin, Edgar and Chiu, Justin T. and Rush, Alexander and Kuleshov, Volodymyr},
+  title={Simple and Effective Masked Diffusion Language Models},
+  howpublished={arXiv:2406.07524},
+  year={2024},
+  url={https://arxiv.org/abs/2406.07524}
+}
+
+@misc{maskpredict,
+  author={Ghazvininejad, Marjan and Levy, Omer and Liu, Yinhan and Zettlemoyer, Luke},
+  title={{Mask-Predict}: Parallel Decoding of Conditional Masked Language Models},
+  howpublished={arXiv:1904.09324},
+  year={2019},
+  url={https://arxiv.org/abs/1904.09324}
+}
+
+@misc{seedtts,
+  author={Anastassiou, Philip and others},
+  title={Seed-{TTS}: A Family of High-Quality Versatile Speech Generation Models},
+  howpublished={arXiv:2406.02430},
+  year={2024},
+  url={https://arxiv.org/abs/2406.02430},
+  note={46 authors; first author shown.}
+}
+
+@misc{mms,
+  author={Pratap, Vineel and others},
+  title={Scaling Speech Technology to 1,000+ Languages},
+  howpublished={arXiv:2305.13516},
+  year={2023},
+  url={https://arxiv.org/abs/2305.13516},
+  note={16 authors; first author shown.}
+}
+
+@misc{webllm,
+  author={Ruan, Charlie F. and Qin, Yucheng and Parthasarathy, Akaash R. and Zhou, Xun and Lai, Ruihang and Jin, Hongyi and Dong, Yixin and Hou, Bohan and Yu, Meng-Shiun and Zhai, Yiyan and Agarwal, Sudeep and Cao, Hangrui and Feng, Siyuan and Chen, Tianqi},
+  title={{WebLLM}: A High-Performance In-Browser {LLM} Inference Engine},
+  howpublished={arXiv:2412.15803},
+  year={2024},
+  url={https://arxiv.org/abs/2412.15803}
+}
+
+@misc{cmtts,
+  author={Joshi, Raviraj and Garera, Nikesh},
+  title={Code-Mixed Text to Speech Synthesis under Low-Resource Constraints},
+  howpublished={arXiv:2312.01103},
+  year={2023},
+  url={https://arxiv.org/abs/2312.01103},
+  note={arXiv comment: accepted at SPECOM 2023.}
+}
+
+@misc{sharma2020,
+  author={Sharma, Yash and Abraham, Basil and Taneja, Karan and Jyothi, Preethi},
+  title={Improving Low Resource Code-switched {ASR} using Augmented Code-switched {TTS}},
+  howpublished={arXiv:2010.05549},
+  year={2020},
+  url={https://arxiv.org/abs/2010.05549},
+  note={arXiv comment: Interspeech 2020.}
+}

@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>backend bench</title>
+<script type="module">
+import { pipeline, env } from '/tjs/transformers.min.js'
+env.allowLocalModels = false
+env.useBrowserCache = false
+env.remoteHost = location.origin + '/models/'
+env.remotePathTemplate = '{model}/'
+const wasm = env.backends.onnx.wasm
+wasm.wasmPaths = location.origin + '/ort-tjs/'
+wasm.proxy = false
+const med = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)]
+window.adapterInfo = async () => {
+  const a = await navigator.gpu?.requestAdapter({ powerPreference: 'high-performance' })
+  return a ? { vendor: a.info.vendor, arch: a.info.architecture, desc: a.info.description, f16: a.features.has('shader-f16') } : null
+}
+window.bench = async ({ task, model, dtype, device, threads, input, opts, runs }) => {
+  wasm.numThreads = threads
+  let x = input
+  if (task === 'automatic-speech-recognition') {
+    const buf = await (await fetch(input)).arrayBuffer()
+    const ctx = new OfflineAudioContext(1, 1, 16000)
+    x = (await ctx.decodeAudioData(buf)).getChannelData(0)
+  }
+  const t0 = performance.now()
+  const pipe = await pipeline(task, model, { dtype, device })
+  const loadMs = performance.now() - t0
+  const ms = []
+  let out
+  for (let i = 0; i <= runs; i++) {
+    const t = performance.now()
+    out = await pipe(x, opts)
+    ms.push(performance.now() - t)
+  }
+  const warm = ms.slice(1)
+  return { loadMs, firstMs: ms[0], runsMs: warm, medianMs: med(warm), audioS: x.length && typeof x !== 'string' ? x.length / 16000 : null, text: out.text ?? out[0].translation_text, isolated: crossOriginIsolated }
+}
+window.ready = true
+</script>
