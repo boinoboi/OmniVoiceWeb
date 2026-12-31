@@ -26,6 +26,8 @@ import { useVoiceOut, type VoiceUsed } from '../converse/useVoiceOut'
 import { useT } from '../i18n/useI18n'
 import { formatClock } from '../speech/audioInput'
 import { pickAsrTier, recommendedAsrTier, type AsrTier } from '../onboarding/pack'
+import { useOnline } from '../shell/useHashRoute'
+import { useCachedAsrTier } from '../speech/useCachedAsrTier'
 import { LanguagePicker } from '../speech/LanguagePicker'
 import { ModelGate } from '../speech/ModelGate'
 import { loadPref, savePref } from '../speech/handoff'
@@ -123,7 +125,9 @@ export function ConverseTab() {
   const engine = pickEngine(pref.a, pref.b, pref.global)
   const supported = pref.a !== pref.b && pairSupported(pref.a, pref.b, engine)
   const caps = { webgpu, shaderF16: gpu?.shaderF16, memoryGB: dm }
-  const picked = pickAsrTier(pref.tier, caps, [pref.a, pref.b])
+  const cachedTier = useCachedAsrTier(webgpu)
+  const online = useOnline()
+  const picked = pickAsrTier(pref.tier, caps, [pref.a, pref.b], cachedTier, online)
   const tier = picked === 'asr-best' && !webgpu ? recommendedAsrTier(caps, [pref.a, pref.b]) : picked
   const recommended = recommendedAsrTier(caps, [pref.a, pref.b])
   const weak = [pref.a, pref.b].filter((l) => l !== 'en').map((l) => getLanguage(l)?.name ?? l).join(', ')

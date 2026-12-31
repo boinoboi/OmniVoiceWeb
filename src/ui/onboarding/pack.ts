@@ -163,6 +163,16 @@ export const packAsrTier = (): AsrTier | null => {
   return (['asr-best', 'asr-standard', 'asr-tiny'] as const).find((t) => ids.includes(t)) ?? null
 }
 
-// Listen and Converse first-use default. A saved choice always wins.
-export const pickAsrTier = (saved: AsrTier | '' | undefined, caps: PackCaps, langs: readonly string[]): AsrTier =>
-  saved || packAsrTier() || recommendedAsrTier(caps, langs)
+// Listen and Converse first-use default. A saved choice always wins, then whatever is already on the device, so nobody
+// is asked for a new download while offline. A lone tiny model is only used past English when there is no connection.
+export const pickAsrTier = (
+  saved: AsrTier | '' | undefined,
+  caps: PackCaps,
+  langs: readonly string[],
+  cached: AsrTier | null = null,
+  online = true,
+): AsrTier => {
+  const want = recommendedAsrTier(caps, langs)
+  const have = cached === 'asr-tiny' && want !== 'asr-tiny' && online ? null : cached
+  return saved || packAsrTier() || have || want
+}

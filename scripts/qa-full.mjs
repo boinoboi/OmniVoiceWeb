@@ -145,6 +145,12 @@ async function converse(page) {
   await go(page, 'converse')
   await page.evaluate(() => localStorage.setItem('ov.converse', JSON.stringify({ a: 'en', b: 'hi', tier: 'asr-standard', global: false, voice: 'natural', mode: 'list' })))
   await page.reload({ waitUntil: 'load' })
+  // a pair needs both translation directions, so download whatever this profile is missing
+  await page.waitForFunction(() => document.querySelectorAll('#panel-converse .sp-gate').length === 2 && [...document.querySelectorAll('#panel-converse .sp-gate')].every((g) => /On this device|Not downloaded/.test(g.textContent)), { timeout: 60_000 })
+  for (const g of await page.$$('#panel-converse .sp-gate > .btn.primary')) {
+    await g.evaluate((b) => b.click())
+    await page.waitForFunction((b) => !b.isConnected, { timeout: 900_000 }, g)
+  }
   await page.waitForSelector('[data-testid=mic-a]:not(:disabled)', { timeout: 120_000 })
   await page.click('[data-testid=mic-a]')
   await sleep(7000)

@@ -111,3 +111,15 @@ describe('packAsrTier', () => {
     vi.unstubAllGlobals()
   })
 })
+
+describe('pickAsrTier with models already on the device', () => {
+  const gpu = { webgpu: true, shaderF16: true, memoryGB: 8 }
+  it('prefers a downloaded model over a new download', () => {
+    expect(pickAsrTier('', gpu, ['hi'], 'asr-standard')).toBe('asr-standard')
+    expect(pickAsrTier('', gpu, ['hi'], null)).toBe('asr-best')
+  })
+  it('uses a lone tiny model for Hindi only when offline', () => {
+    expect(pickAsrTier('', gpu, ['hi'], 'asr-tiny', true)).toBe('asr-best')
+    expect(pickAsrTier('', gpu, ['hi'], 'asr-tiny', false)).toBe('asr-tiny')
+  })
+})

@@ -4,6 +4,8 @@ import { getSpeechModel } from '../../engine/speech/models'
 import { LanguagePicker } from '../speech/LanguagePicker'
 import { ModelGate } from '../speech/ModelGate'
 import { pickAsrTier, recommendedAsrTier, type AsrTier } from '../onboarding/pack'
+import { useOnline } from '../shell/useHashRoute'
+import { useCachedAsrTier } from '../speech/useCachedAsrTier'
 import { formatClock, MAX_RECORD_SECONDS } from '../speech/audioInput'
 import { goTo, loadPref, savePref, setHandoff } from '../speech/handoff'
 import { useMicRecorder } from '../speech/useMicRecorder'
@@ -44,7 +46,9 @@ export function ListenTab() {
   }
   const caps = { webgpu, shaderF16: gpu?.shaderF16, memoryGB: dm }
   const langs = [pref.lang || 'auto']
-  const picked = pickAsrTier(pref.tier, caps, langs)
+  const cachedTier = useCachedAsrTier(webgpu)
+  const online = useOnline()
+  const picked = pickAsrTier(pref.tier, caps, langs, cachedTier, online)
   const tier = picked === 'asr-best' && !webgpu ? recommendedAsrTier(caps, langs) : picked
   const weak = pref.lang && pref.lang !== 'en' ? getLanguage(pref.lang)?.name ?? pref.lang : ''
   const model = getSpeechModel(tier)!
