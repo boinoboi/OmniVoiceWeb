@@ -45,6 +45,21 @@ async function check(name, viewport) {
   }
 
   await page.evaluate(() => {
+    location.hash = '#/speak'
+    localStorage.setItem('omnivoice.locale', 'en')
+  })
+  const rtl = await browser.newPage()
+  await rtl.evaluateOnNewDocument(() => {
+    localStorage.setItem('ov.pack', '{"state":"skipped"}')
+    localStorage.setItem('omnivoice.locale', 'ar')
+  })
+  await rtl.goto(url, { waitUntil: 'networkidle0', timeout: 60_000 })
+  await rtl.waitForSelector('#panel-speak textarea', { timeout: 20_000 })
+  const latinDir = await rtl.$eval('#panel-speak textarea', (el) => `${document.documentElement.dir} ${getComputedStyle(el).direction}`)
+  await rtl.evaluate(() => localStorage.removeItem('omnivoice.locale'))
+  await rtl.close()
+
+  await page.evaluate(() => {
     location.hash = '#/models'
   })
   await page.waitForSelector('#panel-models .filelist li', { timeout: 20_000 }).catch(() => {})
@@ -56,6 +71,7 @@ async function check(name, viewport) {
     title: result.title.includes('OmniVoice'),
     speakHeadline: result.speakHeadline.trim().length > 0,
     speakButton: result.speakButton === 'Speak',
+    latinTextInRtl: latinDir === 'rtl ltr',
     panels: routes.every((id) => result.panels[id]),
     profiles: result.profileButtons === 2,
     modelGroups: result.modelGroups > 0,

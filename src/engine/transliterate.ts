@@ -20,7 +20,8 @@ const ENGLISH_PRIORITY = new Set([
   'well', 'way', 'thing', 'things', 'people', 'sorry', 'sure', 'about', 'after', 'before',
   'because', 'what', 'when', 'where', 'who', 'how', 'why', 'which', 'while', 'into', 'over',
   'under', 'up', 'down', 'out', 'off', 'again', 'still', 'even', 'back', 'same', 'other', 'each',
-  'every',
+  'every', 'browser', 'online', 'offline', 'website', 'internet', 'wifi', 'download', 'upload',
+  'email', 'smartphone', 'android', 'google', 'youtube', 'whatsapp', 'chrome',
 ])
 
 const INDIC_RANGES =
@@ -139,6 +140,14 @@ function convertToken(token: string, keepEnglish: boolean, maps: ScriptMaps): st
   return `${prefix}${converted}${convertedSuffix}`
 }
 
+// Mostly English words and nothing that is only an Indic word: names, digits and full stops stay as typed.
+function isEnglishSentence(sentence: string, maps: ScriptMaps): boolean {
+  const words = sentence.toLowerCase().match(/[a-z]+/g) ?? []
+  const english = (w: string) => ENGLISH_PRIORITY.has(w) || ENGLISH_WORDS[w] === true
+  if (hasIndicScript(sentence) || words.some((w) => !english(w) && maps.dictionary[w] !== undefined)) return false
+  return words.length > 0 && words.filter(english).length >= words.length * 0.7
+}
+
 export function transliterate(
   text: string,
   keepEnglishOrOptions: boolean | TransliterateOptions = true,
@@ -152,8 +161,15 @@ export function transliterate(
   const maps = SCRIPTS[options.script ?? 'devanagari'] ?? SCRIPTS.devanagari
   if (!text) return ''
   return text
-    .split(/(\s+)/)
-    .map((part) => (part === '' || /\s/.test(part) ? part : convertToken(part, keepEnglish, maps)))
+    .split(/(?<=[.!?|\u0964\n])(?=\s)/)
+    .map((sentence) =>
+      keepEnglish && isEnglishSentence(sentence, maps)
+        ? sentence
+        : sentence
+            .split(/(\s+)/)
+            .map((part) => (part === '' || /\s/.test(part) ? part : convertToken(part, keepEnglish, maps)))
+            .join(''),
+    )
     .join('')
 }
 

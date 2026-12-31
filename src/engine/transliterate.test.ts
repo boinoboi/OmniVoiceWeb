@@ -58,4 +58,24 @@ describe('transliterate', () => {
     expect(transliterate('namaste', { script: 'tamil' })).toMatch(/[\u0b80-\u0bff]/)
     expect(transliterate('namaste', { script: 'bengali' })).toMatch(/[\u0980-\u09ff]/)
   })
+
+  it.each([
+    'Open the browser and type your name.',
+    'The meeting starts at 9 on 15 December. Please talk to me.',
+    'Dr Sonar visited Pune in 2026!',
+    'The quick brown fox jumps over the lazy dog.',
+  ])('leaves an English sentence exactly as typed: %s', (s) => {
+    expect(transliterate(s)).toBe(s)
+  })
+
+  it('decides sentence by sentence', () => {
+    const out = transliterate('Open the browser. Mera naam Pranav hai.')
+    expect(out.startsWith('Open the browser. ')).toBe(true)
+    expect(out).toContain('मेरा नाम')
+  })
+
+  it('still converts romanized words it has no dictionary entry for', () => {
+    expect(hasIndicScript(transliterate('vanakkam eppadi irukkinga', { script: 'tamil' }))).toBe(true)
+    expect(hasIndicScript(transliterate('mala phone charge karaycha ahe'))).toBe(true)
+  })
 })

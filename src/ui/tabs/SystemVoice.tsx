@@ -53,7 +53,7 @@ export function SystemVoice({ initialText }: { initialText?: string }) {
       </label>
       <label className="field">
         <span className="label">{t('sv.text')}</span>
-        <textarea className="textarea" rows={4} value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea className="textarea" rows={4} value={text} dir={text ? 'auto' : undefined} onChange={(e) => setText(e.target.value)} />
       </label>
       <p className="muted small" role="status">
         {voice ? t('sv.used', { voice: `${voice.name} (${voice.lang})` }) : t('sv.none')}

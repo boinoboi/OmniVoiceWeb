@@ -118,6 +118,7 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
         aria-label={t('synth.heading')}
         rows={4}
         value={text}
+        dir={text ? 'auto' : undefined}
         disabled={busy}
         onChange={(e) => setText(e.target.value)}
         placeholder={t('synth.placeholder')}
@@ -172,7 +173,7 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
       {prepared !== text && (
         <div className="preview">
           <span className="preview-label">{t('synth.preview')}</span>
-          <p>{prepared}</p>
+          <p dir="auto">{prepared}</p>
         </div>
       )}
 
