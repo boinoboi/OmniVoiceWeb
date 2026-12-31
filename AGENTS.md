@@ -31,7 +31,7 @@ Handover for any agent (Claude Code, opencode): read `HANDOVER.md`. The sections
 - Repo: https://github.com/boinoboi/OmniVoiceWeb (public)
 - Live: https://boinoboi.github.io/OmniVoiceWeb/ (GitHub Pages, Actions workflow on push to `main`)
 - Base path comes from `GITHUB_REPOSITORY` / `BASE_PATH`; GH Pages deploys to `/OmniVoiceWeb/`.
-- GH Pages cannot set COOP/COEP → ORT WASM runs single-threaded (`ort.env.wasm.numThreads = 1`).
+- GH Pages cannot set COOP/COEP, so the service worker (`public/coi.js`) adds them: isolated from the second load on, WASM uses up to 4 threads. Check: `npm run isolation`.
 
 ## Commands
 

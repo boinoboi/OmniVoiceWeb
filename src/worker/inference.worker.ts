@@ -90,7 +90,8 @@ scope.onmessage = async (event: MessageEvent<Incoming>) => {
         message.text,
         {
           numAudioTokens: message.numAudioTokens,
-          numSteps: message.numSteps,
+          // WebGPU fallback to wasm must keep the CPU 10-step default
+          numSteps: synth.device === 'webgpu' ? message.numSteps : undefined,
           maxChars: message.maxChars,
           refText: message.refText,
           refCodes:

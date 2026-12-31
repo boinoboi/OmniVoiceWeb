@@ -177,7 +177,7 @@ export function useSynthesizer(
   )
 
   const generate = useCallback(
-    async (text: string) => {
+    async (text: string, numSteps?: number) => {
       if (!text.trim()) return
       chunksRef.current = []
       startedRef.current = performance.now()
@@ -199,6 +199,7 @@ export function useSynthesizer(
         const result = (await send({
           type: 'generate',
           text,
+          numSteps,
           refCodes: ref?.data,
           refFrames: ref?.frames,
           refRms: ref?.rms,

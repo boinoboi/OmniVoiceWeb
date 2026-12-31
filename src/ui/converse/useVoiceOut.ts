@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSynthesizer } from '../useSynthesizer'
+import { getSteps } from '../speed'
 import { pickVoice, resolveVoice, type VoiceMode } from './logic'
 
 export type VoiceUsed = 'natural' | 'system' | 'none'
@@ -63,7 +64,7 @@ export function useVoiceOut() {
         try {
           await new Promise<void>((resolve, reject) => {
             waiter.current = { resolve, reject }
-            void generate(text)
+            void generate(text, getSteps('webgpu'))
           })
           return 'natural'
         } catch (e) {

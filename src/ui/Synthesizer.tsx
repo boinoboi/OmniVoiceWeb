@@ -11,6 +11,7 @@ import { useT } from './i18n/useI18n'
 import { Rich } from './i18n/Rich'
 import { useEngineText } from './engineText'
 import type { Device } from '../engine/ort'
+import { getSteps, loadSpeed, saveSpeed, type Speed } from './speed'
 
 const TARGET_RATE = 24000
 const MAX_REFERENCE_SECONDS = 30
@@ -48,6 +49,11 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
   if (initialText !== seenInitial) {
     setSeenInitial(initialText)
     if (initialText !== undefined) setText(initialText)
+  }
+  const [speed, setSpeed] = useState<Speed>(loadSpeed)
+  const chooseSpeed = (next: Speed) => {
+    setSpeed(next)
+    saveSpeed(next)
   }
   const [precision, setPrecision] = useState<Precision>('int4')
   const [safeDecoder, setSafeDecoder] = useState(false)
@@ -185,11 +191,26 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
         <span style={{ width: `${Math.round(view.ratio * 100)}%` }} />
       </div>
 
+      <span className="muted small">{t('synth.speed')}</span>
+      <div className="segmented" role="group" aria-label={t('synth.speed')}>
+        {(['fast', 'best'] as const).map((id) => (
+          <button
+            key={id}
+            type="button"
+            className={speed === id ? 'active' : ''}
+            aria-pressed={speed === id}
+            onClick={() => chooseSpeed(id)}
+          >
+            <strong>{t(id === 'fast' ? 'synth.fast' : 'synth.best')}</strong>
+          </button>
+        ))}
+      </div>
+
       <div className="actions speak-actions">
         <button
           className="btn primary"
           disabled={busy || preparing || !text.trim()}
-          onClick={() => void generate(prepared)}
+          onClick={() => void generate(prepared, getSteps(device, speed))}
         >
           {busy ? t('synth.working') : t('synth.speak')}
         </button>

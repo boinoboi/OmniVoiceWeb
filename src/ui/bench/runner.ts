@@ -130,7 +130,7 @@ export async function runBench(o: BenchOptions): Promise<BenchRun> {
           try {
             const t0 = performance.now()
             let ttfa: number | undefined
-            const r = await call({ type: 'generate', text: s.text }, () => (ttfa ??= performance.now() - t0))
+            const r = await call({ type: 'generate', text: s.text, numSteps: 32 }, () => (ttfa ??= performance.now() - t0))
             const totalMs = performance.now() - t0
             if (!r.samples?.length) throw new Error('no audio')
             const audioS = r.samples.length / (r.sampleRate ?? 24000)
