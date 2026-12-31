@@ -42,8 +42,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        importScripts: ['coi.js'],
         globPatterns: ['**/*.{html,js,css,svg,json,png,woff2,webmanifest}'],
-        globIgnores: ['ort/**', 'ort-tjs/**'],
+        globIgnores: ['ort/**', 'ort-tjs/**', 'coi.js'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
         navigateFallback: 'index.html',
         runtimeCaching: [

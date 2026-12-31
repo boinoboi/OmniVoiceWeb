@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "smoke": "node scripts/smoke.mjs",
+    "isolation": "node scripts/isolation.mjs",
     "offline": "node scripts/offline.mjs",
     "mobile": "node scripts/mobile.mjs",
     "parity": "node scripts/parity.mjs",
