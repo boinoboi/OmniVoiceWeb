@@ -124,6 +124,13 @@
    "hf_id": "onnx-community/whisper-small",
    "dtype": "q8",
    "label": "Whisper Small (balanced)"
+  },
+  {
+   "system": "asr-best",
+   "model_id": "asr-best",
+   "hf_id": "onnx-community/whisper-large-v3-turbo",
+   "dtype": "q4f16 (WebGPU, Chrome)",
+   "label": "Whisper Large v3 Turbo (best)"
   }
  ],
  "mt_models": {

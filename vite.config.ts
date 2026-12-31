@@ -16,7 +16,9 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // 'prompt' without a prompt: a new version waits until the app is closed. Taking over at once
+      // deletes the old files under an open page, and its next tab then fails to load.
+      registerType: 'prompt',
       manifest: {
         name: 'OmniVoice Web',
         short_name: 'OmniVoice',
@@ -43,6 +45,8 @@ export default defineConfig({
       },
       workbox: {
         importScripts: ['coi.js'],
+        clientsClaim: true, // the first visit must be controlled at once to work offline
+        cleanupOutdatedCaches: true,
         globPatterns: ['**/*.{html,js,css,svg,json,png,woff2,webmanifest}'],
         globIgnores: ['ort/**', 'ort-tjs/**', 'coi.js'],
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,

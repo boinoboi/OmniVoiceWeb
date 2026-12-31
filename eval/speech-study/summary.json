@@ -134,6 +134,13 @@
         "hf_id": "onnx-community/whisper-small",
         "dtype": "q8",
         "label": "Whisper Small (balanced)"
+      },
+      {
+        "system": "asr-best",
+        "model_id": "asr-best",
+        "hf_id": "onnx-community/whisper-large-v3-turbo",
+        "dtype": "q4f16 (WebGPU, Chrome)",
+        "label": "Whisper Large v3 Turbo (best)"
       }
     ],
     "mt_models": {
@@ -339,6 +346,93 @@
       "time_per_clip_s_median": 5.5402000000000005,
       "clip_duration_s_mean": 13.705800000000002,
       "rtf_cpu": 0.5116013658451166
+    },
+    {
+      "system": "asr-best",
+      "model_id": "asr-best",
+      "hf_id": "onnx-community/whisper-large-v3-turbo",
+      "dtype": "q4f16 (WebGPU, Chrome)",
+      "lang": "en",
+      "n": 100,
+      "wer": {
+        "point": 0.0452930728241563,
+        "ci95": [
+          0.0348781425721238,
+          0.05650476064405105
+        ]
+      },
+      "cer": {
+        "point": 0.020201244335202397,
+        "ci95": [
+          0.014543612618532438,
+          0.026551465104449414
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 0,
+      "time_per_clip_s_mean": 1.1726960000000002,
+      "time_per_clip_s_median": 1.06235,
+      "clip_duration_s_mean": 10.253799999999998,
+      "rtf_cpu": 0.11436696639294702
+    },
+    {
+      "system": "asr-best",
+      "model_id": "asr-best",
+      "hf_id": "onnx-community/whisper-large-v3-turbo",
+      "dtype": "q4f16 (WebGPU, Chrome)",
+      "lang": "hi",
+      "n": 100,
+      "wer": {
+        "point": 0.33372093023255817,
+        "ci95": [
+          0.30792788187933057,
+          0.36120050283244304
+        ]
+      },
+      "cer": {
+        "point": 0.12871518839223028,
+        "ci95": [
+          0.11162265914469767,
+          0.1473758259456362
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 1,
+      "time_per_clip_s_mean": 2.0411249999999996,
+      "time_per_clip_s_median": 1.92585,
+      "clip_duration_s_mean": 11.7126,
+      "rtf_cpu": 0.17426745556067824
+    },
+    {
+      "system": "asr-best",
+      "model_id": "asr-best",
+      "hf_id": "onnx-community/whisper-large-v3-turbo",
+      "dtype": "q4f16 (WebGPU, Chrome)",
+      "lang": "mr",
+      "n": 100,
+      "wer": {
+        "point": 0.8046272493573264,
+        "ci95": [
+          0.7659003189855873,
+          0.8423773971958989
+        ]
+      },
+      "cer": {
+        "point": 0.2690627634301479,
+        "ci95": [
+          0.23607098270306992,
+          0.3182528912104715
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 0,
+      "time_per_clip_s_mean": 2.42759,
+      "time_per_clip_s_median": 2.3179999999999996,
+      "clip_duration_s_mean": 13.705800000000002,
+      "rtf_cpu": 0.17712136467772766
     }
   ],
   "mt": [
@@ -508,8 +602,9 @@
   "cascade": [
     {
       "pair": "hi-en",
+      "asr": "whisper-small",
       "n": 100,
-      "cascade_asr_small_to_nllb": {
+      "cascade_to_nllb": {
         "chrf_pp": {
           "point": 23.950579538340723,
           "ci95": [
@@ -544,8 +639,9 @@
     },
     {
       "pair": "mr-en",
+      "asr": "whisper-small",
       "n": 100,
-      "cascade_asr_small_to_nllb": {
+      "cascade_to_nllb": {
         "chrf_pp": {
           "point": 19.34188261933168,
           "ci95": [
@@ -575,6 +671,80 @@
         "ci95": [
           -41.00225382743594,
           -34.20958001643865
+        ]
+      }
+    },
+    {
+      "pair": "hi-en",
+      "asr": "whisper-large-v3-turbo",
+      "n": 100,
+      "cascade_to_nllb": {
+        "chrf_pp": {
+          "point": 44.024706673066895,
+          "ci95": [
+            39.961423927766326,
+            47.87214566059758
+          ]
+        },
+        "failures": 0,
+        "empty_outputs": 0,
+        "repetition_loops": 3,
+        "asr_failures": 0
+      },
+      "text_input_nllb": {
+        "chrf_pp": {
+          "point": 60.5886472788316,
+          "ci95": [
+            58.08023450068243,
+            63.184200631604924
+          ]
+        },
+        "failures": 0,
+        "empty_outputs": 0,
+        "repetition_loops": 0
+      },
+      "delta_cascade_minus_text_chrf_pp": {
+        "point": -16.563940605764707,
+        "ci95": [
+          -21.07590361479368,
+          -12.344644430007309
+        ]
+      }
+    },
+    {
+      "pair": "mr-en",
+      "asr": "whisper-large-v3-turbo",
+      "n": 100,
+      "cascade_to_nllb": {
+        "chrf_pp": {
+          "point": 29.41542544372014,
+          "ci95": [
+            25.541675935012687,
+            33.42106535530881
+          ]
+        },
+        "failures": 0,
+        "empty_outputs": 0,
+        "repetition_loops": 6,
+        "asr_failures": 0
+      },
+      "text_input_nllb": {
+        "chrf_pp": {
+          "point": 57.0595128176007,
+          "ci95": [
+            54.318762794719234,
+            59.634293712332905
+          ]
+        },
+        "failures": 0,
+        "empty_outputs": 0,
+        "repetition_loops": 0
+      },
+      "delta_cascade_minus_text_chrf_pp": {
+        "point": -27.64408737388056,
+        "ci95": [
+          -32.35444360124168,
+          -22.97910195913726
         ]
       }
     }
@@ -800,6 +970,117 @@
           "wer": 2.5294,
           "ref": "\"सहसा हे केवळ चुकीचे स्टिरिओटाइप असते, तरीही पॅरिसमध्ये राहण्याचा उत्तम मार्ग म्हणजे तुम्ही सर्वोत्कृष्ट वर्तणूक करणे आणि \"\"बेन एलेव्ह\"\" (चांगले संगोपन झालेले) अशा एखाद्या व्यक्तीसारखे वागण्याचा अभिनय करणे. हे एखादी गोष्ट मिळविणे सोपे करेल.\"",
           "hyp": "तर रहाने चा उत्तम नाद, मनजे तुनी सर्वोट्क्रष्त वर्दनू करने आई ने बेन एल्हेव चांगले संगो पन जाले ले आशा एका द्या वक्ती सार्खे वागने चा अबिनाय करने अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन पन अपन अपन",
+          "error": ""
+        }
+      ],
+      "asr-best|en": [
+        {
+          "id": "1748",
+          "wer": 0.2727,
+          "ref": "Fire rescue crews eventually doused the fire by 11:35 pm.",
+          "hyp": "Fire rescue crews eventually douse the fire by 11.35 p.m.",
+          "error": ""
+        },
+        {
+          "id": "1724",
+          "wer": 0.2273,
+          "ref": "Its renown for being an epicenter of luxury began in about 400 A.D. and lasted up until about 1100 A.D.",
+          "hyp": "This renown for being an epicenter of luxury began in about 400 AD and lasted up until about 1100 AD.",
+          "error": ""
+        },
+        {
+          "id": "1669",
+          "wer": 0.2143,
+          "ref": "Police superintendent Chandra Shekhar Solanki said the accused appeared in court with covered faces.",
+          "hyp": "Police Superintendent Shana Shankar Solansky said the accused appeared in court with covered faces.",
+          "error": ""
+        },
+        {
+          "id": "1779",
+          "wer": 0.1875,
+          "ref": "The announcement was made after Trump had a phone conversation with Turkish President Recep Tayyip Erdoğan.",
+          "hyp": "The announcement was made after Trump had a phone conversation with Turkish President.",
+          "error": ""
+        },
+        {
+          "id": "1695",
+          "wer": 0.1852,
+          "ref": "A simple popular dinner, especially during the summer, is the Pa amb Oli: Bread with olive oil, tomato, and any available condiments such as cheese, tunafish, etc.",
+          "hyp": "A simple popular dimmer, especially during the summer, is pa'am oli, bread with olive oil, tomato, and any available condiments such as cheese, tuna fish, etc.",
+          "error": ""
+        }
+      ],
+      "asr-best|hi": [
+        {
+          "id": "1736",
+          "wer": 1.4167,
+          "ref": "रोलैंडो मेंडोज़ा ने अपनी M16 राइफल से पर्यटकों के ऊपर फायर किया।",
+          "hyp": "को लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो",
+          "error": ""
+        },
+        {
+          "id": "1757",
+          "wer": 0.7857,
+          "ref": "केवल जर्म-लाइन कोशिकाओं में वृद्धि बच्चों तक पहुँच सकती है जबकि अन्य कहीं होने वाली वृद्धि से कोशिकाएँ नष्ट हो सकती हैं या कैंसर हो सकता है.",
+          "hyp": "यह जर्म लाइं पोशिकाव में रुद्धी बोचा तकाँचाथ जप्धिया अन्य मोना वाली वुद्धी से कोशिकाव मस्त देशक्ति या पंसार प्पाँचाथ",
+          "error": ""
+        },
+        {
+          "id": "1752",
+          "wer": 0.6522,
+          "ref": "जिस कारण, दो मछली की प्रजातियाँ विलुप्त हो गई हैं और अन्य दो लुप्तप्राय हो गई हैं, जिसमें हंपबैक चूब भी शामिल है.",
+          "hyp": "चीज कारण दो मचली के पज़ातिया भी लुप्त हो गई है और अन्य दो लुप्त प्राई हो गई है जिसमें हम बैक चुप की सामिल है",
+          "error": ""
+        },
+        {
+          "id": "1758",
+          "wer": 0.6154,
+          "ref": "द्वीप-समूह, पेनिनसुला की उत्तर दिशा में 120 किमी दूर स्थित है. विलास लास एस्ट्रेलास जैसे रिहायशी इलाके के साथ, किंग ज़ॉर्ज सबसे बड़ा आइलैंड है.",
+          "hyp": "तीप संहु पेनिन शुला के उतर दीशा में 120 की मिल्वी शित है विलास लास एस्ट्रेलास जैसे रहिया सी इलाका के साथ किंग जोर्ज सबसे बड़ा इला आइलेंड है",
+          "error": ""
+        },
+        {
+          "id": "1755",
+          "wer": 0.6,
+          "ref": "एक बम गवर्नर जनरल के कार्यालय के बाहर फटा था.",
+          "hyp": "एक बम गवर्नल्ज जर्नल की कार्याले की बाहर खटा था।",
+          "error": ""
+        }
+      ],
+      "asr-best|mr": [
+        {
+          "id": "1679",
+          "wer": 1.4286,
+          "ref": "एरोस्मिथनी प्रवासातील उरलेल्या कोन्सर्ट रद्द केल्या आहेत.",
+          "hyp": "एलो स्मिथ्थनी प्रवसाती उर लेल्या कॉंसर्ण रद्दे के ले आयेत।",
+          "error": ""
+        },
+        {
+          "id": "1763",
+          "wer": 1.3125,
+          "ref": "ज्याप्रमाणे चंद्र आणि पृथ्वीमधील गुरुत्वाकर्षणामुळे समुद्राला भरती येते त्याचप्रमाणे आकाशगंगा आणि धनु आकाशगंगा यादरम्यान गुरुत्वाकर्षण असते.",
+          "hyp": "जा प्रमाने चेंद्रा आनी प्रोत्यमदिल गुरुत्वाकर्षन आमले समुद्रा लबर्तियते त्याज प्रमाने अकाउज गंगा आनी दनु अकाउज गंगा या धर्मैन गुरुत्वाकर्षन अस्ते",
+          "error": ""
+        },
+        {
+          "id": "1736",
+          "wer": 1.2857,
+          "ref": "रोलांडो मेंडोझाने त्याची M16 रायफल पर्यटकांवर झाडली.",
+          "hyp": "रोलांडो मेडे जाने तेंची यम 16 राइफल परेटा कावर जाडली",
+          "error": ""
+        },
+        {
+          "id": "1755",
+          "wer": 1.2857,
+          "ref": "गव्हर्नर जनरलच्या ऑफिसच्या बाहेर एक बॉंबस्फोट झाला.",
+          "hyp": "गवर्णर जन्रल चा ओफिस चा बाहिर एक बॉम्स फोर्ड जाला",
+          "error": ""
+        },
+        {
+          "id": "1692",
+          "wer": 1.25,
+          "ref": "जपानच्या अणू एजन्सी नुसार, प्रकल्पामध्ये किरणोत्सारी सिजीयम आणि आयोडीन आढळून आलेले आहे.",
+          "hyp": "जपान चा अनुव जण्सिन्न सार प्रकल्पा मद्दे किर्ण सारी सी जी यमानी आयोडी नाडोड़ना लेले आहे",
           "error": ""
         }
       ]

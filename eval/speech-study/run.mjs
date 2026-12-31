@@ -248,7 +248,7 @@ writeFileSync(join(HERE, 'run-meta.json'), JSON.stringify({
   n_ids: ids.length,
   ids,
   dataset: 'google/fleurs test split (data/en_us, data/hi_in, data/mr_in); raw_transcription used as reference',
-  asr_models: ASR_SYSTEMS.map((s) => { const m = getSpeechModel(s); return { system: s, model_id: m.id, hf_id: m.hfId, dtype: m.dtype.wasm, label: m.label } }),
+  asr_models: [...ASR_SYSTEMS, 'asr-best'].map((s) => { const m = getSpeechModel(s); return { system: s, model_id: m.id, hf_id: m.hfId, dtype: m.dtype.wasm ?? m.dtype.webgpu, label: m.label } }), // asr-best ran in Chrome (turbo.mjs)
   mt_models: { opus: { hf_pattern: 'Xenova/opus-mt-{src}-{tgt}', dtype: getSpeechModel('mt-lite').dtype.wasm, label: getSpeechModel('mt-lite').label }, nllb: { hf_id: getSpeechModel('mt-global').hfId, dtype: getSpeechModel('mt-global').dtype.wasm } },
   unsupported,
   clip_bytes: ids.length ? Object.fromEntries(Object.keys(LANGS).map((l) => [l, man.lang[l].reduce((a, c) => a + statSync(c.file).size, 0)])) : {},

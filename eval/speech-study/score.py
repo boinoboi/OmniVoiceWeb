@@ -180,8 +180,8 @@ def norm_mt(s):
 
 def cascade_block(mt_rows, cas_rows):
     out = []
-    for src in ('hi', 'mr'):
-        cs = sorted([r for r in cas_rows if r['src'] == src], key=lambda r: int(r['id']))
+    for cas, src in [(c, l) for c in ('cascade', 'cascade-best') for l in ('hi', 'mr')]:
+        cs = sorted([r for r in cas_rows if r['system'] == cas and r['src'] == src], key=lambda r: int(r['id']))
         ts = sorted([r for r in mt_rows if r['engine'] == 'nllb' and r['direction'] == f'{src}-en'], key=lambda r: int(r['id']))
         assert [r['id'] for r in cs] == [r['id'] for r in ts], 'cascade/text ids differ'
         refs = [norm_mt(r['ref_en']) for r in cs]
@@ -199,8 +199,8 @@ def cascade_block(mt_rows, cas_rows):
         ft = flags(ts, refs, txtH)
         asr_err = sum(1 for r in cs if r['error'].startswith('asr:'))
         out.append({
-            'pair': f'{src}-en', 'n': len(cs),
-            'cascade_asr_small_to_nllb': {'chrf_pp': {'point': float(pc), 'ci95': list(ci(sc))}, 'failures': fc[0], 'empty_outputs': fc[1], 'repetition_loops': fc[2], 'asr_failures': asr_err},
+            'pair': f'{src}-en', 'asr': {'cascade': 'whisper-small', 'cascade-best': 'whisper-large-v3-turbo'}[cas], 'n': len(cs),
+            'cascade_to_nllb': {'chrf_pp': {'point': float(pc), 'ci95': list(ci(sc))}, 'failures': fc[0], 'empty_outputs': fc[1], 'repetition_loops': fc[2], 'asr_failures': asr_err},
             'text_input_nllb': {'chrf_pp': {'point': float(pt), 'ci95': list(ci(st))}, 'failures': ft[0], 'empty_outputs': ft[1], 'repetition_loops': ft[2]},
             'delta_cascade_minus_text_chrf_pp': {'point': float(pc - pt), 'ci95': list(ci(d))},
         })
@@ -250,10 +250,10 @@ def main():
     for m in mt:
         print(f"| {m['engine']} | {m['direction']} | {m['n']} | {ci_s(m['chrf_pp'])} | {ci_s(m['bleu'])} | {m['failures']} | {m['empty_outputs']} | {m['repetition_loops']} | {m['time_per_sentence_s_mean']:.3f} |")
     print('\nCascade vs text input (chrF++ vs English ref)')
-    print('| pair | cascade whisper-small -> NLLB | text-input NLLB | delta (cascade - text) [95% CI] |')
+    print('| pair | ASR | cascade -> NLLB | text-input NLLB | delta (cascade - text) [95% CI] |')
     print('|---|---|---|---|')
     for c in cascade:
-        print(f"| {c['pair']} | {ci_s(c['cascade_asr_small_to_nllb']['chrf_pp'])} | {ci_s(c['text_input_nllb']['chrf_pp'])} | {ci_s(c['delta_cascade_minus_text_chrf_pp'])} |")
+        print(f"| {c['pair']} | {c['asr']} | {ci_s(c['cascade_to_nllb']['chrf_pp'])} | {ci_s(c['text_input_nllb']['chrf_pp'])} | {ci_s(c['delta_cascade_minus_text_chrf_pp'])} |")
     print('\nunsupported:', json.dumps(meta['unsupported'], ensure_ascii=False))
 
 

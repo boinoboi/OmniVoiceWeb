@@ -1397,9 +1397,18 @@ textarea.textarea.sp-text {
 
 .cv-setup > summary {
   display: grid;
+  grid-template-columns: 1fr auto;
   gap: 4px;
   min-height: 44px;
   cursor: pointer;
+}
+
+.cv-setup > summary > span {
+  grid-column: 1;
+}
+
+.cv-setup > summary::after {
+  grid-area: 1 / 2 / span 2;
 }
 
 .cv-f2f {

@@ -305,7 +305,7 @@ export function ConverseTab() {
       ? `${t('converse.mic.stop')} · ${formatClock(mic.seconds)}`
       : busy
         ? t('converse.mic.wait')
-        : t('converse.mic.speak')
+        : `${t('converse.mic.speak')} · ${getLanguage(pref[side])?.native ?? pref[side]}`
 
   const picker = (side: Side) => (
     <LanguagePicker
