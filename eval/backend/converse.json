@@ -1,0 +1,82 @@
+[
+ {
+  "config": "Small + Opus-MT",
+  "run": 1,
+  "understanding": 2250,
+  "translating": 371,
+  "speaking": 9717,
+  "text": "ENGLISH → HINDI\n\nThe same month saw another airliner overrun a runway at Moshland and strike a wall killing 17.\n\nउसी महीने एक और हवाई जहाज़ ने मोशलैंड में एक रनवे को देखा और 17 की दीवार पर मार डाला ।\n\nPlay\nCopy"
+ },
+ {
+  "config": "Small + Opus-MT",
+  "run": 2,
+  "understanding": 2212,
+  "translating": 363,
+  "speaking": 9253,
+  "text": "ENGLISH → HINDI\n\nThe same month saw another airliner overrun a runway at Mashan and strike a wall killing 17.\n\nउसी महीने एक और हवाई जहाज़ ने ल्यूशनन पर एक रनवे देखा और 17 की दीवार पर हमला किया ।\n\nPlay\nCopy"
+ },
+ {
+  "config": "Small + Opus-MT",
+  "run": 3,
+  "understanding": 2182,
+  "translating": 360,
+  "speaking": 9320,
+  "text": "ENGLISH → HINDI\n\nThe same month saw another airliner overrun a runway at Mashan and strike a wall killing 17.\n\nउसी महीने एक और हवाई जहाज़ ने ल्यूशनन पर एक रनवे देखा और 17 की दीवार पर हमला किया ।\n\nPlay\nCopy"
+ },
+ {
+  "config": "Small + Opus-MT",
+  "run": 4,
+  "understanding": 2197,
+  "translating": 355,
+  "speaking": 9304,
+  "text": "ENGLISH → HINDI\n\nThe same month saw another airliner overrun a runway at Mashan and strike a wall killing 17.\n\nउसी महीने एक और हवाई जहाज़ ने ल्यूशनन पर एक रनवे देखा और 17 की दीवार पर हमला किया ।\n\nPlay\nCopy"
+ },
+ {
+  "config": "Small + Opus-MT",
+  "run": 5,
+  "understanding": 2258,
+  "translating": 351,
+  "speaking": 9519,
+  "text": "ENGLISH → HINDI\n\nThe same month saw another airliner overrun a runway at Moshland and strike a wall killing 17.\n\nउसी महीने एक और हवाई जहाज़ ने मोशलैंड में एक रनवे को देखा और 17 की दीवार पर मार डाला ।\n\nPlay\nCopy"
+ },
+ {
+  "config": "Turbo + NLLB-200",
+  "run": 1,
+  "understanding": 640,
+  "translating": 3122,
+  "speaking": 10385,
+  "text": "ENGLISH → HINDI\n\nThe same month saw another airliner overrun a runway at Moshan and strike a wall, killing 17.\n\nउसी महीने एक और विमान मोशन में एक रनवे पर चढ़ गया और दीवार पर टकरा गया, जिसमें 17 लोग मारे गए।\n\nPlay\nCopy"
+ },
+ {
+  "config": "Turbo + NLLB-200",
+  "run": 2,
+  "understanding": 725,
+  "translating": 3155,
+  "speaking": 10293,
+  "text": "ENGLISH → HINDI\n\nThe same month saw another airliner overrun a runway at Moshan and strike a wall, killing 17.\n\nउसी महीने एक और विमान मोशन में एक रनवे पर चढ़ गया और दीवार पर टकरा गया, जिसमें 17 लोग मारे गए।\n\nPlay\nCopy"
+ },
+ {
+  "config": "Turbo + NLLB-200",
+  "run": 3,
+  "understanding": 757,
+  "translating": 3143,
+  "speaking": 10358,
+  "text": "ENGLISH → HINDI\n\nThe same month saw another airliner overrun a runway at Moshan and strike a wall, killing 17.\n\nउसी महीने एक और विमान मोशन में एक रनवे पर चढ़ गया और दीवार पर टकरा गया, जिसमें 17 लोग मारे गए।\n\nPlay\nCopy"
+ },
+ {
+  "config": "Turbo + NLLB-200",
+  "run": 4,
+  "understanding": 668,
+  "translating": 3139,
+  "speaking": 10191,
+  "text": "ENGLISH → HINDI\n\nThe same month saw another airliner overrun a runway at Moshan and strike a wall, killing 17.\n\nउसी महीने एक और विमान मोशन में एक रनवे पर चढ़ गया और दीवार पर टकरा गया, जिसमें 17 लोग मारे गए।\n\nPlay\nCopy"
+ },
+ {
+  "config": "Turbo + NLLB-200",
+  "run": 5,
+  "understanding": 675,
+  "translating": 3179,
+  "speaking": 10266,
+  "text": "ENGLISH → HINDI\n\nThe same month saw another airliner overrun a runway at Moshan and strike a wall, killing 17.\n\nउसी महीने एक और विमान मोशन में एक रनवे पर चढ़ गया और दीवार पर टकरा गया, जिसमें 17 लोग मारे गए।\n\nPlay\nCopy"
+ }
+]

@@ -298,12 +298,14 @@ export function ConverseTab() {
     </div>
   )
 
+  // A model that just finished downloading still has to start, which stalls the page. Do not record during that.
+  const starting = !recording && (speech.status === 'loading' || speech.status === 'busy')
   const micDisabled = (side: Side) =>
-    !ready || busy || mic.state === 'starting' || mic.state === 'reading' || (recording && side !== activeSide)
+    !ready || busy || starting || mic.state === 'starting' || mic.state === 'reading' || (recording && side !== activeSide)
   const micLabel = (side: Side) =>
     recording && side === activeSide
       ? `${t('converse.mic.stop')} · ${formatClock(mic.seconds)}`
-      : busy
+      : busy || starting
         ? t('converse.mic.wait')
         : `${t('converse.mic.speak')} · ${getLanguage(pref[side])?.native ?? pref[side]}`
 
