@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
-import { languagesFor } from '../../engine/languages'
+import { getLanguage, languagesFor } from '../../engine/languages'
 import { getSpeechModel } from '../../engine/speech/models'
 import { LanguagePicker } from '../speech/LanguagePicker'
 import { ModelGate } from '../speech/ModelGate'
+import { pickAsrTier, recommendedAsrTier, type AsrTier } from '../onboarding/pack'
 import { formatClock, MAX_RECORD_SECONDS } from '../speech/audioInput'
 import { goTo, loadPref, savePref, setHandoff } from '../speech/handoff'
 import { useMicRecorder } from '../speech/useMicRecorder'
@@ -19,6 +20,7 @@ const TIERS = [
 ] as const
 const PREF = 'ov.listen'
 const LANGS = languagesFor('whisper')
+const dm = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
 
 export function ListenTab() {
   const t = useT()
@@ -26,9 +28,10 @@ export function ListenTab() {
   const bytes = useBytes()
   const speech = useSpeech()
   const { gpu } = useCapabilities()
-  const webgpu = !!gpu?.navigatorGpu
-  const [pref, setPref] = useState(() => loadPref(PREF, { tier: 'asr-tiny', lang: '', task: 'transcribe' as Task }))
+  const webgpu = !!gpu?.available
+  const [pref, setPref] = useState(() => loadPref(PREF, { tier: '' as AsrTier | '', lang: '', task: 'transcribe' as Task }))
   const [text, setText] = useState('')
+  const [heard, setHeard] = useState<string>()
   const [copied, setCopied] = useState(false)
   const [localError, setLocalError] = useState<string | null>(null)
   const [stopping, setStopping] = useState(false)
@@ -39,7 +42,11 @@ export function ListenTab() {
     setPref(next)
     savePref(PREF, next)
   }
-  const tier = pref.tier === 'asr-best' && !webgpu ? 'asr-tiny' : pref.tier
+  const caps = { webgpu, shaderF16: gpu?.shaderF16, memoryGB: dm }
+  const langs = [pref.lang || 'auto']
+  const picked = pickAsrTier(pref.tier, caps, langs)
+  const tier = picked === 'asr-best' && !webgpu ? recommendedAsrTier(caps, langs) : picked
+  const weak = pref.lang && pref.lang !== 'en' ? getLanguage(pref.lang)?.name ?? pref.lang : ''
   const model = getSpeechModel(tier)!
   const busy = speech.status === 'busy'
 
@@ -53,6 +60,7 @@ export function ListenTab() {
         task: pref.task,
       })
       setText(r.text)
+      setHeard(languagesFor('whisper').find((l) => l.whisper === r.language)?.code)
     } catch (e) {
       const m = e instanceof Error ? e.message : String(e)
       if (m !== 'cancelled') setLocalError(tr(m))
@@ -73,7 +81,7 @@ export function ListenTab() {
     setTimeout(() => setCopied(false), 1500)
   }
   const send = (to: 'translate' | 'speak') => {
-    setHandoff(to, { text, lang: pref.task === 'translate' ? 'en' : pref.lang || undefined })
+    setHandoff(to, { text, lang: pref.task === 'translate' ? 'en' : pref.lang || heard })
     goTo(to)
   }
 
@@ -93,7 +101,7 @@ export function ListenTab() {
               className="select"
               value={tier}
               disabled={!idle}
-              onChange={(e) => update({ tier: e.target.value })}
+              onChange={(e) => update({ tier: e.target.value as AsrTier })}
             >
               {TIERS.map((x) => {
                 const m = getSpeechModel(x.id)!
@@ -104,6 +112,9 @@ export function ListenTab() {
                 )
               })}
             </select>
+            {tier === 'asr-tiny' && weak && (
+              <p className="muted small" role="status">{t('listen.tinyWeak', { language: weak })}</p>
+            )}
           </div>
           <LanguagePicker
             label={t('listen.lang')}

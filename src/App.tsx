@@ -22,7 +22,7 @@ export default function App() {
   const render = (id: TabId): ReactNode => {
     switch (id) {
       case 'speak':
-        return <SpeakTab device={gpu?.navigatorGpu ? 'webgpu' : 'wasm'} />
+        return <SpeakTab device={!gpu || gpu.available ? 'webgpu' : 'wasm'} />
       case 'listen':
         return <Lazy><ListenTab /></Lazy>
       case 'translate':

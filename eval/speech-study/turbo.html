@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>turbo</title>
+<script type="module">
+import { pipeline, env } from '/tjs/transformers.min.js'
+env.allowLocalModels = false
+env.useBrowserCache = false
+env.remoteHost = location.origin + '/models/'
+env.remotePathTemplate = '{model}/'
+env.backends.onnx.wasm.wasmPaths = location.origin + '/ort-tjs/'
+let pipe
+window.load = async () => {
+  const q = 'q4f16' // same files and dtypes as src/engine/speech/models.ts asr-best
+  pipe = await pipeline('automatic-speech-recognition', 'turbo', { device: 'webgpu', dtype: { encoder_model: q, decoder_model_merged: q } })
+}
+window.run = async (url, language) => {
+  const ctx = new OfflineAudioContext(1, 1, 16000)
+  const x = (await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer())).getChannelData(0)
+  const t = performance.now()
+  const r = await pipe(x, { language, task: 'transcribe', chunk_length_s: 30, stride_length_s: 5 })
+  return { text: r.text.trim(), time_s: (performance.now() - t) / 1000 }
+}
+window.ready = true
+</script>

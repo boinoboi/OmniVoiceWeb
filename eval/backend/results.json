@@ -1,0 +1,301 @@
+{
+ "date": "2026-12-31T16:27:33.141Z",
+ "browser": "Chrome/159.0.8154.112",
+ "runs": 5,
+ "adapter": {
+  "vendor": "nvidia",
+  "arch": "blackwell",
+  "desc": "",
+  "f16": true
+ },
+ "rows": [
+  {
+   "model": "whisper-base",
+   "device": "wasm",
+   "threads": 1,
+   "loadMs": 906.9850000143051,
+   "firstMs": 1998.8050000071526,
+   "runsMs": [
+    1917.8899999856949,
+    1935.1150000095367,
+    1919.1599999666214,
+    1919.6150000095367,
+    1917.8650000095367
+   ],
+   "medianMs": 1919.1599999666214,
+   "audioS": 7.44,
+   "text": " The two compounds react with one another to form crystals that may block kidney function researchers at the university said.",
+   "isolated": true
+  },
+  {
+   "model": "whisper-base",
+   "device": "wasm",
+   "threads": 4,
+   "loadMs": 886.8850000500679,
+   "firstMs": 975.7299999594688,
+   "runsMs": [
+    845.875,
+    818.0699999928474,
+    813.1400000452995,
+    818.7999999523163,
+    848.9150000214577
+   ],
+   "medianMs": 818.7999999523163,
+   "audioS": 7.44,
+   "text": " The two compounds react with one another to form crystals that may block kidney function researchers at the university said.",
+   "isolated": true
+  },
+  {
+   "model": "whisper-base",
+   "device": "wasm",
+   "threads": 8,
+   "loadMs": 905.9399999976158,
+   "firstMs": 959.5250000357628,
+   "runsMs": [
+    689.8649999499321,
+    670.8300000429153,
+    683.0249999761581,
+    674.9900000095367,
+    665.3500000238419
+   ],
+   "medianMs": 674.9900000095367,
+   "audioS": 7.44,
+   "text": " The two compounds react with one another to form crystals that may block kidney function researchers at the university said.",
+   "isolated": true
+  },
+  {
+   "model": "whisper-base",
+   "device": "webgpu",
+   "threads": null,
+   "loadMs": 1150.8700000047684,
+   "firstMs": 4049.564999997616,
+   "runsMs": [
+    3464.7849999666214,
+    3476.264999985695,
+    3549.175000011921,
+    3464.25,
+    3467.939999997616
+   ],
+   "medianMs": 3467.939999997616,
+   "audioS": 7.44,
+   "text": " The two compounds react with one another to form crystals that may block kidney function researchers at the university said.",
+   "isolated": true
+  },
+  {
+   "model": "whisper-small",
+   "device": "wasm",
+   "threads": 1,
+   "loadMs": 1363.4950000047684,
+   "firstMs": 6118.160000026226,
+   "runsMs": [
+    6002.680000007153,
+    6026.569999992847,
+    6007.629999995232,
+    5986.259999990463,
+    6059.34500002861
+   ],
+   "medianMs": 6007.629999995232,
+   "audioS": 7.44,
+   "text": " The two compounds react with one another to form crystals that may block kidney function researchers at the university said.",
+   "isolated": true
+  },
+  {
+   "model": "whisper-small",
+   "device": "wasm",
+   "threads": 4,
+   "loadMs": 1413.125,
+   "firstMs": 2298.725000023842,
+   "runsMs": [
+    2132.8299999833107,
+    2127.0799999833107,
+    2130.9950000047684,
+    2177.949999988079,
+    2159.8800000548363
+   ],
+   "medianMs": 2132.8299999833107,
+   "audioS": 7.44,
+   "text": " The two compounds react with one another to form crystals that may block kidney function researchers at the university said.",
+   "isolated": true
+  },
+  {
+   "model": "whisper-small",
+   "device": "wasm",
+   "threads": 8,
+   "loadMs": 1426.7150000333786,
+   "firstMs": 1797.5999999642372,
+   "runsMs": [
+    1652.4050000309944,
+    1642.539999961853,
+    1628.8700000047684,
+    1666.6550000309944,
+    1674.925000011921
+   ],
+   "medianMs": 1652.4050000309944,
+   "audioS": 7.44,
+   "text": " The two compounds react with one another to form crystals that may block kidney function researchers at the university said.",
+   "isolated": true
+  },
+  {
+   "model": "whisper-small",
+   "device": "webgpu",
+   "threads": null,
+   "loadMs": 1797.4399999976158,
+   "firstMs": 8918.17000001669,
+   "runsMs": [
+    8658.269999980927,
+    8752.024999976158,
+    8779.835000038147,
+    8755.219999969006,
+    8706.990000009537
+   ],
+   "medianMs": 8752.024999976158,
+   "audioS": 7.44,
+   "text": " The two compounds react with one another to form crystals that may block kidney function researchers at the university said.",
+   "isolated": true
+  },
+  {
+   "model": "opus-mt-en-hi",
+   "device": "wasm",
+   "threads": 1,
+   "loadMs": 850.3799999952316,
+   "firstMs": 404.80500000715256,
+   "runsMs": [
+    334.8799999952316,
+    316.82499998807907,
+    301.67500001192093,
+    337.8400000333786,
+    310.19999998807907
+   ],
+   "medianMs": 316.82499998807907,
+   "audioS": null,
+   "text": "कृपया मुझे कल शाम तक रिपोर्ट भेजें, क्योंकि बैठक नौ बजे शुरू होती है.",
+   "isolated": true
+  },
+  {
+   "model": "opus-mt-en-hi",
+   "device": "wasm",
+   "threads": 4,
+   "loadMs": 846.9850000143051,
+   "firstMs": 328.9150000214577,
+   "runsMs": [
+    252.22999995946884,
+    251.0600000023842,
+    242.80000001192093,
+    238.75499999523163,
+    247.9399999976158
+   ],
+   "medianMs": 247.9399999976158,
+   "audioS": null,
+   "text": "कृपया मुझे कल शाम तक रिपोर्ट भेजें, क्योंकि बैठक नौ बजे शुरू होती है.",
+   "isolated": true
+  },
+  {
+   "model": "opus-mt-en-hi",
+   "device": "wasm",
+   "threads": 8,
+   "loadMs": 861.2649999856949,
+   "firstMs": 404.55000001192093,
+   "runsMs": [
+    256.8949999809265,
+    228.3850000500679,
+    245.47999995946884,
+    238.29000002145767,
+    232.25
+   ],
+   "medianMs": 238.29000002145767,
+   "audioS": null,
+   "text": "कृपया मुझे कल शाम तक रिपोर्ट भेजें, क्योंकि बैठक नौ बजे शुरू होती है.",
+   "isolated": true
+  },
+  {
+   "model": "opus-mt-en-hi",
+   "device": "webgpu",
+   "threads": null,
+   "loadMs": 1064.3500000238419,
+   "firstMs": 2191.4099999666214,
+   "runsMs": [
+    2035.0800000429153,
+    2150.6349999904633,
+    1969.8199999928474,
+    1981.050000011921,
+    1994.1599999666214
+   ],
+   "medianMs": 1994.1599999666214,
+   "audioS": null,
+   "text": "कृपया मुझे कल शाम तक रिपोर्ट भेजें, क्योंकि बैठक नौ बजे शुरू होती है.",
+   "isolated": true
+  },
+  {
+   "model": "nllb-200-600M",
+   "device": "wasm",
+   "threads": 1,
+   "loadMs": 2790.8550000190735,
+   "firstMs": 2802.4049999713898,
+   "runsMs": [
+    2718.2800000309944,
+    2654.5699999928474,
+    2689.5,
+    2669.860000014305,
+    2655.724999964237
+   ],
+   "medianMs": 2669.860000014305,
+   "audioS": null,
+   "text": "कृपया मुझे कल शाम तक रिपोर्ट भेजें, क्योंकि बैठक नौ बजे शुरू होती है।",
+   "isolated": true
+  },
+  {
+   "model": "nllb-200-600M",
+   "device": "wasm",
+   "threads": 4,
+   "loadMs": 2797.139999985695,
+   "firstMs": 2159.1800000071526,
+   "runsMs": [
+    2030.464999973774,
+    2022.2300000190735,
+    2022.7099999785423,
+    2016.2599999904633,
+    2023.6150000095367
+   ],
+   "medianMs": 2022.7099999785423,
+   "audioS": null,
+   "text": "कृपया मुझे कल शाम तक रिपोर्ट भेजें, क्योंकि बैठक नौ बजे शुरू होती है।",
+   "isolated": true
+  },
+  {
+   "model": "nllb-200-600M",
+   "device": "wasm",
+   "threads": 8,
+   "loadMs": 2833.975000023842,
+   "firstMs": 2086.6949999928474,
+   "runsMs": [
+    1922.589999973774,
+    1915.625,
+    2010.8300000429153,
+    1995.5649999976158,
+    1944.324999988079
+   ],
+   "medianMs": 1944.324999988079,
+   "audioS": null,
+   "text": "कृपया मुझे कल शाम तक रिपोर्ट भेजें, क्योंकि बैठक नौ बजे शुरू होती है।",
+   "isolated": true
+  },
+  {
+   "model": "nllb-200-600M",
+   "device": "webgpu",
+   "threads": null,
+   "loadMs": 3430,
+   "firstMs": 5897.120000004768,
+   "runsMs": [
+    5547.054999947548,
+    5587.225000023842,
+    5617.589999973774,
+    5698.225000023842,
+    5564.285000026226
+   ],
+   "medianMs": 5587.225000023842,
+   "audioS": null,
+   "text": "कृपया मुझे कल शाम तक रिपोर्ट भेजें, क्योंकि बैठक नौ बजे शुरू होती है।",
+   "isolated": true
+  }
+ ]
+}

@@ -1,0 +1,1062 @@
+{
+  "seed": 20260101,
+  "bootstrap_resamples": 10000,
+  "ci": "95% percentile bootstrap over sentences",
+  "normalisation": {
+    "asr": "NFC, lowercase, every Unicode P* punctuation char (incl. danda U+0964/U+0965) -> space, collapse spaces. WER on words, CER on characters (spaces kept).",
+    "mt": "NFC, strip outer whitespace; case and punctuation kept; sacreBLEU default BLEU (13a) and chrF++ (word_order=2).",
+    "loop": "output word 3-gram repeated >= 4x, or output words > 3x reference words + 10",
+    "failure": "translate/transcribe threw; output counted as empty and kept in scores"
+  },
+  "run_meta": {
+    "node": "v26.13.0",
+    "transformers": "4.3.0",
+    "onnxruntime_node": "1.30.0",
+    "cpu_model": "Intel(R) Core(TM) i9-14900K",
+    "logical_cpus": 32,
+    "device": "wasm",
+    "threads_cap": 12,
+    "n_ids": 100,
+    "ids": [
+      "1660",
+      "1661",
+      "1665",
+      "1666",
+      "1667",
+      "1668",
+      "1669",
+      "1670",
+      "1672",
+      "1673",
+      "1674",
+      "1675",
+      "1676",
+      "1677",
+      "1678",
+      "1679",
+      "1680",
+      "1681",
+      "1683",
+      "1684",
+      "1685",
+      "1687",
+      "1689",
+      "1691",
+      "1692",
+      "1694",
+      "1695",
+      "1698",
+      "1700",
+      "1701",
+      "1702",
+      "1703",
+      "1706",
+      "1708",
+      "1709",
+      "1710",
+      "1711",
+      "1712",
+      "1713",
+      "1714",
+      "1716",
+      "1717",
+      "1718",
+      "1719",
+      "1720",
+      "1721",
+      "1722",
+      "1723",
+      "1724",
+      "1728",
+      "1729",
+      "1730",
+      "1732",
+      "1734",
+      "1736",
+      "1737",
+      "1738",
+      "1739",
+      "1740",
+      "1741",
+      "1742",
+      "1743",
+      "1744",
+      "1745",
+      "1746",
+      "1747",
+      "1748",
+      "1750",
+      "1751",
+      "1752",
+      "1753",
+      "1754",
+      "1755",
+      "1757",
+      "1758",
+      "1759",
+      "1760",
+      "1761",
+      "1762",
+      "1763",
+      "1764",
+      "1765",
+      "1766",
+      "1767",
+      "1768",
+      "1769",
+      "1770",
+      "1771",
+      "1772",
+      "1773",
+      "1774",
+      "1776",
+      "1778",
+      "1779",
+      "1780",
+      "1784",
+      "1785",
+      "1787",
+      "1788",
+      "1789"
+    ],
+    "dataset": "google/fleurs test split (data/en_us, data/hi_in, data/mr_in); raw_transcription used as reference",
+    "asr_models": [
+      {
+        "system": "asr-tiny",
+        "model_id": "asr-tiny",
+        "hf_id": "onnx-community/whisper-base",
+        "dtype": "q8",
+        "label": "Whisper Base (fast)"
+      },
+      {
+        "system": "asr-standard",
+        "model_id": "asr-standard",
+        "hf_id": "onnx-community/whisper-small",
+        "dtype": "q8",
+        "label": "Whisper Small (balanced)"
+      }
+    ],
+    "mt_models": {
+      "opus": {
+        "hf_pattern": "Xenova/opus-mt-{src}-{tgt}",
+        "dtype": "q8",
+        "label": "Opus-MT (lite, per pair)"
+      },
+      "nllb": {
+        "hf_id": "Xenova/nllb-200-distilled-600M",
+        "dtype": "q8"
+      }
+    },
+    "unsupported": [
+      {
+        "engine": "opus",
+        "direction": "en-mr",
+        "reason": "app routeTranslation(en,mr,opus) returns null"
+      },
+      {
+        "engine": "opus",
+        "direction": "mr-en",
+        "reason": "app routeTranslation(mr,en,opus) returns null"
+      }
+    ],
+    "clip_bytes": {
+      "en": 65630120,
+      "hi": 74966440,
+      "mr": 87722920
+    }
+  },
+  "asr": [
+    {
+      "system": "asr-tiny",
+      "model_id": "asr-tiny",
+      "hf_id": "onnx-community/whisper-base",
+      "dtype": "q8",
+      "lang": "en",
+      "n": 100,
+      "wer": {
+        "point": 0.10390763765541741,
+        "ci95": [
+          0.08302873597048897,
+          0.12675592097523006
+        ]
+      },
+      "cer": {
+        "point": 0.045856056532759815,
+        "ci95": [
+          0.03487789825879454,
+          0.058380785938095994
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 0,
+      "time_per_clip_s_mean": 1.1809270000000003,
+      "time_per_clip_s_median": 1.1627,
+      "clip_duration_s_mean": 10.253799999999998,
+      "rtf_cpu": 0.11516969318691611
+    },
+    {
+      "system": "asr-tiny",
+      "model_id": "asr-tiny",
+      "hf_id": "onnx-community/whisper-base",
+      "dtype": "q8",
+      "lang": "hi",
+      "n": 100,
+      "wer": {
+        "point": 1.6751937984496124,
+        "ci95": [
+          1.3637069701125744,
+          2.035468401391655
+        ]
+      },
+      "cer": {
+        "point": 1.5134565878773696,
+        "ci95": [
+          1.2280687133224875,
+          1.8533176926552644
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 14,
+      "time_per_clip_s_mean": 3.542392,
+      "time_per_clip_s_median": 2.22745,
+      "clip_duration_s_mean": 11.7126,
+      "rtf_cpu": 0.30244283933541655
+    },
+    {
+      "system": "asr-tiny",
+      "model_id": "asr-tiny",
+      "hf_id": "onnx-community/whisper-base",
+      "dtype": "q8",
+      "lang": "mr",
+      "n": 100,
+      "wer": {
+        "point": 1.5799485861182518,
+        "ci95": [
+          1.2430966489655275,
+          2.019948250303082
+        ]
+      },
+      "cer": {
+        "point": 1.2112805578971568,
+        "ci95": [
+          1.0268367719698526,
+          1.4729071184687998
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 6,
+      "time_per_clip_s_mean": 2.5622730000000002,
+      "time_per_clip_s_median": 2.1284,
+      "clip_duration_s_mean": 13.705800000000002,
+      "rtf_cpu": 0.18694808037473185
+    },
+    {
+      "system": "asr-standard",
+      "model_id": "asr-standard",
+      "hf_id": "onnx-community/whisper-small",
+      "dtype": "q8",
+      "lang": "en",
+      "n": 100,
+      "wer": {
+        "point": 0.06483126110124333,
+        "ci95": [
+          0.049842802293148566,
+          0.0807342298706479
+        ]
+      },
+      "cer": {
+        "point": 0.026653352792073124,
+        "ci95": [
+          0.019161977151147994,
+          0.03527440685868063
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 0,
+      "time_per_clip_s_mean": 2.162104,
+      "time_per_clip_s_median": 2.1483,
+      "clip_duration_s_mean": 10.253799999999998,
+      "rtf_cpu": 0.21085880356550743
+    },
+    {
+      "system": "asr-standard",
+      "model_id": "asr-standard",
+      "hf_id": "onnx-community/whisper-small",
+      "dtype": "q8",
+      "lang": "hi",
+      "n": 100,
+      "wer": {
+        "point": 0.8337209302325581,
+        "ci95": [
+          0.6642929699133451,
+          1.038910120913548
+        ]
+      },
+      "cer": {
+        "point": 0.4941103050159919,
+        "ci95": [
+          0.36488584968739507,
+          0.640824967426754
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 8,
+      "time_per_clip_s_mean": 6.417516000000001,
+      "time_per_clip_s_median": 4.7688500000000005,
+      "clip_duration_s_mean": 11.7126,
+      "rtf_cpu": 0.5479155780953845
+    },
+    {
+      "system": "asr-standard",
+      "model_id": "asr-standard",
+      "hf_id": "onnx-community/whisper-small",
+      "dtype": "q8",
+      "lang": "mr",
+      "n": 100,
+      "wer": {
+        "point": 1.3434447300771208,
+        "ci95": [
+          1.160295812665481,
+          1.580601393069807
+        ]
+      },
+      "cer": {
+        "point": 0.5570541803969653,
+        "ci95": [
+          0.450801876944535,
+          0.6872566785147038
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 6,
+      "time_per_clip_s_mean": 7.011906,
+      "time_per_clip_s_median": 5.5402000000000005,
+      "clip_duration_s_mean": 13.705800000000002,
+      "rtf_cpu": 0.5116013658451166
+    }
+  ],
+  "mt": [
+    {
+      "key": "opus|en-hi",
+      "engine": "opus",
+      "direction": "en-hi",
+      "n": 100,
+      "chrf_pp": {
+        "point": 27.926701560683252,
+        "ci95": [
+          25.373177712176176,
+          30.480039169384625
+        ]
+      },
+      "bleu": {
+        "point": 10.187811622261666,
+        "ci95": [
+          8.10175266106188,
+          12.353975574486364
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 0,
+      "time_per_sentence_s_mean": 0.686707,
+      "time_per_sentence_s_median": 0.6649499999999999
+    },
+    {
+      "key": "opus|hi-en",
+      "engine": "opus",
+      "direction": "hi-en",
+      "n": 100,
+      "chrf_pp": {
+        "point": 40.831598570262464,
+        "ci95": [
+          38.355189508996425,
+          43.292573218399774
+        ]
+      },
+      "bleu": {
+        "point": 16.80432988110094,
+        "ci95": [
+          13.836181178054415,
+          19.915748599977636
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 0,
+      "time_per_sentence_s_mean": 0.7471420000000002,
+      "time_per_sentence_s_median": 0.7491
+    },
+    {
+      "key": "nllb|en-hi",
+      "engine": "nllb",
+      "direction": "en-hi",
+      "n": 100,
+      "chrf_pp": {
+        "point": 50.11081597419835,
+        "ci95": [
+          47.06880273361217,
+          52.98979619715852
+        ]
+      },
+      "bleu": {
+        "point": 26.245264607869487,
+        "ci95": [
+          22.135450865526202,
+          29.43476546240735
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 2,
+      "time_per_sentence_s_mean": 5.5704189999999985,
+      "time_per_sentence_s_median": 4.8595500000000005
+    },
+    {
+      "key": "nllb|en-mr",
+      "engine": "nllb",
+      "direction": "en-mr",
+      "n": 100,
+      "chrf_pp": {
+        "point": 41.65950851749602,
+        "ci95": [
+          39.01808605624446,
+          44.19313761583541
+        ]
+      },
+      "bleu": {
+        "point": 11.072918286293877,
+        "ci95": [
+          8.891871261809252,
+          13.219334515648686
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 0,
+      "time_per_sentence_s_mean": 4.971205,
+      "time_per_sentence_s_median": 4.60285
+    },
+    {
+      "key": "nllb|hi-en",
+      "engine": "nllb",
+      "direction": "hi-en",
+      "n": 100,
+      "chrf_pp": {
+        "point": 60.5886472788316,
+        "ci95": [
+          58.08023450068243,
+          63.184200631604924
+        ]
+      },
+      "bleu": {
+        "point": 35.64592036314288,
+        "ci95": [
+          32.2324765623035,
+          39.15864656451578
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 0,
+      "time_per_sentence_s_mean": 4.0563780000000005,
+      "time_per_sentence_s_median": 3.8552
+    },
+    {
+      "key": "nllb|mr-en",
+      "engine": "nllb",
+      "direction": "mr-en",
+      "n": 100,
+      "chrf_pp": {
+        "point": 57.0595128176007,
+        "ci95": [
+          54.318762794719234,
+          59.634293712332905
+        ]
+      },
+      "bleu": {
+        "point": 32.25437464685475,
+        "ci95": [
+          28.886781101178226,
+          35.530666905411884
+        ]
+      },
+      "failures": 0,
+      "empty_outputs": 0,
+      "repetition_loops": 0,
+      "time_per_sentence_s_mean": 3.9795480000000008,
+      "time_per_sentence_s_median": 3.6981
+    }
+  ],
+  "unsupported": [
+    {
+      "engine": "opus",
+      "direction": "en-mr",
+      "reason": "app routeTranslation(en,mr,opus) returns null"
+    },
+    {
+      "engine": "opus",
+      "direction": "mr-en",
+      "reason": "app routeTranslation(mr,en,opus) returns null"
+    }
+  ],
+  "cascade": [
+    {
+      "pair": "hi-en",
+      "n": 100,
+      "cascade_asr_small_to_nllb": {
+        "chrf_pp": {
+          "point": 23.950579538340723,
+          "ci95": [
+            19.740162348358606,
+            28.770027415248666
+          ]
+        },
+        "failures": 0,
+        "empty_outputs": 0,
+        "repetition_loops": 9,
+        "asr_failures": 0
+      },
+      "text_input_nllb": {
+        "chrf_pp": {
+          "point": 60.5886472788316,
+          "ci95": [
+            58.08023450068243,
+            63.184200631604924
+          ]
+        },
+        "failures": 0,
+        "empty_outputs": 0,
+        "repetition_loops": 0
+      },
+      "delta_cascade_minus_text_chrf_pp": {
+        "point": -36.63806774049088,
+        "ci95": [
+          -41.57066810401815,
+          -31.284057554788525
+        ]
+      }
+    },
+    {
+      "pair": "mr-en",
+      "n": 100,
+      "cascade_asr_small_to_nllb": {
+        "chrf_pp": {
+          "point": 19.34188261933168,
+          "ci95": [
+            16.8435461197868,
+            21.93093294728094
+          ]
+        },
+        "failures": 0,
+        "empty_outputs": 0,
+        "repetition_loops": 12,
+        "asr_failures": 0
+      },
+      "text_input_nllb": {
+        "chrf_pp": {
+          "point": 57.0595128176007,
+          "ci95": [
+            54.318762794719234,
+            59.634293712332905
+          ]
+        },
+        "failures": 0,
+        "empty_outputs": 0,
+        "repetition_loops": 0
+      },
+      "delta_cascade_minus_text_chrf_pp": {
+        "point": -37.71763019826902,
+        "ci95": [
+          -41.00225382743594,
+          -34.20958001643865
+        ]
+      }
+    }
+  ],
+  "error_analysis": {
+    "asr_worst5_by_wer": {
+      "asr-tiny|en": [
+        {
+          "id": "1779",
+          "wer": 0.6875,
+          "ref": "The announcement was made after Trump had a phone conversation with Turkish President Recep Tayyip Erdoğan.",
+          "hyp": "The announcement was made after Trump had a phone conversation with President Turgus, President, was that the type we had at the moment?",
+          "error": ""
+        },
+        {
+          "id": "1736",
+          "wer": 0.5556,
+          "ref": "Rolando Mendoza fired his M16 rifle at the tourists.",
+          "hyp": "Rolando meant those of fire his M16 rifle at the tourist.",
+          "error": ""
+        },
+        {
+          "id": "1669",
+          "wer": 0.4286,
+          "ref": "Police superintendent Chandra Shekhar Solanki said the accused appeared in court with covered faces.",
+          "hyp": "Police superintendent Shana Shankhar Solansky said he accused the peer in court with covered faces.",
+          "error": ""
+        },
+        {
+          "id": "1724",
+          "wer": 0.4091,
+          "ref": "Its renown for being an epicenter of luxury began in about 400 A.D. and lasted up until about 1100 A.D.",
+          "hyp": "This re now for being an epicenter of luxury, we gained in about 400 AD and lasted up until about 1100 AD.",
+          "error": ""
+        },
+        {
+          "id": "1758",
+          "wer": 0.4091,
+          "ref": "The archipelago lies 120 km north of the Peninsula. The largest is King George Island with the settlement of Villa Las Estrellas.",
+          "hyp": "There are keep palicles ice 120 kilometers north of peninsula. The largest is King George Island with the settlement of Villa La Cisteria.",
+          "error": ""
+        }
+      ],
+      "asr-tiny|hi": [
+        {
+          "id": "1736",
+          "wer": 12.25,
+          "ref": "रोलैंडो मेंडोज़ा ने अपनी M16 राइफल से पर्यटकों के ऊपर फायर किया।",
+          "hyp": "अप्रो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो लो ल",
+          "error": ""
+        },
+        {
+          "id": "1755",
+          "wer": 11.3,
+          "ref": "एक बम गवर्नर जनरल के कार्यालय के बाहर फटा था.",
+          "hyp": "1 bomb gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gvrn gv",
+          "error": ""
+        },
+        {
+          "id": "1721",
+          "wer": 7.7895,
+          "ref": "1963 में बाँध बनने के बाद, मौसमी बाढ़ जो पूरे नदी में तलछट फैला देगी वह रुक गई थी.",
+          "hyp": "1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-1937-",
+          "error": ""
+        },
+        {
+          "id": "1723",
+          "wer": 7.4138,
+          "ref": "1889 में यह बंदरगाह कुख्यात नौसैनिक गतिरोध का ठिकाना था उस समय जर्मनी, अमेरिका और ब्रिटेन के सात जहाजों ने इस बंदरगाह से जाने से इनकार कर दिया था.",
+          "hyp": "1819-1919-1919-1919-1919-1919-1919-1919-1919-1919-1919-1919-1919-1919-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-19-",
+          "error": ""
+        },
+        {
+          "id": "1773",
+          "wer": 7.0385,
+          "ref": "नींद की रुकावट आपके सामान्य नींद की अवधि के दौरान आपको जगाने की प्रक्रिया है और थोड़े समय बाद (10-60 मिनट) यह चली जाती है ।",
+          "hyp": "Neendaki Rukawad, apke samanne neendaki abdhi ke dhoran, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai, apke jagane ki prakliya hai,",
+          "error": ""
+        }
+      ],
+      "asr-tiny|mr": [
+        {
+          "id": "1692",
+          "wer": 18.5,
+          "ref": "जपानच्या अणू एजन्सी नुसार, प्रकल्पामध्ये किरणोत्सारी सिजीयम आणि आयोडीन आढळून आलेले आहे.",
+          "hyp": "Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan, Japan,",
+          "error": ""
+        },
+        {
+          "id": "1765",
+          "wer": 13.875,
+          "ref": "1537 मध्ये असुनसिऑनची स्थापना झाल्यापासून, पराग्वेने आपले स्वदेशी लोकं आणि ओळख टिकवून ठेवण्यात यशस्वी झाला आहे.",
+          "hyp": "15.7.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.19.",
+          "error": ""
+        },
+        {
+          "id": "1712",
+          "wer": 8.88,
+          "ref": "1966 पासून सुंदरबन वन्यजीव अभयारण्य आहे आणि असा कयास आहे की इथे या भागात आत्ता 400 बंगाली वाघ आणि जवळपास 30,000 ठिपक्यांची हरणे आहेत.",
+          "hyp": "1.6.8.8.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.10.",
+          "error": ""
+        },
+        {
+          "id": "1670",
+          "wer": 5.6154,
+          "ref": "\"त्यांचे औष्णिक वर्तन, नेहमी तापमान स्थिर ठेवणाऱ्या पृथ्वीवरील मोठ्या गुहांसारखे नाही, पण त्या म्हणजे जमिनीतील खोल भोके असल्यामुळे ते स्थिर असते,\"\" असे फ्लॅगस्टॉप, अॅरिझोना येथील नॉर्दन अॅरिझोना विद्यापीठाच्या युनायटेड स्टेट्स जिओलॉजिकल सर्व्हे (USGS) अॅस्ट्रोजीऑलॉजी गटाच्या ग्लेन कशिंग यांनी सांगितले.\"",
+          "hyp": "10. Aosunik vartan nehmi tapman sthir.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S. U.S.",
+          "error": ""
+        },
+        {
+          "id": "1769",
+          "wer": 3.913,
+          "ref": "तिसऱ्या शतकात इ.स.पू. इजिप्शियन लोकांनी निर्माण केलेले, ग्रेट पिरॅमिड हे मृत फराओहच्या सन्मानार्थ निर्माण केलेल्या अनेक मोठ्या पिरॅमिड रचनांपैकी 1 आहे.",
+          "hyp": "30 ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndagat, ndag",
+          "error": ""
+        }
+      ],
+      "asr-standard|en": [
+        {
+          "id": "1737",
+          "wer": 0.4167,
+          "ref": "Lions are the most social cats, living in large groups called prides.",
+          "hyp": "I enter the most social cat's living in large groups called Pride.",
+          "error": ""
+        },
+        {
+          "id": "1724",
+          "wer": 0.3636,
+          "ref": "Its renown for being an epicenter of luxury began in about 400 A.D. and lasted up until about 1100 A.D.",
+          "hyp": "It's renowned for being an epicenter of luxury. It began in about 400 AD and lasted up until about 1100 AD.",
+          "error": ""
+        },
+        {
+          "id": "1750",
+          "wer": 0.3333,
+          "ref": "The find also grants insight into the evolution of feathers in birds.",
+          "hyp": "The find also grabs the inside into the evolution of feathers and birds.",
+          "error": ""
+        },
+        {
+          "id": "1776",
+          "wer": 0.3333,
+          "ref": "Through the night between 150 and 200 copies were made, now known as \"Dunlap broadsides\".",
+          "hyp": "For the night between 150 and 200 copies were made now known as the Inlap Broad Sides.",
+          "error": ""
+        },
+        {
+          "id": "1753",
+          "wer": 0.2439,
+          "ref": "While this is often only an inaccurate stereotype, the best way to get along in Paris still is to be on your best behavior, acting like someone who is \"bien élevé\" (well brought up). It will make getting about considerably easier.",
+          "hyp": "While it is often an inaccurate stereotype, the best way to get along in Paris is to still be on your best behavior, acting like somebody who is beyond ill-be, well brought up. It would make getting around about considerably easier.",
+          "error": ""
+        }
+      ],
+      "asr-standard|hi": [
+        {
+          "id": "1721",
+          "wer": 7.7895,
+          "ref": "1963 में बाँध बनने के बाद, मौसमी बाढ़ जो पूरे नदी में तलछट फैला देगी वह रुक गई थी.",
+          "hyp": "अगर तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो तो �",
+          "error": ""
+        },
+        {
+          "id": "1718",
+          "wer": 4.7241,
+          "ref": "ऐसी कोई वैश्विक परिभाषा नहीं है जिसके लिए निर्मित सामान एंटीक होते हैं. कुछ कर एजेंसियाँ 100 साल से पुराने सामान को एंटीक के तौर पर परिभाषित करती हैं.",
+          "hyp": "आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� प आ� आ� �",
+          "error": ""
+        },
+        {
+          "id": "1681",
+          "wer": 3.4615,
+          "ref": "हालाँकि यह अकेला नहीं है, प्रयोग करना, और प्रयोग एक ऐसा परीक्षण होता है जिसका इस्तेमाल करके एक या इससे ज़्यादा संभावित परिकल्पनाओं को ख़त्म करने, सवाल करने, और अवलोकन करने से भी वैज्ञानिक शोध को मार्गदर्शन मिलता है.",
+          "hyp": "आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� प आ� आ� प आ� आ� आ� आ� आ� प आ� आ� आ� आ� प आ� आ� आ� प आ� प आ� प आ� �",
+          "error": ""
+        },
+        {
+          "id": "1722",
+          "wer": 3.2963,
+          "ref": "इस साल की शुरुआत में 53 साल के कुओमो ने अपना शासनकाल शुरू किया और पिछले महीने समलैंगिक विवाह को वैध बनाने वाले बिल पर हस्ताक्षर किए.",
+          "hyp": "अद्री बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद बाद ब",
+          "error": ""
+        },
+        {
+          "id": "1730",
+          "wer": 2.8718,
+          "ref": "इंटर-डिस्ट्रिक्ट बस स्टेशन (जो नदी के उस पार है) से दिन भर बसें चलती हैं, हालांकि ज़्यादातर, खास कर पूर्व और जाकार/बुमतांग की ओर जाने वाली बसें सुबह 06:30 और 07:30 के बीच जाती हैं.",
+          "hyp": "अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी अदी द़ा दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर दर �",
+          "error": ""
+        }
+      ],
+      "asr-standard|mr": [
+        {
+          "id": "1770",
+          "wer": 11.4167,
+          "ref": "हे बुद्धिसंगत वाटते, कारण पृथ्वीला ती फिरत असल्यासारखे वाटत नाही, वाटते का?",
+          "hyp": "आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आप आ� आ� आ� आ� आप आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� प आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ� आ प आ� आ प आ� आ प आ� आ प आ प आ� प आ� �",
+          "error": ""
+        },
+        {
+          "id": "1723",
+          "wer": 5.88,
+          "ref": "हे बंदर 1889 मध्ये घडलेल्या कुख्यात नाविक घटना घडली हे स्थान आहे जेव्हा जर्मनीच्या, अमेरिकेच्या आणि ब्रिटनच्या 7 जहाजांनी आपले बंदर सोडण्यास नकार दिला होता.",
+          "hyp": "आप दर अपना दर दर दर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर पर प",
+          "error": ""
+        },
+        {
+          "id": "1709",
+          "wer": 5.0,
+          "ref": "या अहवालात इराकच्या बाबतीत एक्झिक्युटीवच्या वर्तमान धोरणाच्या जवळपास प्रत्येक पैलूवर प्रखर टीका करण्यात आली आहे आणि दिशा तत्काळ बदलण्याचं आवाहन केलं आहे.",
+          "hyp": "या अवालात अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद अद �",
+          "error": ""
+        },
+        {
+          "id": "1684",
+          "wer": 4.6842,
+          "ref": "अपिया ही सामोआ ची राजधानी आहे. हे शहर उपोलू बेटावर आहे आणि याची लोकसंख्या फक्त 40000 च्या आत आहे.",
+          "hyp": "अप्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प्या प",
+          "error": ""
+        },
+        {
+          "id": "1753",
+          "wer": 2.5294,
+          "ref": "\"सहसा हे केवळ चुकीचे स्टिरिओटाइप असते, तरीही पॅरिसमध्ये राहण्याचा उत्तम मार्ग म्हणजे तुम्ही सर्वोत्कृष्ट वर्तणूक करणे आणि \"\"बेन एलेव्ह\"\" (चांगले संगोपन झालेले) अशा एखाद्या व्यक्तीसारखे वागण्याचा अभिनय करणे. हे एखादी गोष्ट मिळविणे सोपे करेल.\"",
+          "hyp": "तर रहाने चा उत्तम नाद, मनजे तुनी सर्वोट्क्रष्त वर्दनू करने आई ने बेन एल्हेव चांगले संगो पन जाले ले आशा एका द्या वक्ती सार्खे वागने चा अबिनाय करने अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन अपन पन अपन अपन",
+          "error": ""
+        }
+      ]
+    },
+    "mt_worst5_by_chrf_pp": {
+      "opus|en-hi": [
+        {
+          "id": "1778",
+          "chrf_pp": 0.79,
+          "src_text": "Television reports show white smoke coming from the plant.",
+          "ref": "टेलीविजन रिपोर्टों में प्लांट से निकलने वाला सफेद धुआँ दिखाया गया है।",
+          "hyp": "टी. वी.",
+          "error": ""
+        },
+        {
+          "id": "1687",
+          "chrf_pp": 3.3,
+          "src_text": "Segregation and recombination shuffle variation back and forth between the two pools with each generation.",
+          "ref": "अलगाव और पुनर्संयोजन भिन्नता प्रत्येक पीढ़ी के साथ दो पूलों के बीच आगे-पीछे होती रहती है।",
+          "hyp": "Smggation और रिग अन्तित",
+          "error": ""
+        },
+        {
+          "id": "1780",
+          "chrf_pp": 5.46,
+          "src_text": "With Kundalini Yoga the Kundalini energy (enlightenment energy) is awakened through yoga postures, breathing exercises, mantras and visualizations.",
+          "ref": "कुंडलिनी योग के द्वारा कुंडलिनी ऊर्जा (ज्ञान ऊर्जा) को योग मुद्राओं, श्वास अभ्यास, मंत्रों और मानसदर्शन के माध्यम से जागृत किया जाता है।",
+          "hyp": "इस पूरे देश में, कुल मिलाकर हर साल करीब 1,00,000 लोग रहते हैं ।",
+          "error": ""
+        },
+        {
+          "id": "1742",
+          "chrf_pp": 5.83,
+          "src_text": "Hong Kong Island gives the territory of Hong Kong its name and is the place that many tourists regard as the main focus.",
+          "ref": "हांगकांग द्वीप हांगकांग के क्षेत्र को उसका नाम देता है और यह वह स्थान है जिसे कई पर्यटक मुख्य केंद्र बिंदु मानते हैं।",
+          "hyp": "हवाई - अड्डे पर, हवाई - अड्डे पर एक छोटा - सा छोटा - सा इलाका है ।",
+          "error": ""
+        },
+        {
+          "id": "1698",
+          "chrf_pp": 6.59,
+          "src_text": "Everything in the Universe is made of matter. All matter is made of tiny particles called atoms.",
+          "ref": "ब्रह्मांड की सभी वस्तुएँ पदार्थ से बनी हैं. सारे पदार्थ सूक्ष्तम कणों से बनें हैं, जिन्हें अणु कहा जाता है.",
+          "hyp": "विश्‍वमंडल में हर चीज़ एक चीज़ से होती है ।",
+          "error": ""
+        }
+      ],
+      "opus|hi-en": [
+        {
+          "id": "1678",
+          "chrf_pp": 1.85,
+          "src_text": "ओलिवर सैक्स ने अपने पेपर द प्रेसिडेंट स्पीच में संकेत दिया कि कैसे जो लोग दिमागी नुकसान के कारण भाषण को समझ नहीं पाते हैं फिर भी वे ईमानदारी का सही आकलन कर पाते हैं.",
+          "ref": "Oliver Sacks, in his paper The President's Speech, indicated how people who are unable to understand speech because of brain damage are nevertheless able to assess sincerity accurately.",
+          "hyp": "Olier S. S. S. S.",
+          "error": ""
+        },
+        {
+          "id": "1708",
+          "chrf_pp": 13.73,
+          "src_text": "हुन ने इस्तीफा दे दिया है. मंत्रिमंडल में उनकी जगह सांसद एड डेवी लेंगे. सांसद नॉर्मन लैंब के व्यापार मंत्री बनने की उम्मीद है. यह पद डेवी के मंत्रिमंडल में जाने की वजह से खाली हुई है.",
+          "ref": "Huhne has resigned and he will be replaced in the Cabinet by Ed Davey MP. Norman Lamb MP is expected to take the Business Minister job Davey is vacating.",
+          "hyp": "Hunan has quit. In the conference they will replace roud Adrienne.",
+          "error": ""
+        },
+        {
+          "id": "1684",
+          "chrf_pp": 18.01,
+          "src_text": "आपिया समोआ की राजधानी है। यह शहर उपोलू द्वीप पर है और इसकी आबादी 40,000 से भी कम है।",
+          "ref": "Apia is the capital of Samoa. The town is on the island of Upolu and has a population of just under 40,000.",
+          "hyp": "The capital of the Republic of California.",
+          "error": ""
+        },
+        {
+          "id": "1748",
+          "chrf_pp": 19.02,
+          "src_text": "11:35 बजे अग्नि बचाव दल ने अंततः आग बुझा दी थी.",
+          "ref": "Fire rescue crews eventually doused the fire by 11:35 pm.",
+          "hyp": "The fireball team finally burned fire at 9:35.",
+          "error": ""
+        },
+        {
+          "id": "1728",
+          "chrf_pp": 19.47,
+          "src_text": "गोभी का जूस अम्लीय या आधारभूत (क्षारीय) रसायन के आधार पर रंग बदलता है.",
+          "ref": "The cabbage juice changes color depending on how acidic or basic (alkaline) the chemical is.",
+          "hyp": "The biscules of the same esinth is changed by chemicals.",
+          "error": ""
+        }
+      ],
+      "nllb|en-hi": [
+        {
+          "id": "1763",
+          "chrf_pp": 8.59,
+          "src_text": "Just like the moon exerts a pull on the earth, causing tides, so does the Milky Way exert a force on the Sagittarius galaxy.",
+          "ref": "जैसे चाँद पृथ्वी पर एक खिंचाव पैदा कर, ज्वार-भाटे का कारण बनता है, वैसे ही मिल्की वे भी धनु आकाशगंगा पर एक बल लगाता है.",
+          "hyp": "जैसे चन्द्रमा पृथ्वी पर ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा ताज़ा करता है।",
+          "error": ""
+        },
+        {
+          "id": "1748",
+          "chrf_pp": 11.11,
+          "src_text": "Fire rescue crews eventually doused the fire by 11:35 pm.",
+          "ref": "11:35 बजे अग्नि बचाव दल ने अंततः आग बुझा दी थी.",
+          "hyp": "अग्निशमन बचाव दल ने आखिरकार रात 11:30 बजे तक आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को बुझाते हुए आग को आग लगाते हुए आग को आग लगा दिया।",
+          "error": ""
+        },
+        {
+          "id": "1754",
+          "chrf_pp": 14.67,
+          "src_text": "There may be more maria on the near side because the crust is thinner. It was easier for lava to rise up to the surface.",
+          "ref": "पपड़ी पतली होने के कारण आस-पास पर कई मारिया होंगी. लावा के लिए सतह पर बढ़ना आसान था.",
+          "hyp": "निकटवर्ती पक्ष पर अधिक मारिया हो सकती है क्योंकि क्रस्ट पतला होता है।",
+          "error": ""
+        },
+        {
+          "id": "1766",
+          "chrf_pp": 20.15,
+          "src_text": "Some atoms have unstable nuclei which means that they tend to break apart with little or no nudging.",
+          "ref": "कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,",
+          "hyp": "कुछ परमाणुओं के नाभिक अस्थिर होते हैं जिसका अर्थ है कि वे बहुत कम या कोई धक्का के साथ टूट जाते हैं।",
+          "error": ""
+        },
+        {
+          "id": "1708",
+          "chrf_pp": 21.48,
+          "src_text": "Huhne has resigned and he will be replaced in the Cabinet by Ed Davey MP. Norman Lamb MP is expected to take the Business Minister job Davey is vacating.",
+          "ref": "हुन ने इस्तीफा दे दिया है. मंत्रिमंडल में उनकी जगह सांसद एड डेवी लेंगे. सांसद नॉर्मन लैंब के व्यापार मंत्री बनने की उम्मीद है. यह पद डेवी के मंत्रिमंडल में जाने की वजह से खाली हुई है.",
+          "hyp": "हून ने इस्तीफा दे दिया है और उन्हें कैबिनेट में एड डेवी सांसद द्वारा बदल दिया जाएगा।",
+          "error": ""
+        }
+      ],
+      "nllb|en-mr": [
+        {
+          "id": "1695",
+          "chrf_pp": 8.36,
+          "src_text": "A simple popular dinner, especially during the summer, is the Pa amb Oli: Bread with olive oil, tomato, and any available condiments such as cheese, tunafish, etc.",
+          "ref": "विशेषतः उन्हाळ्यामध्ये साधे प्रसिद्ध रात्रीचे जेवण करण्याचे ठिकाण म्हणजे पा अंब ऑली: ऑलिव्ह ऑइलसह ब्रेड, टोमॅटो आणि पदार्थाची चव वाढवणारा कोणताही पदार्थ जसे की, चीज, टुना मासा इत्यादी.",
+          "hyp": "खास करून उन्हाळ्यात पांब ओली हा एक साधा लोकप्रिय डिनर आहे.",
+          "error": ""
+        },
+        {
+          "id": "1771",
+          "chrf_pp": 9.85,
+          "src_text": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+          "ref": "लक्षात असू द्या की, जरी मुख्य मंचावरील संगीत संपलेले असले तरी उत्सवातील काही भागांमध्ये रात्री उशिरापर्यंत संगीत वाजवणे सुरू असू शकते.",
+          "hyp": "या दिवशी संगीत वाजवण्यात येईल.",
+          "error": ""
+        },
+        {
+          "id": "1734",
+          "chrf_pp": 10.33,
+          "src_text": "The scientists were able to conclude that the dark matter affect other dark matter in the same way regular matter does.",
+          "ref": "शास्त्रज्ञ हे प्रतिपादन करण्यात यशस्वी ठरले की गडद पदार्थ इतर गडद पदार्थांना तसेच परिणाम करतात जसे की सामान्य पदार्थ करतात.",
+          "hyp": "अंधारातल्या वस्तूचा प्रभाव सामान्य वस्तूवर होतो.",
+          "error": ""
+        },
+        {
+          "id": "1763",
+          "chrf_pp": 12.86,
+          "src_text": "Just like the moon exerts a pull on the earth, causing tides, so does the Milky Way exert a force on the Sagittarius galaxy.",
+          "ref": "ज्याप्रमाणे चंद्र आणि पृथ्वीमधील गुरुत्वाकर्षणामुळे समुद्राला भरती येते त्याचप्रमाणे आकाशगंगा आणि धनु आकाशगंगा यादरम्यान गुरुत्वाकर्षण असते.",
+          "hyp": "पृथ्वीवर चंद्राचा प्रभाव पडतो आणि ती जलप्रलय निर्माण करते.",
+          "error": ""
+        },
+        {
+          "id": "1732",
+          "chrf_pp": 17.15,
+          "src_text": "The age where the events took place is commonly referred as the High Middle Ages the period of European history in the 11th, 12th, and 13th centuries (AD 1000–1300).",
+          "ref": "घटना घडल्याच्या काळाचा उल्लेख सामान्यत: युरोपीय इतिहासाचा ११, १२ आणि १३ व्या शतकातील (AD १०००-१३००) हाय मिडल एजेस काळ असा केला जातो.",
+          "hyp": "जेथे घटना घडल्या त्या वयाला सामान्यतः उच्च मध्ययुगीन असे संबोधले जाते.",
+          "error": ""
+        }
+      ],
+      "nllb|hi-en": [
+        {
+          "id": "1757",
+          "chrf_pp": 30.83,
+          "src_text": "केवल जर्म-लाइन कोशिकाओं में वृद्धि बच्चों तक पहुँच सकती है जबकि अन्य कहीं होने वाली वृद्धि से कोशिकाएँ नष्ट हो सकती हैं या कैंसर हो सकता है.",
+          "ref": "Only mutations in germ-line cells can be passed on to children, while mutations elsewhere can cause cell-death or cancer.",
+          "hyp": "Only germline cell growth can reach children whereas other growths can kill cells or lead to cancer.",
+          "error": ""
+        },
+        {
+          "id": "1760",
+          "chrf_pp": 31.95,
+          "src_text": "मोसासौरस अपने समय का सबसे बड़ा शिकारी था, इसलिए उसे अन्य मोसासौरस के अलावा किसी का भय नहीं था।",
+          "ref": "Mosasaurus was the apex predator of its time, so it feared nothing, except other mosasaurs.",
+          "hyp": "Mosesorus was the greatest hunter of his time, so he was afraid of none other than Mosesorus.",
+          "error": ""
+        },
+        {
+          "id": "1724",
+          "chrf_pp": 35.58,
+          "src_text": "विलासिता के एक उपरिकेंद्र होने के लिए इसको लगभग 400 A.D से  1100 A.D तक जाना गया।",
+          "ref": "Its renown for being an epicenter of luxury began in about 400 A.D. and lasted up until about 1100 A.D.",
+          "hyp": "It was known from about 400 A.D. to 1100 A.D. as a hub of luxury.",
+          "error": ""
+        },
+        {
+          "id": "1748",
+          "chrf_pp": 36.2,
+          "src_text": "11:35 बजे अग्नि बचाव दल ने अंततः आग बुझा दी थी.",
+          "ref": "Fire rescue crews eventually doused the fire by 11:35 pm.",
+          "hyp": "At 11:35 a.m., the fire rescue team finally extinguished the fire.",
+          "error": ""
+        },
+        {
+          "id": "1761",
+          "chrf_pp": 36.67,
+          "src_text": "फ़ोटोग्राफ़रों ने बाद में एक वृद्ध महिला की जगह ले ली, क्योंकि उसे शौचालय जाना ज़रूरी था. मेंडोज़ा को गोली मार दी गई थी.",
+          "ref": "The photographers later took the place of an aged lady as she needed the lavatory. Mendoza was gunned down.",
+          "hyp": "Photographers later replaced an elderly woman who had to go to the bathroom. Mendoza was shot.",
+          "error": ""
+        }
+      ],
+      "nllb|mr-en": [
+        {
+          "id": "1672",
+          "chrf_pp": 25.25,
+          "src_text": "कापड खूप अधिक गरम होणार नाही याची काळजी घ्या (नाहीतर ते आकसेल, किंवा अतिशय वाईट म्हणजे, जळेल).",
+          "ref": "Be careful not to allow fabric to become too hot (which can cause shrinkage, or in extreme cases, scorch).",
+          "hyp": "Make sure that the fabric does not get too hot (or else it will catch on, or worse, burn).",
+          "error": ""
+        },
+        {
+          "id": "1753",
+          "chrf_pp": 27.48,
+          "src_text": "\"सहसा हे केवळ चुकीचे स्टिरिओटाइप असते, तरीही पॅरिसमध्ये राहण्याचा उत्तम मार्ग म्हणजे तुम्ही सर्वोत्कृष्ट वर्तणूक करणे आणि \"\"बेन एलेव्ह\"\" (चांगले संगोपन झालेले) अशा एखाद्या व्यक्तीसारखे वागण्याचा अभिनय करणे. हे एखादी गोष्ट मिळविणे सोपे करेल.\"",
+          "ref": "While this is often only an inaccurate stereotype, the best way to get along in Paris still is to be on your best behavior, acting like someone who is \"bien élevé\" (well brought up). It will make getting about considerably easier.",
+          "hyp": "\"It's usually just the wrong stereotype, but the best way to live in Paris is to behave your best and act like you're a \"Ben Eleve\".",
+          "error": ""
+        },
+        {
+          "id": "1761",
+          "chrf_pp": 28.22,
+          "src_text": "वयोवृद्ध महिलेला प्रसाधनगृहात जायचे असल्याने फोटोग्राफरनी तिची जागा घेतली. मेंडोझाला गोळी घालण्यात आली होती.",
+          "ref": "The photographers later took the place of an aged lady as she needed the lavatory. Mendoza was gunned down.",
+          "hyp": "The photographer took her place because the elderly woman wanted to go to the bathroom.",
+          "error": ""
+        },
+        {
+          "id": "1700",
+          "chrf_pp": 28.47,
+          "src_text": "ते मारियाजवळील भागात बारीक आणि उंचवट्याच्या भागात जाड आहे.",
+          "ref": "It is thinner under the maria and thicker under the highlands.",
+          "hyp": "It is thick in the slender and steep areas near Maria.",
+          "error": ""
+        },
+        {
+          "id": "1763",
+          "chrf_pp": 29.24,
+          "src_text": "ज्याप्रमाणे चंद्र आणि पृथ्वीमधील गुरुत्वाकर्षणामुळे समुद्राला भरती येते त्याचप्रमाणे आकाशगंगा आणि धनु आकाशगंगा यादरम्यान गुरुत्वाकर्षण असते.",
+          "ref": "Just like the moon exerts a pull on the earth, causing tides, so does the Milky Way exert a force on the Sagittarius galaxy.",
+          "hyp": "Just as the gravity between the moon and the earth fills the ocean, so gravity between the galaxy and the dwarf galaxy.",
+          "error": ""
+        }
+      ]
+    }
+  }
+}

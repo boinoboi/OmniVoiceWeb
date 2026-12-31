@@ -1,5 +1,6 @@
 import { pipeline, type ProgressCallback } from '@huggingface/transformers'
 import { getLanguage } from '../languages'
+import { collapseLoops, isSilent, pickLanguage } from './asrText'
 import { getSpeechModel, type SpeechDevice } from './models'
 
 export interface AsrOptions {
@@ -16,6 +17,7 @@ export interface AsrChunk {
 export interface AsrResult {
   text: string
   chunks?: AsrChunk[]
+  language?: string
 }
 
 type AsrPipe = Awaited<ReturnType<typeof createPipe>>
@@ -52,6 +54,23 @@ export const loadAsr = (
   return p
 }
 
+// transformers.js has no language detection and silently assumes English, so ask Whisper for the
+// token that follows <|startoftranscript|>.
+const detectLanguage = async (pipe: AsrPipe, audio: Float32Array): Promise<string | undefined> => {
+  const { model, processor } = pipe as unknown as {
+    model: {
+      generation_config: { lang_to_id?: Record<string, number>; decoder_start_token_id: number }
+      generate(args: object): Promise<{ tolist(): (number | bigint)[][] }>
+    }
+    processor(audio: Float32Array): Promise<{ input_features: unknown }>
+  }
+  const { lang_to_id: ids, decoder_start_token_id: start } = model.generation_config
+  if (!ids) return undefined
+  const { input_features } = await processor(audio.subarray(0, 30 * 16000))
+  const out = await model.generate({ inputs: input_features, decoder_input_ids: [start], max_new_tokens: 1 })
+  return pickLanguage(Number(out.tolist()[0].at(-1)), ids)
+}
+
 export const transcribe = async (
   audio: Float32Array,
   options: AsrOptions = {},
@@ -60,7 +79,10 @@ export const transcribe = async (
   const task = options.task ?? 'transcribe'
   if (options.language && !getLanguage(options.language)?.whisper)
     throw new Error(`Whisper does not support language: ${options.language}`)
-  const language = options.language && getLanguage(options.language)!.whisper
+  if (isSilent(audio)) return { text: '' }
+  const language = options.language
+    ? getLanguage(options.language)!.whisper
+    : await detectLanguage(current.pipe, audio)
   const out = await current.pipe(audio, {
     chunk_length_s: 30,
     stride_length_s: 5,
@@ -69,7 +91,8 @@ export const transcribe = async (
     ...(options.timestamps ? { return_timestamps: true } : {}),
   } as never)
   const r = (Array.isArray(out) ? out[0] : out) as AsrResult
-  return options.timestamps ? { text: r.text.trim(), chunks: r.chunks } : { text: r.text.trim() }
+  const result = { text: collapseLoops(r.text), ...(language ? { language } : {}) }
+  return options.timestamps ? { ...result, chunks: r.chunks } : result
 }
 
 export const disposeAsr = async (): Promise<void> => {

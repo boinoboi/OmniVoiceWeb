@@ -86,8 +86,9 @@ export function usePackDownload() {
             set(item.id, 'done')
           }
         } catch (e) {
-          set(item.id, 'error')
-          if (isAbort(e) || stop.current) break
+          const stoppedByUser = isAbort(e) || stop.current
+          set(item.id, stoppedByUser ? 'pending' : 'error')
+          if (stoppedByUser) break
           bad = true
         }
       }

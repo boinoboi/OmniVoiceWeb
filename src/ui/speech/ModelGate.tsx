@@ -78,6 +78,7 @@ export function ModelGate({ label, sizeMB, approx, lead, action, pre, license, h
 
   const remove = async () => {
     await Promise.all(hfIds.map(deleteModel))
+    window.dispatchEvent(new Event('ov:storage'))
     check()
   }
 

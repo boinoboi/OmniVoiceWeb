@@ -25,6 +25,7 @@ import {
 import { useVoiceOut, type VoiceUsed } from '../converse/useVoiceOut'
 import { useT } from '../i18n/useI18n'
 import { formatClock } from '../speech/audioInput'
+import { pickAsrTier, recommendedAsrTier, type AsrTier } from '../onboarding/pack'
 import { LanguagePicker } from '../speech/LanguagePicker'
 import { ModelGate } from '../speech/ModelGate'
 import { loadPref, savePref } from '../speech/handoff'
@@ -42,7 +43,7 @@ type Mode = 'f2f' | 'list'
 interface Pref {
   a: string
   b: string
-  tier: 'asr-tiny' | 'asr-standard'
+  tier: AsrTier | ''
   global: boolean
   voice: VoiceMode
   mode: Mode
@@ -55,7 +56,7 @@ export function ConverseTab() {
   const speech = useSpeech()
   const voice = useVoiceOut()
   const { gpu } = useCapabilities()
-  const webgpu = !!gpu?.navigatorGpu
+  const webgpu = !!gpu?.available
   const lowEnd = isLowEnd(dm, webgpu)
   const lowMem = dm !== undefined && dm <= 4
 
@@ -63,7 +64,7 @@ export function ConverseTab() {
     loadPref<Pref>(PREF, {
       a: 'en',
       b: 'hi',
-      tier: 'asr-tiny',
+      tier: '',
       global: false,
       voice: 'system',
       mode: matchMedia('(min-width: 768px)').matches ? 'list' : 'f2f',
@@ -121,7 +122,12 @@ export function ConverseTab() {
 
   const engine = pickEngine(pref.a, pref.b, pref.global)
   const supported = pref.a !== pref.b && pairSupported(pref.a, pref.b, engine)
-  const asr = getSpeechModel(pref.tier)!
+  const caps = { webgpu, shaderF16: gpu?.shaderF16, memoryGB: dm }
+  const picked = pickAsrTier(pref.tier, caps, [pref.a, pref.b])
+  const tier = picked === 'asr-best' && !webgpu ? recommendedAsrTier(caps, [pref.a, pref.b]) : picked
+  const recommended = recommendedAsrTier(caps, [pref.a, pref.b])
+  const weak = [pref.a, pref.b].filter((l) => l !== 'en').map((l) => getLanguage(l)?.name ?? l).join(', ')
+  const asr = getSpeechModel(tier)!
   const mt = getSpeechModel(engine === 'nllb' ? 'mt-global' : 'mt-lite')!
   const mtIds = useMemo(() => hfIdsFor(pref.a, pref.b, engine), [pref.a, pref.b, engine])
   const mtMB = engine === 'nllb' ? mt.approxMB : mt.approxMB * Math.max(1, mtIds.length)
@@ -176,7 +182,7 @@ export function ConverseTab() {
     let t0 = performance.now()
     dispatch({ type: 'stage', stage: 'understanding', now: t0 })
     try {
-      const r = await speech.transcribe(pref.tier, audio, { language: src })
+      const r = await speech.transcribe(tier, audio, { language: src })
       const text = r.text.trim()
       ms.understanding = performance.now() - t0
       if (!text) return fail('empty')
@@ -368,21 +374,25 @@ export function ConverseTab() {
             [
               ['asr-tiny', t('converse.setup.tiny')],
               ['asr-standard', t('converse.setup.standard')],
+              ['asr-best', t('listen.best')],
             ] as const
           ).map(([id, name]) => (
             <button
               key={id}
               type="button"
-              className={pref.tier === id ? 'active' : ''}
-              aria-pressed={pref.tier === id}
-              disabled={busy || recording}
+              className={tier === id ? 'active' : ''}
+              aria-pressed={tier === id}
+              disabled={busy || recording || (id === 'asr-best' && !webgpu)}
               onClick={() => update({ tier: id })}
             >
               <strong>{name}</strong>
-              {lowEnd === (id === 'asr-tiny') && <span className="muted">{t('converse.setup.recommended')}</span>}
+              {recommended === id && <span className="muted">{t('converse.setup.recommended')}</span>}
             </button>
           ))}
         </div>
+        {tier === 'asr-tiny' && weak && (
+          <p className="muted small" role="status">{t('listen.tinyWeak', { language: weak })}</p>
+        )}
         <ModelGate
           key={asr.id}
           label={asr.label}

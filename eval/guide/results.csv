@@ -1,0 +1,781 @@
+set,guide,steps,seed,sid,group,frames,cer,ref,hyp
+short,0,16,0,en-short-01,en,29,3.4,Hello.,Thanks for watching!
+short,0,16,0,en-short-02,en,33,1.875,Hi there.,Thanks for watching!
+short,0,16,0,en-short-03,en,34,1.3333,Thank you.,Thanks for watching!
+short,0,16,0,en-short-04,en,36,1.0,"Yes, please.",Thank you.
+short,0,16,0,en-short-05,en,40,1.0,See you tomorrow.,Thanks for watching!
+short,0,16,0,en-short-06,en,35,1.0,How are you?,
+short,0,16,0,en-short-07,en,45,0.8571,"Good morning, everyone.",Thanks for watching!
+short,0,16,0,en-short-08,en,43,0.0,Where is the station?,Where is the station?
+short,0,16,0,en-short-09,en,44,0.8182,Please open the window.,Thanks for watching!
+short,0,16,0,en-short-10,en,47,0.1538,The meeting starts at nine.,The meeting starts at 9.
+short,0,16,0,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,0,16,0,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,0,16,0,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,0,16,0,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए
+short,0,16,0,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,0,16,0,hi-short-06,hi,40,0.0,कल मिलते हैं।,कल मिलते हैं
+short,0,16,0,hi-short-07,hi,44,0.0,मेरा नाम राहुल है।,मेरा नाम राहुल है
+short,0,16,0,hi-short-08,hi,42,0.0714,स्टेशन कहाँ है?,स्टेशन कहा है?
+short,0,16,0,hi-short-09,hi,44,0.0588,दरवाज़ा बंद कर दो।,दरवाजा बंद कर दो
+short,0,16,0,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है
+short,0,16,0,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,0,16,0,mr-short-02,mr,35,0.0,धन्यवाद.,धन्यवाद
+short,0,16,0,mr-short-03,mr,43,0.0667,तुम्ही कसे आहात?,तुम्ही कसे आहाद?
+short,0,16,0,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे
+short,0,16,0,mr-short-05,mr,41,0.1538,हे कितीला आहे?,हे कितिला हे
+short,0,16,0,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,0,16,0,mr-short-07,mr,45,0.1111,माझे नाव राहुल आहे.,माझे नाव राहुला हे
+short,0,16,0,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,0,16,0,mr-short-09,mr,37,0.0,दार बंद कर.,दार बंद कर
+short,0,16,0,mr-short-10,mr,41,0.1429,आज खूप गरम आहे.,आज खुब गरम आहे
+short,0,16,0,hi-en-short-01,hi-en,39,0.2,Meeting कब है?,मीटिंग कब है?
+short,0,16,0,hi-en-short-02,hi-en,43,0.2105,Phone charge कर दो।,फोन चार्ज कर दो
+short,0,16,0,hi-en-short-03,hi-en,44,0.2105,मैं office में हूँ।,मैं ओफिस में हूँ
+short,0,16,0,hi-en-short-04,hi-en,41,0.1333,Exam अच्छा गया।,एक्जाम अच्छा गया
+short,0,16,0,hi-en-short-05,hi-en,41,0.4667,Please जल्दी आओ।,प्लीज जल दियो
+short,0,16,0,hi-en-short-06,hi-en,36,0.25,Bus late है।,बस लेट है
+short,0,16,0,hi-en-short-07,hi-en,44,0.05,मेरा laptop बंद है।,मेरा लैप्टॉप बंद है
+short,0,16,0,hi-en-short-08,hi-en,43,0.3684,Class cancel हो गई।,क्लास कैंसल हो गई
+short,0,16,0,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा
+short,0,16,0,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लंच के बाद मिलते हैं
+short,1,16,0,en-short-01,en,29,0.0,Hello.,Hello.
+short,1,16,0,en-short-02,en,33,0.0,Hi there.,Hi there.
+short,1,16,0,en-short-03,en,34,0.0,Thank you.,Thank you.
+short,1,16,0,en-short-04,en,36,0.0,"Yes, please.","Yes, please."
+short,1,16,0,en-short-05,en,40,0.0,See you tomorrow.,See you tomorrow.
+short,1,16,0,en-short-06,en,35,0.0,How are you?,How are you?
+short,1,16,0,en-short-07,en,45,0.0,"Good morning, everyone.","Good morning, everyone."
+short,1,16,0,en-short-08,en,43,0.0,Where is the station?,Where is the station?
+short,1,16,0,en-short-09,en,44,0.0,Please open the window.,Please open the window.
+short,1,16,0,en-short-10,en,47,0.1538,The meeting starts at nine.,The meeting starts at 9.
+short,1,16,0,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,1,16,0,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,1,16,0,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,1,16,0,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए
+short,1,16,0,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,1,16,0,hi-short-06,hi,40,0.0,कल मिलते हैं।,कल मिलते हैं
+short,1,16,0,hi-short-07,hi,44,0.0,मेरा नाम राहुल है।,मेरा नाम राहुल है
+short,1,16,0,hi-short-08,hi,42,0.0714,स्टेशन कहाँ है?,स्टेशन कहा है?
+short,1,16,0,hi-short-09,hi,44,0.0588,दरवाज़ा बंद कर दो।,दरवाजा बंद कर दो
+short,1,16,0,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है
+short,1,16,0,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,1,16,0,mr-short-02,mr,35,0.0,धन्यवाद.,धन्यवाद
+short,1,16,0,mr-short-03,mr,43,0.1333,तुम्ही कसे आहात?,तुम्ही कसे हाथ
+short,1,16,0,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे
+short,1,16,0,mr-short-05,mr,41,0.1538,हे कितीला आहे?,हे कितीलाहे
+short,1,16,0,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,1,16,0,mr-short-07,mr,45,0.1111,माझे नाव राहुल आहे.,माझे नाव राहुलाहे
+short,1,16,0,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,1,16,0,mr-short-09,mr,37,0.0,दार बंद कर.,दार बंद कर
+short,1,16,0,mr-short-10,mr,41,0.2857,आज खूप गरम आहे.,आज खूब गरमा है
+short,1,16,0,hi-en-short-01,hi-en,39,0.2,Meeting कब है?,मीटिंग कब है?
+short,1,16,0,hi-en-short-02,hi-en,43,0.2105,Phone charge कर दो।,फोन चार्ज कर दो
+short,1,16,0,hi-en-short-03,hi-en,44,0.0,मैं office में हूँ।,मैं Office में हूँ
+short,1,16,0,hi-en-short-04,hi-en,41,0.1333,Exam अच्छा गया।,एक्जाम अच्छा गया
+short,1,16,0,hi-en-short-05,hi-en,41,0.0,Please जल्दी आओ।,Please जल्दी आओ
+short,1,16,0,hi-en-short-06,hi-en,36,0.25,Bus late है।,बस लेत है
+short,1,16,0,hi-en-short-07,hi-en,44,0.05,मेरा laptop बंद है।,मेरा लैप्टॉप बंद है
+short,1,16,0,hi-en-short-08,hi-en,43,0.1579,Class cancel हो गई।,Class cancelled हो गई
+short,1,16,0,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा
+short,1,16,0,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लंच के बाद मिलते हैं
+study,1,16,0,en-2004,en,151,0.0909,"The same month saw another airliner overrun a runway at Mashhad and strike a wall, killing seventeen.","The same month saw another airliner overrun a runway at Mashhad and strike a wall, killing 17."
+study,1,16,0,en-1941,en,96,0.0,These couples may choose to make an adoption plan for their baby.,These couples may choose to make an adoption plan for their baby.
+study,1,16,0,en-1826,en,142,0.0,"After the accident occurred, Gibson was transported to a hospital but died shortly afterwards.","After the accident occurred Gibson was transported to a hospital, but died shortly afterwards"
+study,1,16,0,en-1700,en,92,0.0,It is thinner under the maria and thicker under the highlands.,It is thinner under the Maria and thicker under the highlands.
+study,1,16,0,en-1660,en,171,0.0,"Romanticism had a large element of cultural determinism, drawn from writers such as Goethe, Fichte, and Schlegel.","Romanticism had a large element of cultural determinism, drawn from writers such as Goethe, Fichte, and Schlegel."
+study,1,16,0,en-1696,en,187,0.0,"The two compounds react with one another to form crystals that may block kidney function, researchers at the university said.","The two compounds react with one another to form crystals that may block kidney function, researchers at the university said."
+study,1,16,0,en-1987,en,158,0.0,"The crash occurred high up in mountainous terrain, and is believed to have been the result of hostile fire.",The crash occurred high up in mountainous terrain and is believed to have been the result of hostile fire.
+study,1,16,0,en-1994,en,139,0.0,"Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese.","Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese."
+study,1,16,0,en-1953,en,106,0.0,He was subsequently relocated to Addenbrooke's Hospital in Cambridge.,He was subsequently relocated to Addenbrooke's Hospital in Cambridge.
+study,1,16,0,en-1882,en,191,0.0,"Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago.","Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago."
+study,1,16,0,hi-1917,hi,157,0.0361,रोम में अलग-अलग जगहों पर कई बड़े टेलीविज़न स्क्रीन लगाए गए ताकि लोग समारोह देख सकें.,रोम में अलग-अलग जगहों पर कई बड़े टेलिविजन स्क्रीन लगाए गए ताकि लोग समारो देख सकें
+study,1,16,0,hi-1744,hi,168,0.1034,"रॉस्बी संख्या जितनी छोटी होगी, चुंबकीय उत्क्रमण के संबंध में तारा उतना ही कम सक्रिय होगा.","रोजबी संख्या जितनी छोटी होगी, चुमकी उत्करमन के संबंद में तारा उतना ही कम सक्रिय होगा"
+study,1,16,0,hi-1660,hi,190,0.0612,"रूमानियत में सांस्कृतिक नियतिवाद का बड़ा तत्व था, जो गोएथे, फिच्ते और श्लेगल जैसे लेखकों से लिया गया.","रुमानियत में सांस्कृतिक नियतिवाद का बड़ा तत्व था जो गोय थे, फिच्टे और श्लेगल जैसे लेक्कों से लिया गया"
+study,1,16,0,hi-1728,hi,129,0.0896,गोभी का जूस अम्लीय या आधारभूत (क्षारीय) रसायन के आधार पर रंग बदलता है.,गोभी का जूस अमलिय या आधार भूत शारीय रसायन के आधार पर रंग बदलता है
+study,1,16,0,hi-1987,hi,147,0.0395,पहाड़ी इलाकों में ज़्यादा दुर्घटना हुई. इसकी वजह आपसी दुश्मनी को माना जाता है.,पहाडी इलाकों में ज्यादा दुरघटना हुई इसकी वजह आपसी दुश्मनी को माना जाता है
+study,1,16,0,hi-1679,hi,133,0.1143,एरोस्मिथ ने अपने दौरे के अपने शेष संगीत कार्यक्रमों को रद्द कर दिया है.,एरो स्मित ने अपने दोरे के अपने शेष संगीत कारेकरमों को रद कर दिया है
+study,1,16,0,hi-1720,hi,151,0.05,हॉट चॉकलेट बेल्जियम के मानकों पर बनी है. फलों का जूस महंगा है लेकिन बहुत अच्छा है.,हॉट चॉकलेट बैल्जियम के मानको पर बनी है फलो का जूस महेंगा है लेकिन बहुत अच्छा है
+study,1,16,0,hi-1737,hi,141,0.0548,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी सामाजिक बिल्लियाँ हैं.,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी समाजिक बिलियां हैं
+study,1,16,0,hi-1870,hi,147,0.0921,पिरामिडों पर दृश्य प्रदर्शित किए जाते हैं और विभिन्न पिरामिड दिखाये जाते हैं,पिरामिडों पर द्रिश्य प्रदर्शित किये जाते हैं और विभिन पिरामिड दिखाये जाते हैं
+study,1,16,0,hi-1799,hi,165,0.0471,"बुधवार के आयोजन के बाद, कारपानेडो ने चैंपियनशिप में दो इंडिविज़ुअल रेस में हिस्सा लिया.",बुद्वार के आयोजन के बाद कारपानेडो ने चैंपियन्शिप में दो इंडिविजुअल रेस में हिस्सा लिया
+study,1,16,0,mr-1910,mr,125,0.2131,"पॅरिसवासीयांची अहंकारी, उद्धट आणि गर्विष्ठ असण्याची ख्याती आहे.",पैरिसवासियांची अहंकारी उद्धट आणी गर्विष्ट असनेची ख्यातिया है
+study,1,16,0,mr-1746,mr,158,0.1282,झाडे त्यांचे अन्न सूर्यापासून प्रकाशसंश्लेषणद्वारे तयार करतात. ते सावलीही देतात,ज्हाडे त्यांचे अन्न सूर्या पासून प्रकाश संशलेशन द्वारे तयार करतात ते सावली ही देतात
+study,1,16,0,mr-1661,mr,188,0.125,चीनच्या आर्थिक आउटपुटवर आधारित ते ठरवले जाईल असे म्हणून त्यांनी कटसाठी कोणतीही संख्या ठरवली नाही.,चीन चा आर्थिक आउटपुट वर आधारित ते ठरवले जायल असे मनुन त्याननी कटसाठी कोणते ही संख्या ठरवली नाही।
+study,1,16,0,mr-1737,mr,155,0.1299,"सिंह सर्वाधिक सामाजिक मांजरी आहेत, ज्या प्राइड्स नावाच्या मोठ्या समूहात राहतात.",सिंग् सर्वाधिक सामाजिक मांजरी आहेट ज्या प्राइट्स नावाचा मोठा समुहात रहतात।
+study,1,16,0,mr-1991,mr,202,0.1683,"युरोपिय इतिहासाच्या या कालावधीत, कॅथॉलिक चर्च, जे समृद्ध आणि शक्तिशाली बनले होते, त्याची छाननी सुरु झाली.",यूरोपिय इतिहासाचा या काला वध्धित कैथोलिक चर्च जे सम्रुद आणि शक्तिशाली बनले होते त्याची च्छाननी सुरू जाली
+study,1,16,0,mr-1679,mr,114,0.1429,एरोस्मिथनी प्रवासातील उरलेल्या कोन्सर्ट रद्द केल्या आहेत.,एरोस मितनी प्रवासातील उरलेल्या कॉंसर्ट रद केल्या आहित
+study,1,16,0,mr-1731,mr,141,0.1831,द्वीपसमूह आणि तलावांमध्ये आपल्याला आवश्यकपणे यॉट  आवश्यकच असतात असे  नाही.,द्वीप समो आणि तलावान मधे आपलेला आवश्यकपने योट आवश्यकच अस्तात असे नाही।
+study,1,16,0,mr-1739,mr,193,0.1649,मक्काच्या उत्तरेकडे पर्वतराजीमधील एकावर असलेली ही गुहा बाकीच्या जगापासून पूर्णपणे विलग झालेली आहे.,मक्का चा उत्रे कड़े परवत राजी मधील एकावर असलेली ही गुहा बाकी चा जगा पासुन पूर्ण पणे विलग जालेली आहे
+study,1,16,0,mr-1870,mr,153,0.1429,ही दृश्ये पिरॅमिड्सवर प्रदर्शित करुन आणि विविध पिरॅमिड्स प्रकाशमान केले जातात.,ही द्रिशे पिरेमिट्स वर प्रदर्शित करुन आणी विविद पिरेमिट्स प्रकाशमान केले जातात।
+study,1,16,0,mr-1802,mr,110,0.0909,इंटरनेट सामूहिक आणि परस्परसंबंधित दोन्ही घटक एकत्र करते.,इंटरनेट सामुहिक आणि परस्पर संबंधित दोनी घटक एकतर करते
+study,1,16,0,hi-en-01,hi-en,71,0.1591,कल मेरी office में एक important meeting है।,कल मेरी ओफिस में एक इंपोर्टन्ट मीटिंग है
+study,1,16,0,hi-en-02,hi-en,54,0.1143,मुझे अपना phone charge करना है।,मुझे अपना फोन चार्ज करना है।
+study,1,16,0,hi-en-03,hi-en,69,0.0,क्या तुमने आज का homework complete किया?,क्या तुमने आज का homework complete किया?
+study,1,16,0,hi-en-04,hi-en,58,0.1667,इस weekend हम movie देखने चलेंगे।,इस वीकेंद हम मूवी देखने चलेंगे
+study,1,16,0,hi-en-05,hi-en,55,0.0,मेरा laptop बहुत slow चल रहा है।,मेरा laptop बहुत slow चल रहा है
+study,1,16,0,hi-en-06,hi-en,52,0.3529,Please मुझे वह file email कर दो।,प्लीज मुझे वा फाइल इमेल कर दो
+study,1,16,0,hi-en-07,hi-en,62,0.2,आज traffic की वजह से मैं late हो गया।,आज ट्रैफिक की वज़े से मैं लेट हो गया
+study,1,16,0,hi-en-08,hi-en,79,0.1875,हमारे college की exam अगले month से start होगी।,हमारे कॉलेज की एक्जाम अगले मन से स्टार्ट होगी
+study,1,16,0,hi-en-09,hi-en,62,0.2619,यह new app download करना बहुत easy है।,यह न्यू अप डाउनलोड करना बहुत इजी है
+study,1,16,0,hi-en-10,hi-en,75,0.2449,Doctor ने मुझे daily exercise करने को कहा है।,डॉक्टर ने मुझे डेली एक्सरसाइस करने को कहा है
+study,1,16,0,mr-en-01,mr-en,79,0.3478,उद्या माझी office मध्ये important meeting आहे.,उद्यमाजी ओफिस मद्दे इंपोर्टन मीटिंगा है
+study,1,16,0,mr-en-02,mr-en,58,0.25,मला माझा phone charge करायचा आहे.,मला माझा फोन चार्च कराएचा है।
+study,1,16,0,mr-en-03,mr-en,59,0.3143,तू आजचा homework complete केलास का?,तु आच्छा होम्वर कम्प्लीट केलास का।
+study,1,16,0,mr-en-04,mr-en,60,0.2632,या weekend ला आपण movie बघायला जाऊ.,या वीकनला आपन मुवी बगायला जाओ।
+study,1,16,0,mr-en-05,mr-en,50,0.2333,माझा laptop खूप slow चालतोय.,माझा लैप्टॉप खूब स्लो चालतो है।
+study,1,16,0,mr-en-06,mr-en,48,0.4138,Please मला ती file email कर.,प्लीज मलाती फाइल इमेल कर।
+study,1,16,0,mr-en-07,mr-en,51,0.2581,आज traffic मुळे मला late झाला.,आज ट्रैफिक मुणे मला लेट जाला।
+study,1,16,0,mr-en-08,mr-en,103,0.2542,आमच्या college ची exam पुढच्या month पासून start होणार आहे.,आमचा कॉलेजची एग्जाम पुडचा मंत पासून स्टार्ट होना राहे
+study,1,16,0,mr-en-09,mr-en,62,0.3171,हे new app download करणं खूप easy आहे.,हे न्यू आप डाउनलोड करना खूब इजी आहे
+study,1,16,0,mr-en-10,mr-en,85,0.3019,Doctor ने मला daily exercise करायला सांगितलं आहे.,डॉक्टर ने मला देली एक्सरसाइस करायला सांगित लाहे
+short,0,32,0,en-short-01,en,29,3.4,Hello.,Thanks for watching!
+short,0,32,0,en-short-02,en,33,1.0,Hi there.,Thank you.
+short,0,32,0,en-short-03,en,34,1.3333,Thank you.,Thanks for watching!
+short,0,32,0,en-short-04,en,36,1.6,"Yes, please.",Thanks for watching!
+short,0,32,0,en-short-05,en,40,0.0,See you tomorrow.,See you tomorrow.
+short,0,32,0,en-short-06,en,35,1.3636,How are you?,Thanks for watching!
+short,0,32,0,en-short-07,en,45,0.8571,"Good morning, everyone.",Thanks for watching!
+short,0,32,0,en-short-08,en,43,0.0,Where is the station?,Where is the station?
+short,0,32,0,en-short-09,en,44,0.8182,Please open the window.,Thanks for watching!
+short,0,32,0,en-short-10,en,47,0.1538,The meeting starts at nine.,The meeting starts at 9.
+short,0,32,0,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,0,32,0,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,0,32,0,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,0,32,0,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए
+short,0,32,0,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,0,32,0,hi-short-06,hi,40,0.0,कल मिलते हैं।,कल मिलते हैं
+short,0,32,0,hi-short-07,hi,44,0.0,मेरा नाम राहुल है।,मेरा नाम राहुल है
+short,0,32,0,hi-short-08,hi,42,0.5714,स्टेशन कहाँ है?,station कहां है?
+short,0,32,0,hi-short-09,hi,44,0.0588,दरवाज़ा बंद कर दो।,दरवाजा बंद कर दो
+short,0,32,0,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है
+short,0,32,0,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,0,32,0,mr-short-02,mr,35,0.0,धन्यवाद.,धन्यवाद
+short,0,32,0,mr-short-03,mr,43,0.0667,तुम्ही कसे आहात?,तुम्ही कसे आहाद?
+short,0,32,0,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे।
+short,0,32,0,mr-short-05,mr,41,0.1538,हे कितीला आहे?,हे कितिला हे?
+short,0,32,0,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,0,32,0,mr-short-07,mr,45,0.2222,माझे नाव राहुल आहे.,माधे नाओ राहुलाहे
+short,0,32,0,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,0,32,0,mr-short-09,mr,37,0.0,दार बंद कर.,दार बंद कर।
+short,0,32,0,mr-short-10,mr,41,0.1429,आज खूप गरम आहे.,आज खूप गरम है।
+short,0,32,0,hi-en-short-01,hi-en,39,0.2,Meeting कब है?,मीटिंग कब है?
+short,0,32,0,hi-en-short-02,hi-en,43,0.2105,Phone charge कर दो।,फोन चार्च कर दो
+short,0,32,0,hi-en-short-03,hi-en,44,0.2105,मैं office में हूँ।,मैं ओफिस में हूँ
+short,0,32,0,hi-en-short-04,hi-en,41,0.1333,Exam अच्छा गया।,एक्जाम अच्छा गया
+short,0,32,0,hi-en-short-05,hi-en,41,0.4,Please जल्दी आओ।,प्लीज जल्दियो
+short,0,32,0,hi-en-short-06,hi-en,36,0.25,Bus late है।,बस लेट है
+short,0,32,0,hi-en-short-07,hi-en,44,0.05,मेरा laptop बंद है।,मेरा लैप्टॉप बंद है
+short,0,32,0,hi-en-short-08,hi-en,43,0.0,Class cancel हो गई।,class cancel हो गई
+short,0,32,0,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा
+short,0,32,0,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लंच के बाद मिलते हैं
+short,1,32,0,en-short-01,en,29,0.0,Hello.,Hello.
+short,1,32,0,en-short-02,en,33,0.0,Hi there.,Hi there!
+short,1,32,0,en-short-03,en,34,0.0,Thank you.,Thank you.
+short,1,32,0,en-short-04,en,36,0.0,"Yes, please.","Yes, please."
+short,1,32,0,en-short-05,en,40,0.0,See you tomorrow.,See you tomorrow.
+short,1,32,0,en-short-06,en,35,0.0,How are you?,How are you?
+short,1,32,0,en-short-07,en,45,0.0,"Good morning, everyone.","Good morning, everyone."
+short,1,32,0,en-short-08,en,43,0.0,Where is the station?,Where is the station?
+short,1,32,0,en-short-09,en,44,0.0,Please open the window.,Please open the window.
+short,1,32,0,en-short-10,en,47,0.1538,The meeting starts at nine.,The meeting starts at 9.
+short,1,32,0,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,1,32,0,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,1,32,0,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,1,32,0,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए
+short,1,32,0,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,1,32,0,hi-short-06,hi,40,0.0,कल मिलते हैं।,कल मिलते हैं
+short,1,32,0,hi-short-07,hi,44,0.0588,मेरा नाम राहुल है।,मेरा नाम राहूल है
+short,1,32,0,hi-short-08,hi,42,0.0714,स्टेशन कहाँ है?,स्टेशन कहा है?
+short,1,32,0,hi-short-09,hi,44,0.0588,दरवाज़ा बंद कर दो।,दरवाजा बंद कर दो
+short,1,32,0,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है
+short,1,32,0,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,1,32,0,mr-short-02,mr,35,0.0,धन्यवाद.,धन्यवाद
+short,1,32,0,mr-short-03,mr,43,0.0667,तुम्ही कसे आहात?,तुम्ही कसे आहाद
+short,1,32,0,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे
+short,1,32,0,mr-short-05,mr,41,0.2308,हे कितीला आहे?,हे कितिला है
+short,1,32,0,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,1,32,0,mr-short-07,mr,45,0.0,माझे नाव राहुल आहे.,माझे नाव राहुल आहे
+short,1,32,0,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,1,32,0,mr-short-09,mr,37,0.0,दार बंद कर.,दार बंद कर
+short,1,32,0,mr-short-10,mr,41,0.0714,आज खूप गरम आहे.,आज खूब गरम आहे
+short,1,32,0,hi-en-short-01,hi-en,39,0.2,Meeting कब है?,मीटिंग कब है?
+short,1,32,0,hi-en-short-02,hi-en,43,0.2105,Phone charge कर दो।,फोन चार्ज कर दो
+short,1,32,0,hi-en-short-03,hi-en,44,0.2105,मैं office में हूँ।,मैं ओफिस में हूँ.
+short,1,32,0,hi-en-short-04,hi-en,41,0.1333,Exam अच्छा गया।,एक्जाम अच्छा गया
+short,1,32,0,hi-en-short-05,hi-en,41,0.2667,Please जल्दी आओ।,प्लीज जल्दी आओ
+short,1,32,0,hi-en-short-06,hi-en,36,0.25,Bus late है।,बस लेट है
+short,1,32,0,hi-en-short-07,hi-en,44,0.1,मेरा laptop बंद है।,मेरा लैप्टॉप बंध है
+short,1,32,0,hi-en-short-08,hi-en,43,0.0,Class cancel हो गई।,Class cancel हो गई
+short,1,32,0,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा
+short,1,32,0,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लंच के बाद मिलते हैं
+study,1,32,0,en-2004,en,151,0.0909,"The same month saw another airliner overrun a runway at Mashhad and strike a wall, killing seventeen.","The same month saw another airliner overrun a runway at Mashhad and strike a wall, killing 17."
+study,1,32,0,en-1941,en,96,0.0,These couples may choose to make an adoption plan for their baby.,These couples may choose to make an adoption plan for their baby.
+study,1,32,0,en-1826,en,142,0.0,"After the accident occurred, Gibson was transported to a hospital but died shortly afterwards.","After the accident occurred, Gibson was transported to a hospital but died shortly afterwards."
+study,1,32,0,en-1700,en,92,0.0,It is thinner under the maria and thicker under the highlands.,It is thinner under the Maria and thicker under the Highlands.
+study,1,32,0,en-1660,en,171,0.0,"Romanticism had a large element of cultural determinism, drawn from writers such as Goethe, Fichte, and Schlegel.","Romanticism had a large element of cultural determinism drawn from writers such as Goethe, Fichte, and Schlegel."
+study,1,32,0,en-1696,en,187,0.0,"The two compounds react with one another to form crystals that may block kidney function, researchers at the university said.",The two compounds react with one another to form crystals that may block kidney function researchers at the university said
+study,1,32,0,en-1987,en,158,0.0,"The crash occurred high up in mountainous terrain, and is believed to have been the result of hostile fire.",The crash occurred high up in mountainous terrain and is believed to have been the result of hostile fire.
+study,1,32,0,en-1994,en,139,0.0,"Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese.","Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese."
+study,1,32,0,en-1953,en,106,0.0,He was subsequently relocated to Addenbrooke's Hospital in Cambridge.,He was subsequently relocated to Addenbrooke's Hospital in Cambridge.
+study,1,32,0,en-1882,en,191,0.0,"Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago.","Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago."
+study,1,32,0,hi-1917,hi,157,0.0361,रोम में अलग-अलग जगहों पर कई बड़े टेलीविज़न स्क्रीन लगाए गए ताकि लोग समारोह देख सकें.,रोम में अलग अलग जगहों पर कई बड़े टेलिविजन स्क्रीन लगाय गए ताकि लोग समारोह देख सकें
+study,1,32,0,hi-1744,hi,168,0.092,"रॉस्बी संख्या जितनी छोटी होगी, चुंबकीय उत्क्रमण के संबंध में तारा उतना ही कम सक्रिय होगा.","रोजबी संख्या जितनी छोटी होगी, चुम्बकी उत्करमण के संबंद में तारा उतना ही कम सक्रिय होगा"
+study,1,32,0,hi-1660,hi,190,0.051,"रूमानियत में सांस्कृतिक नियतिवाद का बड़ा तत्व था, जो गोएथे, फिच्ते और श्लेगल जैसे लेखकों से लिया गया.","रुमानियत में सांस्कृतिक नियतिवाद का बड़ा तत्व था जो गोय थे, फिच्टे और श्लेगल जैसे लेकों से लिया गया"
+study,1,32,0,hi-1728,hi,129,0.0896,गोभी का जूस अम्लीय या आधारभूत (क्षारीय) रसायन के आधार पर रंग बदलता है.,गोभी का जूस अमलिय या आधारभूत शारिय रसायन के आधार पर रंग बदलता है
+study,1,32,0,hi-1987,hi,147,0.0658,पहाड़ी इलाकों में ज़्यादा दुर्घटना हुई. इसकी वजह आपसी दुश्मनी को माना जाता है.,पहाडी इलाकों में ज्यादा दुरघटना हुई इसकी वज़े आपसी दुश्मनी को माना जाता है
+study,1,32,0,hi-1679,hi,133,0.0857,एरोस्मिथ ने अपने दौरे के अपने शेष संगीत कार्यक्रमों को रद्द कर दिया है.,एरोस्मित ने अपने दौरे के अपने शेष संगीत कारेकरमों को रद कर दिया है
+study,1,32,0,hi-1720,hi,151,0.0625,हॉट चॉकलेट बेल्जियम के मानकों पर बनी है. फलों का जूस महंगा है लेकिन बहुत अच्छा है.,होट चॉकलेट बैलजियम के मानको पर बनी है फलों का जूस महेंगा है लेकिन बहुत अच्छा है
+study,1,32,0,hi-1737,hi,141,0.0137,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी सामाजिक बिल्लियाँ हैं.,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी सामाजिक बिल्लियां हैं
+study,1,32,0,hi-1870,hi,147,0.0658,पिरामिडों पर दृश्य प्रदर्शित किए जाते हैं और विभिन्न पिरामिड दिखाये जाते हैं,पिरामिडों पर द्रिश्य प्रदर्शित किये जाते हैं और विभिन्न पिरामिड दिखाये जाते हैं
+study,1,32,0,hi-1799,hi,165,0.0118,"बुधवार के आयोजन के बाद, कारपानेडो ने चैंपियनशिप में दो इंडिविज़ुअल रेस में हिस्सा लिया.",बुधवार के आयोजन के बाद कारपानेडो ने चैंपियनशिप में दो इंडिविजुअल रेस में हिस्सा लिया
+study,1,32,0,mr-1910,mr,125,0.2295,"पॅरिसवासीयांची अहंकारी, उद्धट आणि गर्विष्ठ असण्याची ख्याती आहे.",पैरिस वासियांची अहंकारी उद्धट आणी गर्विष्ट असनेची ख्यातिया है
+study,1,32,0,mr-1746,mr,158,0.141,झाडे त्यांचे अन्न सूर्यापासून प्रकाशसंश्लेषणद्वारे तयार करतात. ते सावलीही देतात,ज्हाडे त्यांचे अन्न सूर्या पासून प्रकाश संचलेशन द्वारे तयार करतात ते सावली ही देतात
+study,1,32,0,mr-1661,mr,188,0.125,चीनच्या आर्थिक आउटपुटवर आधारित ते ठरवले जाईल असे म्हणून त्यांनी कटसाठी कोणतीही संख्या ठरवली नाही.,चीन चा आर्थिक आउटपुट वर आधारित ते ठरवले जायल असे मणून त्याननी कटसाथी कोणती ही संख्या ठरवली नहीं।
+study,1,32,0,mr-1737,mr,155,0.0779,"सिंह सर्वाधिक सामाजिक मांजरी आहेत, ज्या प्राइड्स नावाच्या मोठ्या समूहात राहतात.",सिंग् सर्वाधिक सामाजिक मांजरी आहेथ ज्या प्राइट्स नावाच्या मोठ्या समुहात रहतात।
+study,1,32,0,mr-1991,mr,202,0.099,"युरोपिय इतिहासाच्या या कालावधीत, कॅथॉलिक चर्च, जे समृद्ध आणि शक्तिशाली बनले होते, त्याची छाननी सुरु झाली.",यूरोपिय इतिहासाचा या कालावधीत कैथोलिक चर्च जे सम्रुद्ध आणि शक्तिशाली बनले होते त्याची छाननी सुरू जाली
+study,1,32,0,mr-1679,mr,114,0.2321,एरोस्मिथनी प्रवासातील उरलेल्या कोन्सर्ट रद्द केल्या आहेत.,एरो स्मित्नी प्रवासातील उरलेला कॉंसर्ट रद केले आहेत
+study,1,32,0,mr-1731,mr,141,0.2254,द्वीपसमूह आणि तलावांमध्ये आपल्याला आवश्यकपणे यॉट  आवश्यकच असतात असे  नाही.,द्वीप समू आणि तलावान मधे आपलेला आवश्यक पणे योट आवश्यक अच अस्तात असे नहीं
+study,1,32,0,mr-1739,mr,193,0.1649,मक्काच्या उत्तरेकडे पर्वतराजीमधील एकावर असलेली ही गुहा बाकीच्या जगापासून पूर्णपणे विलग झालेली आहे.,मक्का चा उत्रे कड़े परवत राजी मधील एकावर असलेली ही गुहा बाकी चा जगापासुन पूर्ण पणे विलक जालेली आहे
+study,1,32,0,mr-1870,mr,153,0.1429,ही दृश्ये पिरॅमिड्सवर प्रदर्शित करुन आणि विविध पिरॅमिड्स प्रकाशमान केले जातात.,ही द्रिश्य पिरामिट्स वर प्रदर्शित करुन आणि विविद पिरामिट्स प्रकाश्मान केले जातात।
+study,1,32,0,mr-1802,mr,110,0.0727,इंटरनेट सामूहिक आणि परस्परसंबंधित दोन्ही घटक एकत्र करते.,इंटरनेट सामुहिक आणि परस्पर संबंधित दोनी घटक एकत्र करते
+study,1,32,0,hi-en-01,hi-en,71,0.1818,कल मेरी office में एक important meeting है।,कल मेरी ओफिस में एक इंपोर्टन मीटिंग है
+study,1,32,0,hi-en-02,hi-en,54,0.1143,मुझे अपना phone charge करना है।,मुझे अपना फोन चार्ज करना है
+study,1,32,0,hi-en-03,hi-en,69,0.0,क्या तुमने आज का homework complete किया?,क्या तुमने आज का homework complete किया?
+study,1,32,0,hi-en-04,hi-en,58,0.1667,इस weekend हम movie देखने चलेंगे।,इस वीकेन हम मूवी देखने चलेंगे
+study,1,32,0,hi-en-05,hi-en,55,0.0857,मेरा laptop बहुत slow चल रहा है।,मेरा लैपटॉप बहुत स्लो चल रहा है
+study,1,32,0,hi-en-06,hi-en,52,0.3824,Please मुझे वह file email कर दो।,प्लीज मुझे वो फाइल इमेल कर दो
+study,1,32,0,hi-en-07,hi-en,62,0.175,आज traffic की वजह से मैं late हो गया।,आज ट्राफिक की वज़े से मैं लेट हो गया
+study,1,32,0,hi-en-08,hi-en,79,0.0,हमारे college की exam अगले month से start होगी।,हमारे college की exam अगले month से start होगी
+study,1,32,0,hi-en-09,hi-en,62,0.2619,यह new app download करना बहुत easy है।,यह न्यू आप डाउनलोड करना बहुत इजी है
+study,1,32,0,hi-en-10,hi-en,75,0.2449,Doctor ने मुझे daily exercise करने को कहा है।,डॉक्टर ने मुझे डेली एक्सरसाइस करने को कहा है
+study,1,32,0,mr-en-01,mr-en,79,0.1957,उद्या माझी office मध्ये important meeting आहे.,उद्या माजी ओफिस मधे इंपोर्टन्ट मीटिंग आहे।
+study,1,32,0,mr-en-02,mr-en,58,0.2222,मला माझा phone charge करायचा आहे.,मला माझा फोन चार्ज कराई चाहे
+study,1,32,0,mr-en-03,mr-en,59,0.3429,तू आजचा homework complete केलास का?,तु आच्छा हम्वक कम्प्लीट केलास का?
+study,1,32,0,mr-en-04,mr-en,60,0.2105,या weekend ला आपण movie बघायला जाऊ.,या वीकेंडला अपन मुवी बघायला जाओ।
+study,1,32,0,mr-en-05,mr-en,50,0.2333,माझा laptop खूप slow चालतोय.,माझा लैप्टॉप खूब स्लो चालतो है।
+study,1,32,0,mr-en-06,mr-en,48,0.4138,Please मला ती file email कर.,प्लीज मलाती फाइल इमेल कर।
+study,1,32,0,mr-en-07,mr-en,51,0.2581,आज traffic मुळे मला late झाला.,आज ट्रैफिक मुणे मला लेट जाला।
+study,1,32,0,mr-en-08,mr-en,103,0.2542,आमच्या college ची exam पुढच्या month पासून start होणार आहे.,आमचा कॉलेजची एग्जाम पुडचा मंत पासुन स्टार्ट होना राहे
+study,1,32,0,mr-en-09,mr-en,62,0.3171,हे new app download करणं खूप easy आहे.,हे न्यू आप डाउनलोड करना खूब इजी आहे
+study,1,32,0,mr-en-10,mr-en,85,0.3208,Doctor ने मला daily exercise करायला सांगितलं आहे.,डॉक्तर ने मला देली एक्सरसाइज करायला सांगित लाहे
+short,0,16,1,en-short-01,en,29,3.4,Hello.,Thanks for watching!
+short,0,16,1,en-short-02,en,33,1.875,Hi there.,Thanks for watching!
+short,0,16,1,en-short-03,en,34,0.6667,Thank you.,"Oh, no."
+short,0,16,1,en-short-04,en,36,1.6,"Yes, please.",Thanks for watching!
+short,0,16,1,en-short-05,en,40,1.0,See you tomorrow.,Thanks for watching!
+short,0,16,1,en-short-06,en,35,1.3636,How are you?,Thanks for watching!
+short,0,16,1,en-short-07,en,45,0.8571,"Good morning, everyone.",Thanks for watching!
+short,0,16,1,en-short-08,en,43,0.0,Where is the station?,Where is the station?
+short,0,16,1,en-short-09,en,44,0.8182,Please open the window.,Thanks for watching!
+short,0,16,1,en-short-10,en,47,0.1538,The meeting starts at nine.,The meeting starts at 9.
+short,0,16,1,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,0,16,1,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,0,16,1,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,0,16,1,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए
+short,0,16,1,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,0,16,1,hi-short-06,hi,40,0.0,कल मिलते हैं।,कल मिलते हैं
+short,0,16,1,hi-short-07,hi,44,0.0,मेरा नाम राहुल है।,मेरा नाम राहुल है
+short,0,16,1,hi-short-08,hi,42,0.0714,स्टेशन कहाँ है?,स्टेशन कहा है?
+short,0,16,1,hi-short-09,hi,44,0.0588,दरवाज़ा बंद कर दो।,दरवाजा बंद कर दो
+short,0,16,1,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है।
+short,0,16,1,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,0,16,1,mr-short-02,mr,35,0.1429,धन्यवाद.,धन्यबाद
+short,0,16,1,mr-short-03,mr,43,0.1333,तुम्ही कसे आहात?,तुम ही कसे आहाद?
+short,0,16,1,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे
+short,0,16,1,mr-short-05,mr,41,0.0769,हे कितीला आहे?,हे कितीला हे
+short,0,16,1,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,0,16,1,mr-short-07,mr,45,0.0556,माझे नाव राहुल आहे.,माझे नाव राहूल आहे
+short,0,16,1,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,0,16,1,mr-short-09,mr,37,0.0,दार बंद कर.,दार बंद कर
+short,0,16,1,mr-short-10,mr,41,0.2857,आज खूप गरम आहे.,आज खुब गरम है।
+short,0,16,1,hi-en-short-01,hi-en,39,0.0,Meeting कब है?,Meeting कब है?
+short,0,16,1,hi-en-short-02,hi-en,43,0.2105,Phone charge कर दो।,फोन चार्ज कर दो
+short,0,16,1,hi-en-short-03,hi-en,44,0.2105,मैं office में हूँ।,मैं ओफिस में हूँ
+short,0,16,1,hi-en-short-04,hi-en,41,0.2,Exam अच्छा गया।,एकसाम अच्छा गया
+short,0,16,1,hi-en-short-05,hi-en,41,0.3333,Please जल्दी आओ।,प्लीज जल्दी ओ
+short,0,16,1,hi-en-short-06,hi-en,36,0.25,Bus late है।,बस लेट है
+short,0,16,1,hi-en-short-07,hi-en,44,0.15,मेरा laptop बंद है।,मेरा लैप्टॉब बंध है
+short,0,16,1,hi-en-short-08,hi-en,43,0.0,Class cancel हो गई।,class cancel हो गई
+short,0,16,1,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा
+short,0,16,1,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लंच के बाद मिलते हैं
+short,1,16,1,en-short-01,en,29,0.0,Hello.,Hello!
+short,1,16,1,en-short-02,en,33,0.0,Hi there.,Hi there.
+short,1,16,1,en-short-03,en,34,0.0,Thank you.,Thank you.
+short,1,16,1,en-short-04,en,36,0.0,"Yes, please.","Yes, please."
+short,1,16,1,en-short-05,en,40,0.0,See you tomorrow.,See you tomorrow.
+short,1,16,1,en-short-06,en,35,0.0,How are you?,How are you?
+short,1,16,1,en-short-07,en,45,0.0,"Good morning, everyone.","Good morning, everyone."
+short,1,16,1,en-short-08,en,43,0.0,Where is the station?,Where is the station?
+short,1,16,1,en-short-09,en,44,0.0,Please open the window.,Please open the window.
+short,1,16,1,en-short-10,en,47,0.1538,The meeting starts at nine.,The meeting starts at 9.
+short,1,16,1,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,1,16,1,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,1,16,1,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,1,16,1,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए
+short,1,16,1,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,1,16,1,hi-short-06,hi,40,0.0,कल मिलते हैं।,कल मिलते हैं
+short,1,16,1,hi-short-07,hi,44,0.0588,मेरा नाम राहुल है।,मेरा नाम राहूल है
+short,1,16,1,hi-short-08,hi,42,0.0714,स्टेशन कहाँ है?,स्टेशन कहा है?
+short,1,16,1,hi-short-09,hi,44,0.1176,दरवाज़ा बंद कर दो।,दर्वाजा बंद कर दो
+short,1,16,1,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है
+short,1,16,1,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,1,16,1,mr-short-02,mr,35,0.0,धन्यवाद.,धन्यवाद
+short,1,16,1,mr-short-03,mr,43,0.2,तुम्ही कसे आहात?,तुमी कसे आहाद?
+short,1,16,1,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे
+short,1,16,1,mr-short-05,mr,41,0.4615,हे कितीला आहे?,एक तीला है
+short,1,16,1,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,1,16,1,mr-short-07,mr,45,0.2222,माझे नाव राहुल आहे.,माझे नाव राहोला है
+short,1,16,1,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,1,16,1,mr-short-09,mr,37,0.0,दार बंद कर.,दार बंद कर
+short,1,16,1,mr-short-10,mr,41,0.2857,आज खूप गरम आहे.,आज खूब गरमा है
+short,1,16,1,hi-en-short-01,hi-en,39,0.2,Meeting कब है?,मीटिंग कब है
+short,1,16,1,hi-en-short-02,hi-en,43,0.2105,Phone charge कर दो।,फोन चार्ज कर दो
+short,1,16,1,hi-en-short-03,hi-en,44,0.2105,मैं office में हूँ।,मैं ओफिस में हूँ
+short,1,16,1,hi-en-short-04,hi-en,41,0.1333,Exam अच्छा गया।,एक्जाम अच्छा गया
+short,1,16,1,hi-en-short-05,hi-en,41,0.2667,Please जल्दी आओ।,प्लीज जल्दी आओ
+short,1,16,1,hi-en-short-06,hi-en,36,0.25,Bus late है।,बस लेते हैं
+short,1,16,1,hi-en-short-07,hi-en,44,0.1,मेरा laptop बंद है।,मेरा लैप्टॉप बंध है
+short,1,16,1,hi-en-short-08,hi-en,43,0.0,Class cancel हो गई।,Class cancel हो गई
+short,1,16,1,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा
+short,1,16,1,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लंच के बाद मिलते हैं
+study,1,16,1,en-2004,en,151,0.0909,"The same month saw another airliner overrun a runway at Mashhad and strike a wall, killing seventeen.","The same month saw another airliner overrun a runway at Mashhad and strike a wall, killing 17."
+study,1,16,1,en-1941,en,96,0.0,These couples may choose to make an adoption plan for their baby.,these couples may choose to make an adoption plan for their baby
+study,1,16,1,en-1826,en,142,0.0,"After the accident occurred, Gibson was transported to a hospital but died shortly afterwards.","After the accident occurred, Gibson was transported to a hospital but died shortly afterwards."
+study,1,16,1,en-1700,en,92,0.0,It is thinner under the maria and thicker under the highlands.,It is thinner under the Maria and thicker under the Highlands.
+study,1,16,1,en-1660,en,171,0.0,"Romanticism had a large element of cultural determinism, drawn from writers such as Goethe, Fichte, and Schlegel.","Romanticism had a large element of cultural determinism drawn from writers such as Goethe, Fichte, and Schlegel."
+study,1,16,1,en-1696,en,187,0.0,"The two compounds react with one another to form crystals that may block kidney function, researchers at the university said.","The two compounds react with one another to form crystals that may block kidney function, researchers at the university said."
+study,1,16,1,en-1987,en,158,0.0,"The crash occurred high up in mountainous terrain, and is believed to have been the result of hostile fire.",The crash occurred high up in mountainous terrain and is believed to have been the result of hostile fire.
+study,1,16,1,en-1994,en,139,0.0,"Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese.","Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese."
+study,1,16,1,en-1953,en,106,0.0,He was subsequently relocated to Addenbrooke's Hospital in Cambridge.,He was subsequently relocated to Addenbrooke's Hospital in Cambridge.
+study,1,16,1,en-1882,en,191,0.0,"Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago.","Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago."
+study,1,16,1,hi-1917,hi,157,0.0602,रोम में अलग-अलग जगहों पर कई बड़े टेलीविज़न स्क्रीन लगाए गए ताकि लोग समारोह देख सकें.,रोम में अलग-अलग जगहों पर कई बड़े टेलिविजन स्क्रीन लगाये गए ताकि लोग समारो देख सकें
+study,1,16,1,hi-1744,hi,168,0.1034,"रॉस्बी संख्या जितनी छोटी होगी, चुंबकीय उत्क्रमण के संबंध में तारा उतना ही कम सक्रिय होगा.","रोजबी संख्या जितनी छोटी होगी, चुमकी उत्करमन के संबंद में तारा उतना ही कम सक्रिय होगा"
+study,1,16,1,hi-1660,hi,190,0.0612,"रूमानियत में सांस्कृतिक नियतिवाद का बड़ा तत्व था, जो गोएथे, फिच्ते और श्लेगल जैसे लेखकों से लिया गया.","रुमानियत में सांस्कृतिक नियतिवात का बड़ा तत्व था जो गोयते, फिचते और श्लेगल जैसे लेकों से लिया गया"
+study,1,16,1,hi-1728,hi,129,0.1045,गोभी का जूस अम्लीय या आधारभूत (क्षारीय) रसायन के आधार पर रंग बदलता है.,गोभी का जूस अमलिय या आधार भूत शारिय रसायन के आधार पर रंग बदलता है
+study,1,16,1,hi-1987,hi,147,0.0658,पहाड़ी इलाकों में ज़्यादा दुर्घटना हुई. इसकी वजह आपसी दुश्मनी को माना जाता है.,पहाडी इलाकों में ज्यादा दुरघटना हुई इसकी वज़े आपसी दुश्मनी को माना जाता है
+study,1,16,1,hi-1679,hi,133,0.0857,एरोस्मिथ ने अपने दौरे के अपने शेष संगीत कार्यक्रमों को रद्द कर दिया है.,एरोस्मित ने अपने दौरे के अपने शेष संगीत कारेकरमों को रद कर दिया है
+study,1,16,1,hi-1720,hi,151,0.0375,हॉट चॉकलेट बेल्जियम के मानकों पर बनी है. फलों का जूस महंगा है लेकिन बहुत अच्छा है.,हॉट चॉकलेट बेलजियम के मानको पर बनी है फलो का जूस महंगा है लेकिन बहुत अच्छा है
+study,1,16,1,hi-1737,hi,141,0.0137,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी सामाजिक बिल्लियाँ हैं.,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी सामाजिक बिल्लियां हैं
+study,1,16,1,hi-1870,hi,147,0.0921,पिरामिडों पर दृश्य प्रदर्शित किए जाते हैं और विभिन्न पिरामिड दिखाये जाते हैं,पिरामिडों पर द्रिश्य प्रदर्शित किये जाते हैं और विभिन पिरामिड दिखाये जाते हैं
+study,1,16,1,hi-1799,hi,165,0.0824,"बुधवार के आयोजन के बाद, कारपानेडो ने चैंपियनशिप में दो इंडिविज़ुअल रेस में हिस्सा लिया.",बुद्वार के आयोजन के बाद कारपानेडो ने चैम्पियन निप में दो इंडिविजुअल रेस में हिस्सा लिया
+study,1,16,1,mr-1910,mr,125,0.2623,"पॅरिसवासीयांची अहंकारी, उद्धट आणि गर्विष्ठ असण्याची ख्याती आहे.",पैरिस वासियांची हंकारी उधट आणि गर्विष्ट असनेची ख्यातिया है।
+study,1,16,1,mr-1746,mr,158,0.1282,झाडे त्यांचे अन्न सूर्यापासून प्रकाशसंश्लेषणद्वारे तयार करतात. ते सावलीही देतात,ज्जाडे त्यांचे अन्न सूर्या पासून प्रकाश संशलेशन द्वारे तयार करतात ते सावली ही देतात
+study,1,16,1,mr-1661,mr,188,0.1458,चीनच्या आर्थिक आउटपुटवर आधारित ते ठरवले जाईल असे म्हणून त्यांनी कटसाठी कोणतीही संख्या ठरवली नाही.,चीन चा आर्थिक आउटपुट वर आधारित ठरवले जाईल असे मडून त्यानी कट साथी कोणती ही संख्या ठरवली नाही।
+study,1,16,1,mr-1737,mr,155,0.1818,"सिंह सर्वाधिक सामाजिक मांजरी आहेत, ज्या प्राइड्स नावाच्या मोठ्या समूहात राहतात.",सिंग् सर्वाधिक सामाजिक मांजरी आहित जब राइट्स नावाचा मोठ्य समुहात रहतात।
+study,1,16,1,mr-1991,mr,202,0.1386,"युरोपिय इतिहासाच्या या कालावधीत, कॅथॉलिक चर्च, जे समृद्ध आणि शक्तिशाली बनले होते, त्याची छाननी सुरु झाली.",यूरोपी एतिहासाचा या कालावधित कैथोलिक चर्च जे सम्रुद्ध आणि शक्तिशाली बनले होते त्याची चाननी सुरुझाली
+study,1,16,1,mr-1679,mr,114,0.1786,एरोस्मिथनी प्रवासातील उरलेल्या कोन्सर्ट रद्द केल्या आहेत.,एरोस मिथनी प्रवासातील उरलेलया कॉंसर्ट रद्ध केले आहित
+study,1,16,1,mr-1731,mr,141,0.1549,द्वीपसमूह आणि तलावांमध्ये आपल्याला आवश्यकपणे यॉट  आवश्यकच असतात असे  नाही.,द्वीप समू आणी तलावान मध्ये आपलेला आवश्यकपणे योट आवश्यकच असतात असे नहीं।
+study,1,16,1,mr-1739,mr,193,0.1959,मक्काच्या उत्तरेकडे पर्वतराजीमधील एकावर असलेली ही गुहा बाकीच्या जगापासून पूर्णपणे विलग झालेली आहे.,मक्का चा उत्रे कड़े पर्वत राजी मधिल एकावर असलेली ही गोहा बाकी चा जगा पासुन पुरण पणे विलग जालेली आहे
+study,1,16,1,mr-1870,mr,153,0.1688,ही दृश्ये पिरॅमिड्सवर प्रदर्शित करुन आणि विविध पिरॅमिड्स प्रकाशमान केले जातात.,ही द्रिश्य पिरामिट्स वर प्रदर्शित करून आणि विवीद पिरामिट्स प्रकाश्मान केले जातात।
+study,1,16,1,mr-1802,mr,110,0.1818,इंटरनेट सामूहिक आणि परस्परसंबंधित दोन्ही घटक एकत्र करते.,इंटरनेट सामुहिक आणी परस पर संबंदे दोनी घटक एकतर करते।
+study,1,16,1,hi-en-01,hi-en,71,0.1818,कल मेरी office में एक important meeting है।,कल मेरी ओफिस में एक इंपोर्टन मीटिंग है
+study,1,16,1,hi-en-02,hi-en,54,0.1143,मुझे अपना phone charge करना है।,मुझे अपना फोन चार्ज करना है
+study,1,16,1,hi-en-03,hi-en,69,0.2308,क्या तुमने आज का homework complete किया?,क्या तुमने आज का होमर कमप्लीट किया?
+study,1,16,1,hi-en-04,hi-en,58,0.1667,इस weekend हम movie देखने चलेंगे।,इस वीकेन हम मूवी देखने चलेंगे
+study,1,16,1,hi-en-05,hi-en,55,0.0,मेरा laptop बहुत slow चल रहा है।,मेरा laptop बहुत slow चल रहा है
+study,1,16,1,hi-en-06,hi-en,52,0.3824,Please मुझे वह file email कर दो।,प्लीज मुझे वो फाइल इमेल कर दो
+study,1,16,1,hi-en-07,hi-en,62,0.05,आज traffic की वजह से मैं late हो गया।,आज traffic की वज़े से मैं late हो गया
+study,1,16,1,hi-en-08,hi-en,79,0.1875,हमारे college की exam अगले month से start होगी।,हमारे कॉलेज की एकजाम अगले मन्त से स्टार्ट होगी
+study,1,16,1,hi-en-09,hi-en,62,0.2619,यह new app download करना बहुत easy है।,यह न्यू आप डाउनलोड करना बहुत इजी है
+study,1,16,1,hi-en-10,hi-en,75,0.2449,Doctor ने मुझे daily exercise करने को कहा है।,डॉक्टर ने मुझे डेली एक्सरसाइस करने को कहा है
+study,1,16,1,mr-en-01,mr-en,79,0.1957,उद्या माझी office मध्ये important meeting आहे.,उद्या माझी ओफिस मद्दे इंपोर्टन्ट मीटिंग आहे।
+study,1,16,1,mr-en-02,mr-en,58,0.2222,मला माझा phone charge करायचा आहे.,मला माझा फोन चार्ज कराई चाहे
+study,1,16,1,mr-en-03,mr-en,59,0.3429,तू आजचा homework complete केलास का?,तु आच्छा हम्वक कम्प्लीट केलास का
+study,1,16,1,mr-en-04,mr-en,60,0.2368,या weekend ला आपण movie बघायला जाऊ.,या वीकेंडला आपन मुवी बगायला जाओ
+study,1,16,1,mr-en-05,mr-en,50,0.2333,माझा laptop खूप slow चालतोय.,माझा लैप्टॉप खूब स्लो चालतो है।
+study,1,16,1,mr-en-06,mr-en,48,0.4138,Please मला ती file email कर.,प्लीज मलाती फाइल इमेल कर।
+study,1,16,1,mr-en-07,mr-en,51,0.2581,आज traffic मुळे मला late झाला.,आज ट्रैफिक मुणे मला लेट जाला।
+study,1,16,1,mr-en-08,mr-en,103,0.2203,आमच्या college ची exam पुढच्या month पासून start होणार आहे.,आमचा कॉलेजची एग्जाम पुढच्या मंत पासून स्टार्ट होना रहे।
+study,1,16,1,mr-en-09,mr-en,62,0.3415,हे new app download करणं खूप easy आहे.,हे न्यू आप डाउनलोग करनंग खूब इजी आहे
+study,1,16,1,mr-en-10,mr-en,85,0.3585,Doctor ने मला daily exercise करायला सांगितलं आहे.,दौक्तर ने मला देली एक्सरसाइस करायला सांगित ला है।
+short,0,32,1,en-short-01,en,29,3.4,Hello.,Thanks for watching!
+short,0,32,1,en-short-02,en,33,1.875,Hi there.,Thanks for watching!
+short,0,32,1,en-short-03,en,34,1.3333,Thank you.,Thanks for watching!
+short,0,32,1,en-short-04,en,36,1.6,"Yes, please.",Thanks for watching!
+short,0,32,1,en-short-05,en,40,0.8125,See you tomorrow.,BOOM!
+short,0,32,1,en-short-06,en,35,1.3636,How are you?,Thanks for watching!
+short,0,32,1,en-short-07,en,45,0.8571,"Good morning, everyone.",Thanks for watching!
+short,0,32,1,en-short-08,en,43,0.0,Where is the station?,Where is the station?
+short,0,32,1,en-short-09,en,44,0.8182,Please open the window.,Thanks for watching!
+short,0,32,1,en-short-10,en,47,0.1538,The meeting starts at nine.,The meeting starts at 9.
+short,0,32,1,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,0,32,1,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,0,32,1,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,0,32,1,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए।
+short,0,32,1,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,0,32,1,hi-short-06,hi,40,0.0833,कल मिलते हैं।,कल मिलते है
+short,0,32,1,hi-short-07,hi,44,0.0,मेरा नाम राहुल है।,मेरा नाम राहुल है
+short,0,32,1,hi-short-08,hi,42,0.0714,स्टेशन कहाँ है?,स्टेशन कहा है?
+short,0,32,1,hi-short-09,hi,44,0.0588,दरवाज़ा बंद कर दो।,दरवाजा बंद कर दो
+short,0,32,1,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है
+short,0,32,1,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,0,32,1,mr-short-02,mr,35,0.0,धन्यवाद.,धन्यवाद
+short,0,32,1,mr-short-03,mr,43,0.0667,तुम्ही कसे आहात?,तुम्ही कसे आहाद?
+short,0,32,1,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे
+short,0,32,1,mr-short-05,mr,41,0.0769,हे कितीला आहे?,हे कितीला हे
+short,0,32,1,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,0,32,1,mr-short-07,mr,45,0.0,माझे नाव राहुल आहे.,माझे नाव राहुल आहे।
+short,0,32,1,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,0,32,1,mr-short-09,mr,37,0.0,दार बंद कर.,दार बंद कर
+short,0,32,1,mr-short-10,mr,41,0.2143,आज खूप गरम आहे.,आज खूब गरम है।
+short,0,32,1,hi-en-short-01,hi-en,39,0.2,Meeting कब है?,मीटिंग कब है?
+short,0,32,1,hi-en-short-02,hi-en,43,0.2105,Phone charge कर दो।,फोन चार्च कर दो
+short,0,32,1,hi-en-short-03,hi-en,44,0.2105,मैं office में हूँ।,मैं ओफिस में हूँ
+short,0,32,1,hi-en-short-04,hi-en,41,0.1333,Exam अच्छा गया।,एक्जाम अच्छा गया
+short,0,32,1,hi-en-short-05,hi-en,41,0.2667,Please जल्दी आओ।,प्लीज जल्दी आओ
+short,0,32,1,hi-en-short-06,hi-en,36,0.25,Bus late है।,बुसलीट है
+short,0,32,1,hi-en-short-07,hi-en,44,0.1,मेरा laptop बंद है।,मेरा लैप्टॉप बंध है
+short,0,32,1,hi-en-short-08,hi-en,43,0.3684,Class cancel हो गई।,क्लास कैंसल हो गई
+short,0,32,1,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा
+short,0,32,1,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लंच के बाद मिलते हैं
+short,1,32,1,en-short-01,en,29,0.0,Hello.,Hello!
+short,1,32,1,en-short-02,en,33,0.0,Hi there.,Hi there!
+short,1,32,1,en-short-03,en,34,0.0,Thank you.,Thank you.
+short,1,32,1,en-short-04,en,36,0.0,"Yes, please.","Yes, please."
+short,1,32,1,en-short-05,en,40,0.0,See you tomorrow.,See you tomorrow.
+short,1,32,1,en-short-06,en,35,0.0,How are you?,How are you?
+short,1,32,1,en-short-07,en,45,0.0,"Good morning, everyone.","Good morning, everyone."
+short,1,32,1,en-short-08,en,43,0.0,Where is the station?,Where is the station?
+short,1,32,1,en-short-09,en,44,0.0,Please open the window.,Please open the window
+short,1,32,1,en-short-10,en,47,0.1538,The meeting starts at nine.,The meeting starts at 9.
+short,1,32,1,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,1,32,1,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,1,32,1,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,1,32,1,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए
+short,1,32,1,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,1,32,1,hi-short-06,hi,40,0.0,कल मिलते हैं।,कल मिलते हैं
+short,1,32,1,hi-short-07,hi,44,0.0,मेरा नाम राहुल है।,मेरा नाम राहुल है
+short,1,32,1,hi-short-08,hi,42,0.0714,स्टेशन कहाँ है?,स्टेशन कहा है?
+short,1,32,1,hi-short-09,hi,44,0.0588,दरवाज़ा बंद कर दो।,दरवाजा बंद कर दो
+short,1,32,1,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है
+short,1,32,1,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,1,32,1,mr-short-02,mr,35,0.0,धन्यवाद.,धन्यवाद
+short,1,32,1,mr-short-03,mr,43,0.2,तुम्ही कसे आहात?,तुमी कसे आहत
+short,1,32,1,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे
+short,1,32,1,mr-short-05,mr,41,0.2308,हे कितीला आहे?,हे कतीला है
+short,1,32,1,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,1,32,1,mr-short-07,mr,45,0.0556,माझे नाव राहुल आहे.,माझे नाव राहल आहे
+short,1,32,1,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,1,32,1,mr-short-09,mr,37,0.0,दार बंद कर.,दार बंद कर
+short,1,32,1,mr-short-10,mr,41,0.2857,आज खूप गरम आहे.,आज खूब गर्म है
+short,1,32,1,hi-en-short-01,hi-en,39,0.2,Meeting कब है?,मीटिंग कब है?
+short,1,32,1,hi-en-short-02,hi-en,43,0.2105,Phone charge कर दो।,फोन चार्ज कर दो
+short,1,32,1,hi-en-short-03,hi-en,44,0.0,मैं office में हूँ।,मैं Office में हूँ
+short,1,32,1,hi-en-short-04,hi-en,41,0.1333,Exam अच्छा गया।,एक्जाम अच्छा गया
+short,1,32,1,hi-en-short-05,hi-en,41,0.2667,Please जल्दी आओ।,प्लीज जल्दी आओ
+short,1,32,1,hi-en-short-06,hi-en,36,0.25,Bus late है।,बस लेट है
+short,1,32,1,hi-en-short-07,hi-en,44,0.1,मेरा laptop बंद है।,मेरा लैप्टॉप बंध है
+short,1,32,1,hi-en-short-08,hi-en,43,0.0,Class cancel हो गई।,Class cancel हो गई
+short,1,32,1,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा
+short,1,32,1,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लंच के बाद मिलते हैं
+study,1,32,1,en-2004,en,151,0.0909,"The same month saw another airliner overrun a runway at Mashhad and strike a wall, killing seventeen.","The same month saw another airliner overrun a runway at Mashhad and strike a wall, killing 17."
+study,1,32,1,en-1941,en,96,0.0,These couples may choose to make an adoption plan for their baby.,These couples may choose to make an adoption plan for their baby.
+study,1,32,1,en-1826,en,142,0.0,"After the accident occurred, Gibson was transported to a hospital but died shortly afterwards.","After the accident occurred, Gibson was transported to a hospital, but died shortly afterwards."
+study,1,32,1,en-1700,en,92,0.0,It is thinner under the maria and thicker under the highlands.,It is thinner under the Maria and thicker under the Highlands.
+study,1,32,1,en-1660,en,171,0.0,"Romanticism had a large element of cultural determinism, drawn from writers such as Goethe, Fichte, and Schlegel.","Romanticism had a large element of cultural determinism, drawn from writers such as Goethe, Fichte, and Schlegel."
+study,1,32,1,en-1696,en,187,0.0,"The two compounds react with one another to form crystals that may block kidney function, researchers at the university said.","The two compounds react with one another to form crystals that may block kidney function, researchers at the university said."
+study,1,32,1,en-1987,en,158,0.0,"The crash occurred high up in mountainous terrain, and is believed to have been the result of hostile fire.",The crash occurred high up in mountainous terrain and is believed to have been the result of hostile fire.
+study,1,32,1,en-1994,en,139,0.0,"Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese.","Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese."
+study,1,32,1,en-1953,en,106,0.0,He was subsequently relocated to Addenbrooke's Hospital in Cambridge.,he was subsequently relocated to Addenbrooke's Hospital in Cambridge
+study,1,32,1,en-1882,en,191,0.0,"Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago.","Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago."
+study,1,32,1,hi-1917,hi,157,0.0602,रोम में अलग-अलग जगहों पर कई बड़े टेलीविज़न स्क्रीन लगाए गए ताकि लोग समारोह देख सकें.,रोम में अलग-अलग जगहों पर कई बड़े टेलिविजन स्क्रीन लगाये गए ताकि लोग समारो देख सकें
+study,1,32,1,hi-1744,hi,168,0.1264,"रॉस्बी संख्या जितनी छोटी होगी, चुंबकीय उत्क्रमण के संबंध में तारा उतना ही कम सक्रिय होगा.","रोजबी संख्या जितनी छोटी होगी, चुमकी और उत्करमन के संबंद में तारा उतना ही कम सक्रिय होगा"
+study,1,32,1,hi-1660,hi,190,0.0306,"रूमानियत में सांस्कृतिक नियतिवाद का बड़ा तत्व था, जो गोएथे, फिच्ते और श्लेगल जैसे लेखकों से लिया गया.",रुमानियत में सांस्कृतिक नियतिवाद का बड़ा तत्व था जो गोए थे फिच्टे और श्लेगल जैसे लेखकों से लिया गया
+study,1,32,1,hi-1728,hi,129,0.0896,गोभी का जूस अम्लीय या आधारभूत (क्षारीय) रसायन के आधार पर रंग बदलता है.,गोभी का जूस अमलिय या आधारभूत शारिय रसायन के आधार पर रंग बदलता है।
+study,1,32,1,hi-1987,hi,147,0.0658,पहाड़ी इलाकों में ज़्यादा दुर्घटना हुई. इसकी वजह आपसी दुश्मनी को माना जाता है.,पहाडी इलाकों में ज्यादा दुरघटना हुई इसकी वज़े आपसी दुश्मनी को माना जाता है
+study,1,32,1,hi-1679,hi,133,0.1571,एरोस्मिथ ने अपने दौरे के अपने शेष संगीत कार्यक्रमों को रद्द कर दिया है.,एरोस्मित ने अपने दोरे के शेष संगीत कारेकरमों को रद्ध कर दिया है
+study,1,32,1,hi-1720,hi,151,0.025,हॉट चॉकलेट बेल्जियम के मानकों पर बनी है. फलों का जूस महंगा है लेकिन बहुत अच्छा है.,होट चॉकलेट बेल्जियम के मानकों पर बनी है फलों का जूस महेंगा है लेकिन बहुत अच्छा है
+study,1,32,1,hi-1737,hi,141,0.0274,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी सामाजिक बिल्लियाँ हैं.,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी सामाजिक बिल्लिया है
+study,1,32,1,hi-1870,hi,147,0.0921,पिरामिडों पर दृश्य प्रदर्शित किए जाते हैं और विभिन्न पिरामिड दिखाये जाते हैं,पिरामिडों पर द्रिश्य प्रदर्शित किये जाते हैं और विभिन पिरामिड दिखाये जाते हैं
+study,1,32,1,hi-1799,hi,165,0.0588,"बुधवार के आयोजन के बाद, कारपानेडो ने चैंपियनशिप में दो इंडिविज़ुअल रेस में हिस्सा लिया.",बुद्वार के आयोजन के बाद कारपान एडो ने चैंपियनशिप में दो इंडिविजुअल रेस में हिस्सा लिया
+study,1,32,1,mr-1910,mr,125,0.1967,"पॅरिसवासीयांची अहंकारी, उद्धट आणि गर्विष्ठ असण्याची ख्याती आहे.",पैरिस वासियांची अहंकारी उद्धट आणि गर्विष्ठ असनेची ख्यातिया है
+study,1,32,1,mr-1746,mr,158,0.141,झाडे त्यांचे अन्न सूर्यापासून प्रकाशसंश्लेषणद्वारे तयार करतात. ते सावलीही देतात,ज्हाडे त्यांचे अन्न सूर्या पासुन प्रकाश संशलेशन द्वारे तयार करतात ते सावली ही देतात
+study,1,32,1,mr-1661,mr,188,0.1042,चीनच्या आर्थिक आउटपुटवर आधारित ते ठरवले जाईल असे म्हणून त्यांनी कटसाठी कोणतीही संख्या ठरवली नाही.,चीन चा आर्थिक आउटपुट वर आधारित ते ठरवले जाईल असे मणून त्याननी कट साथी कोणती ही संख्या ठरवली नाही
+study,1,32,1,mr-1737,mr,155,0.0909,"सिंह सर्वाधिक सामाजिक मांजरी आहेत, ज्या प्राइड्स नावाच्या मोठ्या समूहात राहतात.",सिंग् सर्वादिक सामाजिक मांजरी आहेत जा प्राइड्स नावाच्या मोठ्या समुहात रहतात।
+study,1,32,1,mr-1991,mr,202,0.1188,"युरोपिय इतिहासाच्या या कालावधीत, कॅथॉलिक चर्च, जे समृद्ध आणि शक्तिशाली बनले होते, त्याची छाननी सुरु झाली.",यूरोपिय इतिहासाचा या कालावधित कैथोलिक चर्च जे सम्रुद्ध आणि शक्तिशाली बनले होते त्याची च्छाननी सुरुझाली
+study,1,32,1,mr-1679,mr,114,0.1964,एरोस्मिथनी प्रवासातील उरलेल्या कोन्सर्ट रद्द केल्या आहेत.,एरोस्मित नी प्रवासातील उर्लेल्या कॉंसर्ट रद्ध केले आहेथ
+study,1,32,1,mr-1731,mr,141,0.2113,द्वीपसमूह आणि तलावांमध्ये आपल्याला आवश्यकपणे यॉट  आवश्यकच असतात असे  नाही.,द्वीप समू आणि तलावान मध्या आपल्याला आवशक्पने योट आवशकच अस्तात असे नहीं
+study,1,32,1,mr-1739,mr,193,0.1959,मक्काच्या उत्तरेकडे पर्वतराजीमधील एकावर असलेली ही गुहा बाकीच्या जगापासून पूर्णपणे विलग झालेली आहे.,मक्का चा उत्रे कड़े परवत राजी मधिल एकावर असलेली ही गुहा बाकी चा जगा पासून पूर्ण पणे विलक्ष जालेली आहे
+study,1,32,1,mr-1870,mr,153,0.1818,ही दृश्ये पिरॅमिड्सवर प्रदर्शित करुन आणि विविध पिरॅमिड्स प्रकाशमान केले जातात.,ही द्रिश्ये पिरामेट्स वर प्रदर्शित करून आणी विविद पिरामेट्स प्रकाश्मान केले जातात।
+study,1,32,1,mr-1802,mr,110,0.1091,इंटरनेट सामूहिक आणि परस्परसंबंधित दोन्ही घटक एकत्र करते.,इंटरनेट सामुहिक आणि परस पर संबंदित दोनी घटक एकत्र करते
+study,1,32,1,hi-en-01,hi-en,71,0.1591,कल मेरी office में एक important meeting है।,कल मेरी ओफिस में एक इंपोर्टन्ट मीटिंग है
+study,1,32,1,hi-en-02,hi-en,54,0.1143,मुझे अपना phone charge करना है।,मुझे अपना फोन चार्ज करना है
+study,1,32,1,hi-en-03,hi-en,69,0.0,क्या तुमने आज का homework complete किया?,क्या तुमने आज का homework complete किया?
+study,1,32,1,hi-en-04,hi-en,58,0.1667,इस weekend हम movie देखने चलेंगे।,इस वीकेंद हम मूवी देखने चलेंगे
+study,1,32,1,hi-en-05,hi-en,55,0.0,मेरा laptop बहुत slow चल रहा है।,मेरा laptop बहुत slow चल रहा है
+study,1,32,1,hi-en-06,hi-en,52,0.3824,Please मुझे वह file email कर दो।,प्लीज मुझे वो फाइल इमेल कर दो
+study,1,32,1,hi-en-07,hi-en,62,0.2,आज traffic की वजह से मैं late हो गया।,आज ट्रैफिक की वज़े से मैं लेट हो गया
+study,1,32,1,hi-en-08,hi-en,79,0.1875,हमारे college की exam अगले month से start होगी।,हमारे कॉलेज की एक्जाम अगले मन से स्टार्ट होगी
+study,1,32,1,hi-en-09,hi-en,62,0.2857,यह new app download करना बहुत easy है।,यह न्यू एप डाउनलोड करना बहुत इजी है
+study,1,32,1,hi-en-10,hi-en,75,0.2449,Doctor ने मुझे daily exercise करने को कहा है।,डॉक्टर ने मुझे डेली एक्सरसाइस करने को कहा है
+study,1,32,1,mr-en-01,mr-en,79,0.2174,उद्या माझी office मध्ये important meeting आहे.,उद्या माझी ओफिस मद्दे इंपोर्टन मीटिंग आहे
+study,1,32,1,mr-en-02,mr-en,58,0.2222,मला माझा phone charge करायचा आहे.,मला माझा फोन चार्ज कराई चाहे
+study,1,32,1,mr-en-03,mr-en,59,0.2857,तू आजचा homework complete केलास का?,तु आच्छा होम्वर्क कम्प्लीट केलास का?
+study,1,32,1,mr-en-04,mr-en,60,0.1842,या weekend ला आपण movie बघायला जाऊ.,या वीकेंड ला अपन मुवी बघायला जाओ
+study,1,32,1,mr-en-05,mr-en,50,0.2333,माझा laptop खूप slow चालतोय.,माझा लैप्टॉप खूब स्लो चालतो है।
+study,1,32,1,mr-en-06,mr-en,48,0.4138,Please मला ती file email कर.,प्लीज मलाती फाइल इमेल कर।
+study,1,32,1,mr-en-07,mr-en,51,0.2581,आज traffic मुळे मला late झाला.,आज ट्रैफिक मुणे मला ले जाला।
+study,1,32,1,mr-en-08,mr-en,103,0.322,आमच्या college ची exam पुढच्या month पासून start होणार आहे.,आमचा कॉलेज ची एग्जाम पुडचा मंद पासून स्टार्ट होना रहा है
+study,1,32,1,mr-en-09,mr-en,62,0.3902,हे new app download करणं खूप easy आहे.,हे न्यू आप डाउनलोड करना खूब इजिया है
+study,1,32,1,mr-en-10,mr-en,85,0.3208,Doctor ने मला daily exercise करायला सांगितलं आहे.,डॉक्तर ने मला देली एक्सरसाइस करायला सांगित ला है।
+short,0,16,2,en-short-01,en,29,3.4,Hello.,Thanks for watching!
+short,0,16,2,en-short-02,en,33,1.875,Hi there.,Thanks for watching!
+short,0,16,2,en-short-03,en,34,5.5556,Thank you.,RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+short,0,16,2,en-short-04,en,36,1.6,"Yes, please.",Thanks for watching!
+short,0,16,2,en-short-05,en,40,1.0,See you tomorrow.,Thanks for watching!
+short,0,16,2,en-short-06,en,35,0.5455,How are you?,Thank you.
+short,0,16,2,en-short-07,en,45,0.8571,"Good morning, everyone.",Thanks for watching!
+short,0,16,2,en-short-08,en,43,0.0,Where is the station?,Where is the station?
+short,0,16,2,en-short-09,en,44,0.0,Please open the window.,Please open the window.
+short,0,16,2,en-short-10,en,47,0.1538,The meeting starts at nine.,The meeting starts at 9.
+short,0,16,2,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,0,16,2,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,0,16,2,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,0,16,2,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए
+short,0,16,2,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,0,16,2,hi-short-06,hi,40,0.0,कल मिलते हैं।,कल मिलते हैं
+short,0,16,2,hi-short-07,hi,44,0.0,मेरा नाम राहुल है।,मेरा नाम राहुल है
+short,0,16,2,hi-short-08,hi,42,0.0714,स्टेशन कहाँ है?,स्टेशन कहा है?
+short,0,16,2,hi-short-09,hi,44,0.0588,दरवाज़ा बंद कर दो।,दरवाजा बंद कर दो
+short,0,16,2,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है
+short,0,16,2,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,0,16,2,mr-short-02,mr,35,0.0,धन्यवाद.,धन्यवाद
+short,0,16,2,mr-short-03,mr,43,0.0,तुम्ही कसे आहात?,तुम्ही कसे आहात?
+short,0,16,2,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे
+short,0,16,2,mr-short-05,mr,41,0.0769,हे कितीला आहे?,हे कितीला हे
+short,0,16,2,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,0,16,2,mr-short-07,mr,45,0.1667,माझे नाव राहुल आहे.,माधे नाव राहुलाहे
+short,0,16,2,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,0,16,2,mr-short-09,mr,37,0.0,दार बंद कर.,दार बंद कर
+short,0,16,2,mr-short-10,mr,41,0.0714,आज खूप गरम आहे.,आज खूब गरम आहे।
+short,0,16,2,hi-en-short-01,hi-en,39,0.2,Meeting कब है?,मिटिंग कब है?
+short,0,16,2,hi-en-short-02,hi-en,43,0.7895,Phone charge कर दो।,करते हैं
+short,0,16,2,hi-en-short-03,hi-en,44,0.2105,मैं office में हूँ।,मैं ओफिस में हूँ
+short,0,16,2,hi-en-short-04,hi-en,41,0.1333,Exam अच्छा गया।,एग्जाम अच्छा गया
+short,0,16,2,hi-en-short-05,hi-en,41,0.2667,Please जल्दी आओ।,प्लीज जल्दी आओ
+short,0,16,2,hi-en-short-06,hi-en,36,0.1667,Bus late है।,बुस लेट है
+short,0,16,2,hi-en-short-07,hi-en,44,0.05,मेरा laptop बंद है।,मेरा लैप्टॉप बंद है।
+short,0,16,2,hi-en-short-08,hi-en,43,0.7895,Class cancel हो गई।,सब्सक्राइब
+short,0,16,2,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा
+short,0,16,2,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लाँच के बाद मिलते हैं
+short,1,16,2,en-short-01,en,29,0.0,Hello.,Hello.
+short,1,16,2,en-short-02,en,33,0.0,Hi there.,Hi there!
+short,1,16,2,en-short-03,en,34,0.0,Thank you.,thank you
+short,1,16,2,en-short-04,en,36,0.0,"Yes, please.","Yes, please"
+short,1,16,2,en-short-05,en,40,0.0,See you tomorrow.,See you tomorrow.
+short,1,16,2,en-short-06,en,35,0.0,How are you?,How are you?
+short,1,16,2,en-short-07,en,45,0.0,"Good morning, everyone.","Good morning, everyone."
+short,1,16,2,en-short-08,en,43,0.0,Where is the station?,Where is the station?
+short,1,16,2,en-short-09,en,44,0.0,Please open the window.,Please open the window.
+short,1,16,2,en-short-10,en,47,0.1538,The meeting starts at nine.,The meeting starts at 9.
+short,1,16,2,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,1,16,2,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,1,16,2,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,1,16,2,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए
+short,1,16,2,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,1,16,2,hi-short-06,hi,40,0.0,कल मिलते हैं।,कल मिलते हैं
+short,1,16,2,hi-short-07,hi,44,0.0,मेरा नाम राहुल है।,मेरा नाम राहुल है
+short,1,16,2,hi-short-08,hi,42,0.5714,स्टेशन कहाँ है?,Station कहां है?
+short,1,16,2,hi-short-09,hi,44,0.0588,दरवाज़ा बंद कर दो।,दरवाजा बंद कर दो
+short,1,16,2,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है
+short,1,16,2,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,1,16,2,mr-short-02,mr,35,0.0,धन्यवाद.,धन्यवाद
+short,1,16,2,mr-short-03,mr,43,0.0667,तुम्ही कसे आहात?,तुम्ही कसे आहाद
+short,1,16,2,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे
+short,1,16,2,mr-short-05,mr,41,0.4615,हे कितीला आहे?,एक तीला है
+short,1,16,2,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,1,16,2,mr-short-07,mr,45,0.0556,माझे नाव राहुल आहे.,माझे नाव रहुल आहे
+short,1,16,2,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,1,16,2,mr-short-09,mr,37,0.0,दार बंद कर.,दार बंद कर
+short,1,16,2,mr-short-10,mr,41,0.2857,आज खूप गरम आहे.,आज खूब गरमा है
+short,1,16,2,hi-en-short-01,hi-en,39,0.2,Meeting कब है?,मीटिंग कब है?
+short,1,16,2,hi-en-short-02,hi-en,43,0.2105,Phone charge कर दो।,फोन चार्ज कर दो
+short,1,16,2,hi-en-short-03,hi-en,44,0.0,मैं office में हूँ।,मैं Office में हूँ
+short,1,16,2,hi-en-short-04,hi-en,41,0.1333,Exam अच्छा गया।,एक्जाम अच्छा गया
+short,1,16,2,hi-en-short-05,hi-en,41,0.2667,Please जल्दी आओ।,प्लीज जल्दी आओ
+short,1,16,2,hi-en-short-06,hi-en,36,0.25,Bus late है।,बस लेत है
+short,1,16,2,hi-en-short-07,hi-en,44,0.05,मेरा laptop बंद है।,मेरा लप्टॉप बंध है
+short,1,16,2,hi-en-short-08,hi-en,43,0.1579,Class cancel हो गई।,Class cancelled हो गई
+short,1,16,2,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा
+short,1,16,2,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लंच के बाद मिलते हैं
+study,1,16,2,en-2004,en,151,0.1111,"The same month saw another airliner overrun a runway at Mashhad and strike a wall, killing seventeen.","The same month saw another airliner overrun a runway at Mashada and strike a wall, killing 17."
+study,1,16,2,en-1941,en,96,0.0,These couples may choose to make an adoption plan for their baby.,These couples may choose to make an adoption plan for their baby.
+study,1,16,2,en-1826,en,142,0.0,"After the accident occurred, Gibson was transported to a hospital but died shortly afterwards.","After the accident occurred, Gibson was transported to a hospital but died shortly afterwards."
+study,1,16,2,en-1700,en,92,0.0,It is thinner under the maria and thicker under the highlands.,It is thinner under the Maria and thicker under the Highlands.
+study,1,16,2,en-1660,en,171,0.0,"Romanticism had a large element of cultural determinism, drawn from writers such as Goethe, Fichte, and Schlegel.","Romanticism had a large element of cultural determinism, drawn from writers such as Goethe, Fichte, and Schlegel."
+study,1,16,2,en-1696,en,187,0.0,"The two compounds react with one another to form crystals that may block kidney function, researchers at the university said.","The two compounds react with one another to form crystals that may block kidney function, researchers at the university said."
+study,1,16,2,en-1987,en,158,0.0,"The crash occurred high up in mountainous terrain, and is believed to have been the result of hostile fire.",The crash occurred high up in mountainous terrain and is believed to have been the result of hostile fire.
+study,1,16,2,en-1994,en,139,0.0,"Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese.","Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese."
+study,1,16,2,en-1953,en,106,0.0,He was subsequently relocated to Addenbrooke's Hospital in Cambridge.,He was subsequently relocated to Addenbrooke's Hospital in Cambridge.
+study,1,16,2,en-1882,en,191,0.0,"Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago.","Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago."
+study,1,16,2,hi-1917,hi,157,0.0482,रोम में अलग-अलग जगहों पर कई बड़े टेलीविज़न स्क्रीन लगाए गए ताकि लोग समारोह देख सकें.,रोम में अलग-अलग जगहों पर कई बड़े टेलिविजन स्क्रीन लगाये गए ताकि लोग समारोह देख सकें
+study,1,16,2,hi-1744,hi,168,0.1149,"रॉस्बी संख्या जितनी छोटी होगी, चुंबकीय उत्क्रमण के संबंध में तारा उतना ही कम सक्रिय होगा.",रोजबी संख्या जितनी छोटी होगी चुमकिये उत्करमन के संबंध में तारा उतना ही कम सक्रिये होगा
+study,1,16,2,hi-1660,hi,190,0.051,"रूमानियत में सांस्कृतिक नियतिवाद का बड़ा तत्व था, जो गोएथे, फिच्ते और श्लेगल जैसे लेखकों से लिया गया.","रुमानियत में सांस्कृतिक नियतिवाद का बड़ा तत्व था जो गोयते, फिचते और श्लेगल जैसे लेकों से लिया गया"
+study,1,16,2,hi-1728,hi,129,0.1045,गोभी का जूस अम्लीय या आधारभूत (क्षारीय) रसायन के आधार पर रंग बदलता है.,गोभी का जूस अमलिय या आधार भूत शारी रसायन के आधार पर रंग बदलता है
+study,1,16,2,hi-1987,hi,147,0.0526,पहाड़ी इलाकों में ज़्यादा दुर्घटना हुई. इसकी वजह आपसी दुश्मनी को माना जाता है.,पहाड़ी इलाकों में ज्यादा दुरघटना हुई इसकी वज़े आपसी दुश्मनी को माना जाता है
+study,1,16,2,hi-1679,hi,133,0.0857,एरोस्मिथ ने अपने दौरे के अपने शेष संगीत कार्यक्रमों को रद्द कर दिया है.,एरोस्मित ने अपने दौरे के अपने शेष संगीत कारेकरमों को रद कर दिया है
+study,1,16,2,hi-1720,hi,151,0.05,हॉट चॉकलेट बेल्जियम के मानकों पर बनी है. फलों का जूस महंगा है लेकिन बहुत अच्छा है.,हॉट चॉकलेट बेलजियम के मानकोपर बनी है फलो का जूस महंगा है लेकिन बहुत अच्छा है
+study,1,16,2,hi-1737,hi,141,0.0137,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी सामाजिक बिल्लियाँ हैं.,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी सामाजिक बिल्लियां हैं
+study,1,16,2,hi-1870,hi,147,0.0921,पिरामिडों पर दृश्य प्रदर्शित किए जाते हैं और विभिन्न पिरामिड दिखाये जाते हैं,पिरामिडों पर द्रिश्य प्रदर्शित किये जाते हैं और विभिन पिरामिड दिखाये जाते हैं
+study,1,16,2,hi-1799,hi,165,0.0706,"बुधवार के आयोजन के बाद, कारपानेडो ने चैंपियनशिप में दो इंडिविज़ुअल रेस में हिस्सा लिया.",बुद्वार के आयोजन के बाद कारपनेडो ने चैंपियन सिप में दो इंडिविजुअल रेस में हिस्सा लिया
+study,1,16,2,mr-1910,mr,125,0.2787,"पॅरिसवासीयांची अहंकारी, उद्धट आणि गर्विष्ठ असण्याची ख्याती आहे.",पैरिस वासियांची अहंकारी उधट आने गर्विष्ट असनेची ख्यातिया है।
+study,1,16,2,mr-1746,mr,158,0.1282,झाडे त्यांचे अन्न सूर्यापासून प्रकाशसंश्लेषणद्वारे तयार करतात. ते सावलीही देतात,ज्जाडे त्यांचे अन्न सूर्या पासून प्रकाश संशलेशन द्वारे तयार करतात ते सावली ही देतात
+study,1,16,2,mr-1661,mr,188,0.1042,चीनच्या आर्थिक आउटपुटवर आधारित ते ठरवले जाईल असे म्हणून त्यांनी कटसाठी कोणतीही संख्या ठरवली नाही.,"चीन चा आर्थिक आउटपुट वर आधारित ते ठरवले जायल असे मणून, त्यानी कटसाथी कोणती ही संख्या ठरवली नाही."
+study,1,16,2,mr-1737,mr,155,0.1948,"सिंह सर्वाधिक सामाजिक मांजरी आहेत, ज्या प्राइड्स नावाच्या मोठ्या समूहात राहतात.",सिंग् सरवादिक सामाजिक मांजरी आहित जब प्राइट्स नावाचा मोठा समुहात रहतात।
+study,1,16,2,mr-1991,mr,202,0.1089,"युरोपिय इतिहासाच्या या कालावधीत, कॅथॉलिक चर्च, जे समृद्ध आणि शक्तिशाली बनले होते, त्याची छाननी सुरु झाली.",यूरोपिय इतिहासाच्या या कालावधित कैथोलिक चर्च जे सम्रुद्ध आणि शक्तिशाली बनले होते त्याची च्छाननी सुरू जाली
+study,1,16,2,mr-1679,mr,114,0.1786,एरोस्मिथनी प्रवासातील उरलेल्या कोन्सर्ट रद्द केल्या आहेत.,एरोस्मित्नी प्रवासातिल उरलेला कॉंसर्ट रद्ध केल्या आहेद।
+study,1,16,2,mr-1731,mr,141,0.2535,द्वीपसमूह आणि तलावांमध्ये आपल्याला आवश्यकपणे यॉट  आवश्यकच असतात असे  नाही.,द्वीप समू और तलावान मध्ये आपलेला आवशक्पने योट आवशकत असतात असे नाही
+study,1,16,2,mr-1739,mr,193,0.1443,मक्काच्या उत्तरेकडे पर्वतराजीमधील एकावर असलेली ही गुहा बाकीच्या जगापासून पूर्णपणे विलग झालेली आहे.,मक्का चा उत्रे कड़े पर्वतराजी मधिल एकावर असलेली ही गोहा बाकी चा जगापासून पूर्ण पणे विलग जालेली आहे
+study,1,16,2,mr-1870,mr,153,0.1558,ही दृश्ये पिरॅमिड्सवर प्रदर्शित करुन आणि विविध पिरॅमिड्स प्रकाशमान केले जातात.,ही द्रीशे पिरेमिट्स वर प्रदर्शित करून आणि विविद पिरेमिट्स प्रकाश्मान केले जातात।
+study,1,16,2,mr-1802,mr,110,0.0727,इंटरनेट सामूहिक आणि परस्परसंबंधित दोन्ही घटक एकत्र करते.,इंटरनेट सामूहिक आणि परस्पर संबंदित दोनी घटक एकत्र करते।
+study,1,16,2,hi-en-01,hi-en,71,0.0909,कल मेरी office में एक important meeting है।,कल मेरी ओफिस में एक important meeting है
+study,1,16,2,hi-en-02,hi-en,54,0.1143,मुझे अपना phone charge करना है।,मुझे अपना फोन चार्ज करना है
+study,1,16,2,hi-en-03,hi-en,69,0.2051,क्या तुमने आज का homework complete किया?,क्या तुमने आज का हॉमवर्क कमप्लीट किया?
+study,1,16,2,hi-en-04,hi-en,58,0.1667,इस weekend हम movie देखने चलेंगे।,इस वीकेन हम मूवी देखने चलेंगे
+study,1,16,2,hi-en-05,hi-en,55,0.0,मेरा laptop बहुत slow चल रहा है।,मेरा laptop बहुत slow चल रहा है
+study,1,16,2,hi-en-06,hi-en,52,0.3235,Please मुझे वह file email कर दो।,प्लीज मुझे वह फाइल इमेल कर दो
+study,1,16,2,hi-en-07,hi-en,62,0.2,आज traffic की वजह से मैं late हो गया।,आज ट्रैफिक की वज़े से मैं लेथ हो गया
+study,1,16,2,hi-en-08,hi-en,79,0.1667,हमारे college की exam अगले month से start होगी।,हमारे कॉलेज की एक्जाम अगले मन्त से स्टार्ट होगी
+study,1,16,2,hi-en-09,hi-en,62,0.2857,यह new app download करना बहुत easy है।,यह न्यू एप डाउनलोड करना बहुत इजी है
+study,1,16,2,hi-en-10,hi-en,75,0.2653,Doctor ने मुझे daily exercise करने को कहा है।,डॉक्तर ने मुझे डेली एक्सरसाइज करने को कहा है
+study,1,16,2,mr-en-01,mr-en,79,0.2826,उद्या माझी office मध्ये important meeting आहे.,उद्यामाजी ओफिस मद्दे इंपोर्टेंट मीटिंग आहे।
+study,1,16,2,mr-en-02,mr-en,58,0.25,मला माझा phone charge करायचा आहे.,मला माजा फोन चार्च कराई चाहे
+study,1,16,2,mr-en-03,mr-en,59,0.2857,तू आजचा homework complete केलास का?,तो आज चा हमोर कम्प्लीट केलास का?
+study,1,16,2,mr-en-04,mr-en,60,0.2105,या weekend ला आपण movie बघायला जाऊ.,या वीकेंडला आपन मुवी बघायला जाओ।
+study,1,16,2,mr-en-05,mr-en,50,0.2667,माझा laptop खूप slow चालतोय.,माझा लैप्टॉप खुब स्लो चालता है।
+study,1,16,2,mr-en-06,mr-en,48,0.4138,Please मला ती file email कर.,प्लीज मलाती फाइल इमेल कर।
+study,1,16,2,mr-en-07,mr-en,51,0.2581,आज traffic मुळे मला late झाला.,आज ट्रैफिक मुणे मला ले जाला।
+study,1,16,2,mr-en-08,mr-en,103,0.339,आमच्या college ची exam पुढच्या month पासून start होणार आहे.,आमचा कॉलेची एग्जाम पुडच्या मंत पासुन होना राहे।
+study,1,16,2,mr-en-09,mr-en,62,0.3902,हे new app download करणं खूप easy आहे.,हे न्यू आप डाउनलोड करना खूब इजिया है
+study,1,16,2,mr-en-10,mr-en,85,0.3585,Doctor ने मला daily exercise करायला सांगितलं आहे.,दौक्तर ने मला डेली एक्सरसाइज करायला सांगितला है
+short,0,32,2,en-short-01,en,29,3.4,Hello.,Thanks for watching!
+short,0,32,2,en-short-02,en,33,1.875,Hi there.,Thanks for watching!
+short,0,32,2,en-short-03,en,34,1.3333,Thank you.,Thanks for watching!
+short,0,32,2,en-short-04,en,36,1.6,"Yes, please.",Thanks for watching!
+short,0,32,2,en-short-05,en,40,1.0,See you tomorrow.,Thanks for watching!
+short,0,32,2,en-short-06,en,35,1.0,How are you?,
+short,0,32,2,en-short-07,en,45,0.8571,"Good morning, everyone.",Thanks for watching!
+short,0,32,2,en-short-08,en,43,0.75,Where is the station?,Thanks for watching!
+short,0,32,2,en-short-09,en,44,0.0,Please open the window.,Please open the window.
+short,0,32,2,en-short-10,en,47,0.0,The meeting starts at nine.,The meeting starts at nine.
+short,0,32,2,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,0,32,2,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,0,32,2,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,0,32,2,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए
+short,0,32,2,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,0,32,2,hi-short-06,hi,40,0.0,कल मिलते हैं।,कल मिलते हैं
+short,0,32,2,hi-short-07,hi,44,0.0,मेरा नाम राहुल है।,मेरा नाम राहुल है।
+short,0,32,2,hi-short-08,hi,42,0.0714,स्टेशन कहाँ है?,स्टेशन कहा है?
+short,0,32,2,hi-short-09,hi,44,0.0588,दरवाज़ा बंद कर दो।,दरवाजा बंद कर दो
+short,0,32,2,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है
+short,0,32,2,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,0,32,2,mr-short-02,mr,35,0.0,धन्यवाद.,धन्यवाद
+short,0,32,2,mr-short-03,mr,43,0.0667,तुम्ही कसे आहात?,तुम्ही कसे आहाद?
+short,0,32,2,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे
+short,0,32,2,mr-short-05,mr,41,0.0769,हे कितीला आहे?,हे कितीला हे
+short,0,32,2,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,0,32,2,mr-short-07,mr,45,0.1667,माझे नाव राहुल आहे.,माधे नाव राहुला हे
+short,0,32,2,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,0,32,2,mr-short-09,mr,37,0.0,दार बंद कर.,"दार बंद कर,"
+short,0,32,2,mr-short-10,mr,41,0.0714,आज खूप गरम आहे.,आज खूब गरम आहे
+short,0,32,2,hi-en-short-01,hi-en,39,0.8,Meeting कब है?,करते हैं
+short,0,32,2,hi-en-short-02,hi-en,43,0.2105,Phone charge कर दो।,फोन चार्ज कार दो
+short,0,32,2,hi-en-short-03,hi-en,44,0.0,मैं office में हूँ।,मैं Office में हूँ
+short,0,32,2,hi-en-short-04,hi-en,41,0.2,Exam अच्छा गया।,एकसाम अच्छा गया
+short,0,32,2,hi-en-short-05,hi-en,41,0.2667,Please जल्दी आओ।,प्लीज जल्दी आओ
+short,0,32,2,hi-en-short-06,hi-en,36,0.25,Bus late है।,बस लेट है
+short,0,32,2,hi-en-short-07,hi-en,44,0.1,मेरा laptop बंद है।,मेरा लेप्टॉप बंध है।
+short,0,32,2,hi-en-short-08,hi-en,43,0.0,Class cancel हो गई।,class cancel हो गई
+short,0,32,2,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा।
+short,0,32,2,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लंच के बाद मिलते हैं
+short,1,32,2,en-short-01,en,29,0.0,Hello.,Hello.
+short,1,32,2,en-short-02,en,33,0.0,Hi there.,Hi there!
+short,1,32,2,en-short-03,en,34,0.0,Thank you.,Thank you.
+short,1,32,2,en-short-04,en,36,0.0,"Yes, please.","Yes, please."
+short,1,32,2,en-short-05,en,40,0.0,See you tomorrow.,See you tomorrow.
+short,1,32,2,en-short-06,en,35,0.0,How are you?,How are you?
+short,1,32,2,en-short-07,en,45,0.0,"Good morning, everyone.","Good morning, everyone."
+short,1,32,2,en-short-08,en,43,0.0,Where is the station?,Where is the station?
+short,1,32,2,en-short-09,en,44,0.0,Please open the window.,Please open the window.
+short,1,32,2,en-short-10,en,47,0.1538,The meeting starts at nine.,The meeting starts at 9.
+short,1,32,2,hi-short-01,hi,34,0.0,नमस्ते।,नमस्ते
+short,1,32,2,hi-short-02,hi,35,0.0,धन्यवाद।,धन्यवाद
+short,1,32,2,hi-short-03,hi,38,0.0,आप कैसे हैं?,आप कैसे हैं?
+short,1,32,2,hi-short-04,hi,43,0.0,मुझे पानी चाहिए।,मुझे पानी चाहिए
+short,1,32,2,hi-short-05,hi,41,0.0,यह कितने का है?,यह कितने का है?
+short,1,32,2,hi-short-06,hi,40,0.0,कल मिलते हैं।,कल मिलते हैं
+short,1,32,2,hi-short-07,hi,44,0.0,मेरा नाम राहुल है।,मेरा नाम राहुल है
+short,1,32,2,hi-short-08,hi,42,0.0714,स्टेशन कहाँ है?,स्टेशन कहा है?
+short,1,32,2,hi-short-09,hi,44,0.0588,दरवाज़ा बंद कर दो।,दरवाजा बंद कर दो
+short,1,32,2,hi-short-10,hi,43,0.0,आज बहुत गर्मी है।,आज बहुत गर्मी है
+short,1,32,2,mr-short-01,mr,35,0.0,नमस्कार.,नमस्कार
+short,1,32,2,mr-short-02,mr,35,0.0,धन्यवाद.,धन्यवाद
+short,1,32,2,mr-short-03,mr,43,0.1333,तुम्ही कसे आहात?,तुमी कसे आहात
+short,1,32,2,mr-short-04,mr,43,0.0,मला पाणी हवे आहे.,मला पाणी हवे आहे
+short,1,32,2,mr-short-05,mr,41,0.2308,हे कितीला आहे?,हे केतीलाहे
+short,1,32,2,mr-short-06,mr,38,0.0,उद्या भेटू.,उद्या भेटू
+short,1,32,2,mr-short-07,mr,45,0.0556,माझे नाव राहुल आहे.,माझे नाव रहुल आहे
+short,1,32,2,mr-short-08,mr,43,0.0,स्टेशन कुठे आहे?,स्टेशन कुठे आहे?
+short,1,32,2,mr-short-09,mr,37,0.0,दार बंद कर.,दार बंद कर
+short,1,32,2,mr-short-10,mr,41,0.0714,आज खूप गरम आहे.,आज खूब गरम आहे
+short,1,32,2,hi-en-short-01,hi-en,39,0.2,Meeting कब है?,मीटिंग कब है?
+short,1,32,2,hi-en-short-02,hi-en,43,0.2105,Phone charge कर दो।,फोन चार्ज कर दो
+short,1,32,2,hi-en-short-03,hi-en,44,0.0,मैं office में हूँ।,मैं Office में हूँ
+short,1,32,2,hi-en-short-04,hi-en,41,0.1333,Exam अच्छा गया।,एग्जाम अच्छा गया
+short,1,32,2,hi-en-short-05,hi-en,41,0.2667,Please जल्दी आओ।,प्लीज जल्दी आओ
+short,1,32,2,hi-en-short-06,hi-en,36,0.25,Bus late है।,बस लेत है
+short,1,32,2,hi-en-short-07,hi-en,44,0.1,मेरा laptop बंद है।,मेरा लैप्टॉप बंध है
+short,1,32,2,hi-en-short-08,hi-en,43,0.1579,Class cancel हो गई।,Class cancelled हो गई
+short,1,32,2,hi-en-short-09,hi-en,45,0.1304,Internet नहीं चल रहा।,इंटरनेट नहीं चल रहा
+short,1,32,2,hi-en-short-10,hi-en,47,0.125,Lunch के बाद मिलते हैं।,लंच के बाद मिलते हैं
+study,1,32,2,en-2004,en,151,0.1111,"The same month saw another airliner overrun a runway at Mashhad and strike a wall, killing seventeen.","The same month saw another airliner overrun a runway at Mashed and strike a wall, killing 17."
+study,1,32,2,en-1941,en,96,0.0,These couples may choose to make an adoption plan for their baby.,These couples may choose to make an adoption plan for their baby.
+study,1,32,2,en-1826,en,142,0.0,"After the accident occurred, Gibson was transported to a hospital but died shortly afterwards.","After the accident occurred, Gibson was transported to a hospital, but died shortly afterwards."
+study,1,32,2,en-1700,en,92,0.0,It is thinner under the maria and thicker under the highlands.,It is thinner under the Maria and thicker under the Highlands.
+study,1,32,2,en-1660,en,171,0.0,"Romanticism had a large element of cultural determinism, drawn from writers such as Goethe, Fichte, and Schlegel.","Romanticism had a large element of cultural determinism, drawn from writers such as Goethe, Fichte, and Schlegel."
+study,1,32,2,en-1696,en,187,0.0,"The two compounds react with one another to form crystals that may block kidney function, researchers at the university said.","The two compounds react with one another to form crystals that may block kidney function, researchers at the university said."
+study,1,32,2,en-1987,en,158,0.0,"The crash occurred high up in mountainous terrain, and is believed to have been the result of hostile fire.",the crash occurred high up in mountainous terrain and is believed to have been the result of hostile fire.
+study,1,32,2,en-1994,en,139,0.0,"Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese.","Needless to say, if you know a Romance language, it will be easier for you to learn Portuguese."
+study,1,32,2,en-1953,en,106,0.0,He was subsequently relocated to Addenbrooke's Hospital in Cambridge.,He was subsequently relocated to Addenbrooke's Hospital in Cambridge.
+study,1,32,2,en-1882,en,191,0.0,"Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago.","Scientists hope to understand how planets form, especially how the Earth formed, since comets collided with the Earth long ago."
+study,1,32,2,hi-1917,hi,157,0.0602,रोम में अलग-अलग जगहों पर कई बड़े टेलीविज़न स्क्रीन लगाए गए ताकि लोग समारोह देख सकें.,रोम में अलग-अलग जगहों पर कई बड़े टेलिविजन स्क्रीन लगाये गए ताकि लोग समारो देख सकें
+study,1,32,2,hi-1744,hi,168,0.092,"रॉस्बी संख्या जितनी छोटी होगी, चुंबकीय उत्क्रमण के संबंध में तारा उतना ही कम सक्रिय होगा.","रोजबी संख्या जितनी छोटी होगी, चुमकीय उत्करमन के संबंद में तारा उतना ही कम सक्रिय होगा"
+study,1,32,2,hi-1660,hi,190,0.0612,"रूमानियत में सांस्कृतिक नियतिवाद का बड़ा तत्व था, जो गोएथे, फिच्ते और श्लेगल जैसे लेखकों से लिया गया.",रुमानियत में सांस्कृतिक नियतिबात का बड़ा तत्व था जो गोए थे फिच्टे और श्लेगल जैसे लेकों से लिया गया
+study,1,32,2,hi-1728,hi,129,0.1045,गोभी का जूस अम्लीय या आधारभूत (क्षारीय) रसायन के आधार पर रंग बदलता है.,गोभी का जूस अमलिय या आधार भूत शारी रसायन के आधार पर रंग बदलता है
+study,1,32,2,hi-1987,hi,147,0.0658,पहाड़ी इलाकों में ज़्यादा दुर्घटना हुई. इसकी वजह आपसी दुश्मनी को माना जाता है.,पहाडी इलाकों में ज्यादा दुर्गटना हुई इसकी वज़े आपसी दुश्मनी को माना जाता है
+study,1,32,2,hi-1679,hi,133,0.1143,एरोस्मिथ ने अपने दौरे के अपने शेष संगीत कार्यक्रमों को रद्द कर दिया है.,एरो स्मित ने अपने दोरे के अपने शेष संगीत कारेकरमों को रद कर दिया है
+study,1,32,2,hi-1720,hi,151,0.05,हॉट चॉकलेट बेल्जियम के मानकों पर बनी है. फलों का जूस महंगा है लेकिन बहुत अच्छा है.,हॉट चॉकलेट बैल्जियम के मानकोपर बनी हैं फलों का जूस महंगा है लेकिन बहुत अच्छा है
+study,1,32,2,hi-1737,hi,141,0.0274,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी सामाजिक बिल्लियाँ हैं.,शेर प्राइड नामक बड़े समूहों में रहने वाली सबसे बड़ी सामाजिक बिल्लिया है
+study,1,32,2,hi-1870,hi,147,0.1184,पिरामिडों पर दृश्य प्रदर्शित किए जाते हैं और विभिन्न पिरामिड दिखाये जाते हैं,पिरामीडों पर द्रिश्य प्रदर्शित किये जाते हैं और विभिन पिरामीड दिखाये जाते हैं
+study,1,32,2,hi-1799,hi,165,0.0471,"बुधवार के आयोजन के बाद, कारपानेडो ने चैंपियनशिप में दो इंडिविज़ुअल रेस में हिस्सा लिया.",बुद्वार के आयोजन के बाद कारपानेडो ने चैंपियन्शिप में दो इंडिविजुअल रेस में हिस्सा लिया
+study,1,32,2,mr-1910,mr,125,0.1311,"पॅरिसवासीयांची अहंकारी, उद्धट आणि गर्विष्ठ असण्याची ख्याती आहे.",पैरिस वासियांची अहंकारी उद्धट आणि गर्विष्ट असनेची ख्याती आहे
+study,1,32,2,mr-1746,mr,158,0.1282,झाडे त्यांचे अन्न सूर्यापासून प्रकाशसंश्लेषणद्वारे तयार करतात. ते सावलीही देतात,ज्हाडे त्यांचे अन्न सूर्या पासून प्रकाश संशलेशन द्वारे तयार करतात ते सावली ही देतात
+study,1,32,2,mr-1661,mr,188,0.1146,चीनच्या आर्थिक आउटपुटवर आधारित ते ठरवले जाईल असे म्हणून त्यांनी कटसाठी कोणतीही संख्या ठरवली नाही.,चीन चा आर्थिक आउटपुट वर आधारित्ते ठरवले जायल असे मणून त्यानी कटसाथी कोणती ही संख्या ठरवली नाही।
+study,1,32,2,mr-1737,mr,155,0.1299,"सिंह सर्वाधिक सामाजिक मांजरी आहेत, ज्या प्राइड्स नावाच्या मोठ्या समूहात राहतात.",सिंग्स सरवादिक सामाजिक मांजरी आहेत ज्या प्राइट्स नावाचा मोठ्या समुहात रहतात।
+study,1,32,2,mr-1991,mr,202,0.1188,"युरोपिय इतिहासाच्या या कालावधीत, कॅथॉलिक चर्च, जे समृद्ध आणि शक्तिशाली बनले होते, त्याची छाननी सुरु झाली.",यूरोपिय इतिहासाचा या काला वधीत कैथोलिक चर्च जे सम्रुध आणि शक्तिशाली बनले होते त्याची चाननी सुरू जाली।
+study,1,32,2,mr-1679,mr,114,0.2143,एरोस्मिथनी प्रवासातील उरलेल्या कोन्सर्ट रद्द केल्या आहेत.,एरोस्मित्नी प्रवासातील उर्लेल्या कॉंसर्ट रद्गेल्याहेथ
+study,1,32,2,mr-1731,mr,141,0.1831,द्वीपसमूह आणि तलावांमध्ये आपल्याला आवश्यकपणे यॉट  आवश्यकच असतात असे  नाही.,द्वीप समू आणि तलावान मध्ये आपलेला आवश्यक पणे योट आवश्यक अस्तात असे नहीं
+study,1,32,2,mr-1739,mr,193,0.2165,मक्काच्या उत्तरेकडे पर्वतराजीमधील एकावर असलेली ही गुहा बाकीच्या जगापासून पूर्णपणे विलग झालेली आहे.,मक्का चा उत्रे कड़े परवत राजी मधिल एकावर असलेली ही गुहा बाकी चा जगा पासून पूर्ण पणे विलग जालेलिया है
+study,1,32,2,mr-1870,mr,153,0.1558,ही दृश्ये पिरॅमिड्सवर प्रदर्शित करुन आणि विविध पिरॅमिड्स प्रकाशमान केले जातात.,ही द्रिश्य पिरामिट्स वर प्रदर्शित करून आणि विविद पिरामिट्स प्रकाश्मान केले जातात।
+study,1,32,2,mr-1802,mr,110,0.1273,इंटरनेट सामूहिक आणि परस्परसंबंधित दोन्ही घटक एकत्र करते.,इंटरनेट सामुहीक आणी परस पर संबंधित दोनी घटक एकत्र करते
+study,1,32,2,hi-en-01,hi-en,71,0.1818,कल मेरी office में एक important meeting है।,कल मेरी ओफिस में एक इंपोर्टन मीटिंग है
+study,1,32,2,hi-en-02,hi-en,54,0.1143,मुझे अपना phone charge करना है।,मुझे अपना फोन चार्ज करना है
+study,1,32,2,hi-en-03,hi-en,69,0.0,क्या तुमने आज का homework complete किया?,क्या तुमने आज का homework complete किया?
+study,1,32,2,hi-en-04,hi-en,58,0.1667,इस weekend हम movie देखने चलेंगे।,इस वीकेंद हम मूवी देखने चलेंगे
+study,1,32,2,hi-en-05,hi-en,55,0.0,मेरा laptop बहुत slow चल रहा है।,मेरा laptop बहुत slow चल रहा है
+study,1,32,2,hi-en-06,hi-en,52,0.3235,Please मुझे वह file email कर दो।,प्लीज मुझे वह फाइल इमेल कर दो
+study,1,32,2,hi-en-07,hi-en,62,0.2,आज traffic की वजह से मैं late हो गया।,आज ट्रैफिक की वज़े से मैं लेथ हो गया
+study,1,32,2,hi-en-08,hi-en,79,0.1875,हमारे college की exam अगले month से start होगी।,हमारे कॉलेज की एक्जाम अगले मन से स्टार्ट होगी
+study,1,32,2,hi-en-09,hi-en,62,0.2857,यह new app download करना बहुत easy है।,यह न्यू एप डाउनलोड करना बहुत इजी है
+study,1,32,2,hi-en-10,hi-en,75,0.2653,Doctor ने मुझे daily exercise करने को कहा है।,डॉक्टर ने मुझे डेली एक्सरसाइज करने को कहा है
+study,1,32,2,mr-en-01,mr-en,79,0.1957,उद्या माझी office मध्ये important meeting आहे.,उद्या माझी ओफिस मद्दे इंपोर्टन्ट मीटिंग आहे
+study,1,32,2,mr-en-02,mr-en,58,0.2222,मला माझा phone charge करायचा आहे.,मला माझा फोन चार्च कराई चाहे
+study,1,32,2,mr-en-03,mr-en,59,0.2857,तू आजचा homework complete केलास का?,तु आच्छा होमवर्क कम्प्लीट केलास का?
+study,1,32,2,mr-en-04,mr-en,60,0.1842,या weekend ला आपण movie बघायला जाऊ.,या वीकेंड ला आपन मुवी बघायला जाओ
+study,1,32,2,mr-en-05,mr-en,50,0.2333,माझा laptop खूप slow चालतोय.,माझा लैप्टॉप खूब स्लो चालतो है।
+study,1,32,2,mr-en-06,mr-en,48,0.4138,Please मला ती file email कर.,प्लीज मलाती फाइल इमेल कर।
+study,1,32,2,mr-en-07,mr-en,51,0.2581,आज traffic मुळे मला late झाला.,आज ट्रैफिक मुणे मला लेट जाला।
+study,1,32,2,mr-en-08,mr-en,103,0.2542,आमच्या college ची exam पुढच्या month पासून start होणार आहे.,आमचा कॉलेची एक्जाम पुडचा मंत पासुन स्टार्ट होना राहे।
+study,1,32,2,mr-en-09,mr-en,62,0.3902,हे new app download करणं खूप easy आहे.,हे न्यू आप डाउनलोड करना खूब इजिया है
+study,1,32,2,mr-en-10,mr-en,85,0.3396,Doctor ने मला daily exercise करायला सांगितलं आहे.,दौक्तर ने मला डेली एक्सरसाइस करायला सांगितला है।

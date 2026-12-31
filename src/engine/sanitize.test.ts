@@ -26,3 +26,9 @@ describe('sanitizeForTts', () => {
     expect(sanitizeForTts('first line\nsecond line')).toBe('first line. second line.')
   })
 })
+
+describe('numbers', () => {
+  it('keeps decimals, times and grouped digits whole', () => {
+    expect(sanitizeForTts('Pi is 3.14, at 5:30 I paid 1,000.Done')).toBe('Pi is 3.14, at 5:30 I paid 1,000. Done.')
+  })
+})

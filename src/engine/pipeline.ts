@@ -4,6 +4,7 @@ import { createBackboneStep } from './backbone'
 import { ensureCached } from './cache'
 import { encodeReference, type EncoderSet, type ReferenceCodes } from './cloning'
 import { estimateTargetTokens } from './duration'
+import { guideFor } from './guide'
 import { toFloat32 } from './dtype'
 import { filesForDevice, filesForProfile, type Precision, type Profile } from './manifest'
 import { createCachedSession, releaseSession, type Device, type SessionHandle } from './ort'
@@ -174,7 +175,12 @@ export class Synthesizer {
     text: string,
     options: SynthOptions = {},
     onProgress?: (progress: SynthProgress) => void,
+    shouldCancel?: () => boolean,
   ): Promise<SynthResult> {
+    const stopIfCancelled = () => {
+      if (shouldCancel?.()) throw new DOMException('Cancelled', 'AbortError')
+    }
+    stopIfCancelled()
     if (!this.embeddings || !this.llm || !this.heads || !this.decoder) {
       throw new Error('Synthesizer is not loaded')
     }
@@ -190,8 +196,7 @@ export class Synthesizer {
     const prepared = await prepareInputs(text, frames, {
       lang: options.lang,
       instruct: options.instruct,
-      refText: options.refText,
-      refCodes: options.refCodes,
+      ...(options.refCodes ? { refText: options.refText, refCodes: options.refCodes } : guideFor(text, frames)),
     })
 
     const step = createBackboneStep(this.embeddings.ort, this.embeddings, this.llm, this.heads, {
@@ -204,13 +209,16 @@ export class Synthesizer {
       steps,
       { guidanceScale, tShift: 0.1, layerPenalty: 5, positionTemperature: 5, seed: 0 },
       step,
-      (index, remaining) =>
+      (index, remaining) => {
+        stopIfCancelled()
         onProgress?.({
           stage: 'generate',
           ratio: index / steps,
           detail: `${remaining} frames masked`,
-        }),
+        })
+      },
     )
+    stopIfCancelled()
 
     onProgress?.({ stage: 'decode', ratio: 0 })
     const codesTensor = new this.decoder.ort.Tensor('int64', toBigInt64(codes), [8, 1, frames])
@@ -252,7 +260,7 @@ export class Synthesizer {
     shouldCancel?: () => boolean,
   ): Promise<SynthResult> {
     const chunks = chunkText(text, { maxChars: options.maxChars ?? 200 })
-    if (chunks.length <= 1) return this.generate(text, options, onProgress)
+    if (chunks.length <= 1) return this.generate(text, options, onProgress, shouldCancel)
 
     const progressive = chunks.length <= 12
     const parts: Float32Array[] = []
@@ -268,6 +276,7 @@ export class Synthesizer {
       })
       const result = await this.generate(chunks[i], options, (progress) =>
         onProgress?.({ ...progress, ratio: (i + progress.ratio) / chunks.length }),
+        shouldCancel,
       )
       if (shouldCancel?.()) throw new DOMException('Cancelled', 'AbortError')
       parts.push(result.samples)

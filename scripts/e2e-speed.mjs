@@ -1,5 +1,5 @@
 // Real-GPU check: Speak in Fast and Best mode inside the cross-origin isolated (service-worker) page.
-//   node scripts/e2e-speed.mjs [url] [outDir]     (opens a Chrome window; downloads the TTS model on a new profile)
+//   node scripts/e2e-speed.mjs [url] [outDir] [text ...]   (extra texts run in Fast mode; opens a Chrome window; downloads the TTS model on a new profile)
 import { mkdirSync, writeFileSync } from 'node:fs'
 import puppeteer from 'puppeteer-core'
 
@@ -23,15 +23,17 @@ try {
   await page.reload({ waitUntil: 'load' })
   console.log('isolated', await page.evaluate(() => crossOriginIsolated))
   const speak = '.speak-actions button.btn.primary'
-  for (const [i, mode] of ['warmup', 'fast', 'best'].entries()) {
+  const fox = 'The quick brown fox jumps over the lazy dog.'
+  const jobs = [['warmup', fox], ['fast', fox], ['best', fox], ...process.argv.slice(4).map((text) => ['fast', text])]
+  for (const [i, [mode, text]] of jobs.entries()) {
     await page.waitForSelector(`${speak}:not(:disabled)`, { timeout: 60_000 })
-    await page.evaluate((m) => {
+    await page.evaluate((m, value) => {
       const b = [...document.querySelectorAll('#panel-speak .segmented')].at(-1).querySelectorAll('button')
       b[m === 'best' ? 1 : 0].click()
       const t = document.querySelector('#panel-speak textarea')
-      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(t, 'The quick brown fox jumps over the lazy dog.')
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(t, value)
       t.dispatchEvent(new Event('input', { bubbles: true }))
-    }, mode)
+    }, mode, text)
     const prev = await page.evaluate(() => document.querySelector('#panel-speak audio')?.src ?? '')
     const t0 = Date.now()
     await page.click(speak)
@@ -45,7 +47,7 @@ try {
       return btoa(s)
     })
     writeFileSync(`${out}/${i}-${mode}.wav`, Buffer.from(b64, 'base64'))
-    console.log(mode, ms, 'ms')
+    console.log(mode, ms, 'ms', text)
   }
 } finally {
   await browser.close()

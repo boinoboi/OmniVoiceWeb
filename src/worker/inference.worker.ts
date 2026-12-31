@@ -55,6 +55,8 @@ scope.onmessage = async (event: MessageEvent<Incoming>) => {
   if (isWork) idle.cancel()
   try {
     if (message.type === 'load') {
+      // reset here, not on 'generate', so a cancel pressed while the model loads still counts
+      cancelRequested = false
       const precision: Precision = message.precision ?? 'int4'
       const safeDecoder = message.safeDecoder ?? false
       if (
@@ -85,7 +87,6 @@ scope.onmessage = async (event: MessageEvent<Incoming>) => {
       }
       scope.postMessage({ type: 'loaded', device: synth.device })
     } else if (message.type === 'generate') {
-      cancelRequested = false
       const result = await synth.generateStream(
         message.text,
         {

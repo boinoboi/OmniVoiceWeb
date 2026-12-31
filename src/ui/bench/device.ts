@@ -42,13 +42,21 @@ export const memMethod = (): string => {
   return 'n/a'
 }
 
-export async function sampleMemoryMB(): Promise<number | undefined> {
+// measureUserAgentSpecificMemory can take a minute to answer (Chrome waits for a GC), so a
+// benchmark row never waits for it: it gets the latest finished sample.
+let latest: number | undefined
+let measuring: Promise<void> | undefined
+
+export async function sampleMemoryMB(waitMs = 500): Promise<number | undefined> {
   const p = performance as PerfExt
-  try {
-    if (self.crossOriginIsolated && p.measureUserAgentSpecificMemory)
-      return (await p.measureUserAgentSpecificMemory()).bytes / 1048576
-  } catch {
-    // falls through to the heap counter
+  if (self.crossOriginIsolated && p.measureUserAgentSpecificMemory) {
+    measuring ??= p
+      .measureUserAgentSpecificMemory()
+      .then((r) => void (latest = r.bytes / 1048576))
+      .catch(() => undefined)
+      .finally(() => (measuring = undefined))
+    await Promise.race([measuring, new Promise((done) => setTimeout(done, waitMs))])
+    return latest
   }
   return p.memory ? p.memory.usedJSHeapSize / 1048576 : undefined
 }

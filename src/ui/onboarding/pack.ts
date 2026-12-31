@@ -7,9 +7,12 @@ export type ItemKind = 'omni' | 'system' | 'asr' | 'mt' | 'nllb'
 
 export interface PackCaps {
   webgpu: boolean
+  shaderF16?: boolean
   memoryGB?: number
   freeMB?: number
 }
+
+export type AsrTier = 'asr-tiny' | 'asr-standard' | 'asr-best'
 
 export interface PackItem {
   id: string
@@ -37,6 +40,10 @@ export interface PackChoice {
 
 export const isLowEnd = (c: PackCaps) => !c.webgpu || (c.memoryGB !== undefined && c.memoryGB <= 4)
 
+// Best needs WebGPU f16 on a non-low-end device; standard once a non-English language is chosen; else tiny.
+export const recommendedAsrTier = (c: PackCaps, langs: readonly string[]): AsrTier =>
+  c.shaderF16 && !isLowEnd(c) ? 'asr-best' : langs.some((l) => l !== 'en') ? 'asr-standard' : 'asr-tiny'
+
 export const effectiveFeatures = (f: readonly Feature[]) => {
   const s = new Set<Feature>(f)
   if (s.has('converse')) ['speak', 'listen', 'translate'].forEach((x) => s.add(x as Feature))
@@ -58,7 +65,7 @@ export function planPack(caps: PackCaps, choice: PackChoice): PackPlan {
     )
   }
   if (f.has('listen')) {
-    const modelId = low ? 'asr-tiny' : 'asr-standard'
+    const modelId = recommendedAsrTier(caps, choice.langs)
     items.push({ id: modelId, kind: 'asr', mb: mbOf(modelId), cacheKey: getSpeechModel(modelId)?.hfId ?? modelId, modelId })
   }
   if (f.has('translate')) {
@@ -149,3 +156,13 @@ export const savePack = (p: StoredPack | null) => {
   }
   window.dispatchEvent(new Event('ov:pack'))
 }
+
+// The listening model the offline pack downloaded, or null when the pack has none.
+export const packAsrTier = (): AsrTier | null => {
+  const ids = loadPack()?.plan?.items.map((i) => i.id) ?? []
+  return (['asr-best', 'asr-standard', 'asr-tiny'] as const).find((t) => ids.includes(t)) ?? null
+}
+
+// Listen and Converse first-use default. A saved choice always wins.
+export const pickAsrTier = (saved: AsrTier | '' | undefined, caps: PackCaps, langs: readonly string[]): AsrTier =>
+  saved || packAsrTier() || recommendedAsrTier(caps, langs)

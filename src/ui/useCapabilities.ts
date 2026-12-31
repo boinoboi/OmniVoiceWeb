@@ -34,5 +34,12 @@ export function useCapabilities(): Capabilities {
     }
   }, [])
 
+  // Deleting models dispatches 'ov:storage' so the used-storage figure is re-estimated.
+  useEffect(() => {
+    const refresh = () => void estimateStorage().then(setStorage)
+    window.addEventListener('ov:storage', refresh)
+    return () => window.removeEventListener('ov:storage', refresh)
+  }, [])
+
   return { gpu, device, tier: classifyTier(gpu, device), storage }
 }

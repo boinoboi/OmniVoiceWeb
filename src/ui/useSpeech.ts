@@ -107,7 +107,7 @@ export function useSpeech() {
     async (modelId: string, audio: Float32Array, options?: AsrOptions): Promise<AsrResult & { device: SpeechDevice }> => {
       const r = await request({ type: 'transcribe', modelId, audio, options }, 'busy', [audio.buffer])
       if (r.type !== 'transcript') throw new Error('Unexpected response')
-      return { text: r.text, chunks: r.chunks, device: r.device }
+      return { text: r.text, chunks: r.chunks, language: r.language, device: r.device }
     },
     [request],
   )

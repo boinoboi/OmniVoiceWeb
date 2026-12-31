@@ -970,6 +970,22 @@ details[open] > summary {
   text-transform: none !important;
 }
 
+:lang(hi) .display,
+:lang(mr) .display,
+:lang(bn) .display,
+:lang(ta) .display,
+:lang(te) .display,
+:lang(gu) .display,
+:lang(kn) .display,
+:lang(ml) .display,
+:lang(pa) .display {
+  line-height: 1.3;
+}
+
+:lang(ur) .display {
+  line-height: 1.8;
+}
+
 [dir='rtl'] .mono,
 [dir='rtl'] code {
   direction: ltr;
@@ -1723,6 +1739,10 @@ textarea.textarea.sp-text {
   overflow-y: auto;
   background: var(--bg);
   padding-block: 32px calc(32px + env(safe-area-inset-bottom));
+}
+
+html:has(.pk) {
+  overflow: hidden;
 }
 
 .pk-inner {

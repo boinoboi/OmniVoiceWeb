@@ -49,7 +49,7 @@ function Flow({ onClose }: { onClose: () => void }) {
 
   const freeMB = storage ? Math.max(0, (storage.quota - storage.usage) / 1_000_000) : undefined
   const plan = useMemo(
-    () => (gpu ? planPack({ webgpu: gpu.available, memoryGB: device.memoryGB, freeMB }, choice) : null),
+    () => (gpu ? planPack({ webgpu: gpu.available, shaderF16: gpu.shaderF16, memoryGB: device.memoryGB, freeMB }, choice) : null),
     [gpu, device.memoryGB, freeMB, choice],
   )
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
@@ -60,7 +60,7 @@ function Flow({ onClose }: { onClose: () => void }) {
   const label = (i: PackItem) =>
     i.kind === 'omni' ? t('pack.i.omni')
     : i.kind === 'system' ? t('pack.i.sys')
-    : i.kind === 'asr' ? t(i.id === 'asr-tiny' ? 'pack.i.asrFast' : 'pack.i.asrStd')
+    : i.kind === 'asr' ? t(i.id === 'asr-best' ? 'pack.i.asrBest' : i.id === 'asr-tiny' ? 'pack.i.asrFast' : 'pack.i.asrStd')
     : i.kind === 'nllb' ? t('pack.i.nllb')
     : t('pack.i.mt', { from: name(i.src), to: name(i.tgt) })
   const size = (i: PackItem) => (i.mb ? bytes(i.mb * 1_000_000) : t('pack.builtin'))

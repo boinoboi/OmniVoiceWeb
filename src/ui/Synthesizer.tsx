@@ -84,6 +84,17 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
   const busy = view.phase === 'loading' || view.phase === 'generating'
   const preparing = translit && !transliterate
   const fileRef = useRef<HTMLInputElement>(null)
+  const speakRef = useRef<HTMLButtonElement>(null)
+  const cancelRef = useRef<HTMLButtonElement>(null)
+  const wasBusy = useRef(false)
+
+  // Speak is disabled while busy, which drops focus to <body>: hold it on Cancel, then return it to Speak.
+  useEffect(() => {
+    const lost = !document.activeElement || document.activeElement === document.body
+    if (busy) cancelRef.current?.focus()
+    else if (wasBusy.current && lost) speakRef.current?.focus()
+    wasBusy.current = busy
+  }, [busy])
 
   useEffect(() => {
     if (!busy) return
@@ -138,6 +149,7 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
               key={i}
               type="button"
               className="chip"
+              dir="auto"
               disabled={busy}
               onClick={() => setText(example)}
             >
@@ -208,15 +220,16 @@ export function Synthesizer({ device, initialText }: { device: Device; initialTe
 
       <div className="actions speak-actions">
         <button
+          ref={speakRef}
           className="btn primary"
-          disabled={busy || preparing || !text.trim()}
+          disabled={busy || preparing || !/[\p{L}\p{N}]/u.test(prepared)}
           onClick={() => void generate(prepared, getSteps(device, speed))}
         >
           {busy ? t('synth.working') : t('synth.speak')}
         </button>
         {preparing && <span className="muted small" role="status">{t('synth.preparing')}</span>}
         {busy && (
-          <button className="btn danger" type="button" onClick={cancel}>
+          <button ref={cancelRef} className="btn danger" type="button" onClick={cancel}>
             {t('common.cancel')}
           </button>
         )}

@@ -77,11 +77,13 @@ export function useModelManager(backend: Backend = 'webgpu') {
 
   const clear = useCallback(async () => {
     await clearModelCache()
+    window.dispatchEvent(new Event('ov:storage'))
     await refresh()
   }, [refresh])
 
   const prune = useCallback(async () => {
     await pruneCache(profile)
+    window.dispatchEvent(new Event('ov:storage'))
     await refresh()
   }, [profile, refresh])
 

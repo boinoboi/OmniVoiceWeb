@@ -53,3 +53,6 @@ docs/final-report/build/__pycache__/
 eval/listening/key.json
 eval/listening/listening-test.html
 eval/listening/responses.txt
+eval/speech-study/.venv/
+
+eval/guide/wav

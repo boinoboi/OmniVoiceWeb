@@ -27,7 +27,9 @@ export function sanitizeForTts(text: string, options: SanitizeOptions = {}): str
 
   out = out.replace(/([.,!?;:])\1+/g, '$1')
   out = out.replace(/\s+([.,!?;:।])/g, '$1')
-  out = out.replace(/([.,!?;:।])(?=[^\s.,!?;:।])/g, '$1 ')
+  out = out.replace(/([.,!?;:।])(?=[^\s.,!?;:।])/g, (mark, _, i: number, all: string) =>
+    /\p{N}[.,:]\p{N}/u.test(all.slice(i - 1, i + 2)) ? mark : `${mark} `,
+  )
   out = out.replace(/\.\s*\./g, '.')
   out = out.replace(/\s{2,}/g, ' ').trim()
 

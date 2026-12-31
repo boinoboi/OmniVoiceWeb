@@ -55,3 +55,18 @@ describe('numSteps reaches the engine', () => {
     expect((await enginePayload({ numSteps: 16 })).numSteps).toBeUndefined()
   })
 })
+
+describe('cancel', () => {
+  it('survives from model load to generate', async () => {
+    const scope = { postMessage: vi.fn(), onmessage: null as null | ((e: MessageEvent) => Promise<void>) }
+    vi.stubGlobal('self', scope)
+    vi.resetModules()
+    await import('./inference.worker')
+    const send = (data: Record<string, unknown>) => scope.onmessage!({ data } as MessageEvent)
+    await send({ type: 'load', device: 'webgpu' })
+    await send({ type: 'cancel' })
+    await send({ type: 'generate', text: 'hi' })
+    const shouldCancel = (h.generateStream.mock.calls.at(-1) as unknown[])[4] as () => boolean
+    expect(shouldCancel()).toBe(true)
+  })
+})
