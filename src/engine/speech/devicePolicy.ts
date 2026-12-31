@@ -18,7 +18,7 @@ export const pickSpeechDevice = (
 ): DevicePick => {
   const model = getSpeechModel(modelId)
   const needsF16 = dtypeNeedsF16(dtype) || F16_CAST_MODELS.has(modelId)
-  // Measured on RTX 3090 (eval/bench/desktop-rtx3090.csv): int8 kernels run 1.4-5x faster on wasm than webgpu.
+  // Measured on RTX 5060 Ti (eval/backend/results.csv): int8 models run 2.8-8x faster on wasm with 4 threads than on webgpu.
   if (isInt8(dtype) && !model?.webgpuOnly) return { device: 'wasm' }
   if (hasWebGpu && (!needsF16 || hasF16)) return { device: 'webgpu' }
   if (model?.webgpuOnly)

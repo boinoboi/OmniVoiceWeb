@@ -36,12 +36,11 @@
 - HANDOVER.md written for opencode. Remaining before 12-15: push/deploy (user approval), real phone run,
   fill report markers, .docx export, slides/demo script.
 
-## 2026-12-31 (paper v2 push)
-- Teacher flagged paper v1 ("89%"); AI checker says 100% AI, plagiarism sites found no copying. v2 = new data + new text. Team must rewrite in own words / disclose per guide.
-- Done, live: multi-threaded WASM through service worker (`public/coi.js`, `npm run isolation`), English-sentence transliteration fix, RTL input fix, 20 complete locales.
-- Data: `eval/study` (50 sentences x FP32/FP16/INT8/INT4, causal vs bidirectional, 8/16/24/32 steps, human ceiling), `eval/speech-study` (Whisper/Opus/NLLB on FLEURS), `eval/backend` (WASM threads vs WebGPU: first run was on a BUSY machine, re-run `node eval/backend/run.mjs` when idle before quoting).
-- Listening test: `eval/listening` (`build.py` -> listening-test.html after the study ends; `analyse.py` scores pasted codes).
+## 2026-12-31
+- Live and checked: `scripts/qa-full.mjs` passes 24 of 24 on the published site, including Speak, Listen, Translate and Converse with the network blocked. 194 unit tests pass.
+- App: Fast (16 steps) and Best (32), built-in guide voice for short text, language detection in Listen, working Cancel, Whisper Turbo recommended where it runs, multi-threaded WASM through `public/coi.js`, 20 complete locales.
+- App: an open page survives a new deploy (`scripts/e2e-update.mjs`), Converse names the language on each button and waits for a freshly downloaded model to start.
+- Data: `eval/study` (1,030 clips), `eval/guide` (780), `eval/speech-study` (recognition, translation, cascade), `eval/backend` (WASM against WebGPU, Speak and Converse times), `eval/listening` (test ready, no responses yet).
 - Report builder: `docs/final-report/build/build.py`.
-- Remaining: Fast mode (16 steps), paper v2 (max 11 pages + cover, `docs/paper/notes/` has audit, guide, verified refs), INT8 + study results into report ch. 7/8, three study-guide PDFs, push.
-- Roles (initiation report): Atharva = model pipeline/ONNX/quantization (Student 1), Vinay = browser runtime (Student 2), Pranav = systems/evaluation/deployment (Student 3). Plain-English source: /home/boi/Applications/Omni/PPTs/Finalizer/{ProjectOverview,S1Info,S2Info,S3Info}.md
-- Open for team: course name/code, principal name, Runpod use, spend.
+- Roles (initiation report): Atharva = model pipeline, Vinay = browser runtime, Pranav = systems, evaluation, deployment.
+- Open for the team: course name and code, principal's name, Runpod use, spend, listening-test responses, phone benchmark.

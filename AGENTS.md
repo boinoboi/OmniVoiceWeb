@@ -128,7 +128,7 @@ http://localhost:4173/` (headful is required; headless exposes no WebGPU adapter
 - `createBackboneStep` casts f32→f16→f32 around the LLM when `llmFloat16` (not used for int4).
 - Duration now ports the reference boost (`low_threshold=50`, boost 3) — fox → 65 frames vs 66.
 - Downloads have retries + HTTP Range resume (HF `ERR_NETWORK_CHANGED` blips).
-- Short auto-voice ("Hello world.") still decodes to non-speech — needs a reference voice.
+- Short auto-voice ("Hello world.") decodes to non-speech without a voice prompt. `src/engine/guide.ts` supplies one (fixed 2026-12-31).
 
 ### THE critical finding (do not rediscover)
 - The public `onnx-community/OmniVoice-Onnx` `llm_decoder` is **causal** → the model ignores the

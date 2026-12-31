@@ -10,3 +10,7 @@
 - Real-GPU bench (eval/bench/desktop-rtx3090.csv, first run): speech worker used plain requestAdapter() and silently ran on wasm; NLLB on webgpu fails without shader-f16 (Cast f16); bench didn't pass ASR language. Fixed in 494506f.
 - A stale service worker in a reused Chrome profile serves the old index → lazy-chunk 404 after rebuild. Test scripts use setBypassServiceWorker(true).
 - TTS has no streamed chunks for short text, so TTFA == total generation time.
+- After a deploy, a plain refresh still shows the old version. Close every tab of the app, then open it again.
+- Marathi recognition is weak with every model (best CER 0.269), so voice translation from Marathi is unreliable.
+- The natural voice needs WebGPU. Phone speed is not measured; one user found it very slow.
+- LuaLaTeX has no working font loader on the development PC. Devanagari tables are printed to PDF through Chrome instead.

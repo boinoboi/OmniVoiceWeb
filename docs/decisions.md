@@ -14,3 +14,12 @@
 - 2026-12-05 — UI becomes a tabbed shell (hash routes): Speak, Listen, Translate, Converse, Models, Lab.
 - 2026-12-05 — int8 (q8) speech models run on WASM even when WebGPU exists: measured 3.4–7x faster on RTX 3090
   (eval/bench/desktop-rtx3090.csv). WebGPU used for fp32/fp16/q4f16 only; f16 dtypes need adapter 'shader-f16'.
+- 2026-12-31 — Speak offers Fast (16 steps) and Best (32); phones start with Fast. 16 steps: CER +0.005 [-0.003, 0.017] against 32,
+  half the time (eval/study, eval/backend/tts.json). 8 steps are measurably worse and not offered.
+- 2026-12-31 — Guide voice when no reference clip is given: Latin-only text always, Devanagari-only never, mixed and other scripts
+  up to 75 frames. Short English failures 23/30 to 0/30 (eval/guide). The model generated both guide clips.
+- 2026-12-31 — Listening model order: saved choice, offline pack, already on the device, then recommended (Turbo with shader-f16,
+  Small for languages other than English, Base for English). Turbo lifts Hindi voice translation from 24.0 to 44.0 chrF++ (eval/speech-study).
+- 2026-12-31 — INT8 backbone built and measured, not published: 500 MB with no measurable gain over INT4 at 280 MB.
+- 2026-12-31 — PWA `registerType: 'prompt'` without a prompt: a new version takes over only after every open copy is closed.
+  `autoUpdate` deleted the old files under an open page and its next tab went blank.
