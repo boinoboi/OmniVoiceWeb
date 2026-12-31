@@ -42,5 +42,6 @@
 - App: an open page survives a new deploy (`scripts/e2e-update.mjs`), Converse names the language on each button and waits for a freshly downloaded model to start.
 - Data: `eval/study` (1,030 clips), `eval/guide` (780), `eval/speech-study` (recognition, translation, cascade), `eval/backend` (WASM against WebGPU, Speak and Converse times), `eval/listening` (test ready, no responses yet).
 - Report builder: `docs/final-report/build/build.py`.
+- 2027-01-01: live site checked again (24 of 24, smoke, 194 tests). Final slides (`docs/slides/build.py`) and demo script (`docs/guides/demo_script.py`) written. All work ran on the team's own PC, no cloud, no spend.
 - Roles (initiation report): Atharva = model pipeline, Vinay = browser runtime, Pranav = systems, evaluation, deployment.
-- Open for the team: course name and code, principal's name, Runpod use, spend, listening-test responses, phone benchmark.
+- Open for the team: listening-test responses, phone benchmark.
