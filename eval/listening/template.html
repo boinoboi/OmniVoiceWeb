@@ -13,6 +13,7 @@ legend{font-weight:600;padding:0 .5rem 0 0}
 label.row{display:flex;align-items:center;gap:.75rem;min-height:44px}
 input[type=radio],input[type=checkbox]{width:1.25rem;height:1.25rem;accent-color:#e3000f}
 button{font:inherit;font-weight:600;min-height:48px;padding:0 1.25rem;border:1px solid #111;background:#fff;color:#111;width:100%;margin-top:.75rem}
+h1:focus,h2:focus{outline:none}
 button.p{background:#111;color:#fff}
 button:disabled{opacity:.4}
 audio{width:100%;margin:.5rem 0 1rem}
@@ -33,7 +34,7 @@ const radios=(n,o)=>o.map((t,i)=>`<label class="row"><input type="radio" name="$
 let who={},list=[],res=[]
 function intro(){
   el(`<h1>Voice listening test</h1>
-  <p>You will hear short clips and rate each one. It takes about 5 minutes. Please use earphones in a quiet place.</p>
+  <p>You will hear short clips and rate each one. It takes 5 to 10 minutes. Please use earphones in a quiet place.</p>
   <p>Some clips may be computer voices and some may be real people. There are no right answers.</p>
   <p class="m">No name is collected. Nothing is sent anywhere: at the end you share your ratings yourself. You can stop at any time by closing the page.</p>
   <form id="f"><fieldset><legend>Which languages do you speak well?</legend>

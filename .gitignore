@@ -42,3 +42,14 @@ tools/.venv-ref
 tools/.venv-quant
 tools/refs
 tools/golden/*.wav
+eval/study/wav
+
+# final report build
+docs/final-report/build/.venv/
+docs/final-report/build/cache/
+docs/final-report/build/__pycache__/
+
+# listening test answer key (keep private until the test ends)
+eval/listening/key.json
+eval/listening/listening-test.html
+eval/listening/responses.txt
